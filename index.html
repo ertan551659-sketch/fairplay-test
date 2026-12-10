@@ -183,7 +183,7 @@ const T={
   feed:'Live reports',feedSub:n=>'Confirmed when '+n+' different fans report the same thing within 90 seconds.',fAll:'All',fStad:'From the stands',fTv:'From TV',split:(s,v)=>s+' stadium · '+v+' TV',empty:'No reports yet',
   fans:n=>n===1?'1 fan':n+' fans',ok:'Confirmed',wait:'Waiting',no:'Not confirmed',you:'You',
   sent:'Reported',waitT:'Waiting for other fans to confirm',undo:'Undo',undone:'Report removed',dup:'You already reported this',fast:'One report every few seconds, please',netErr:'Couldn\'t send. Check your connection.',needNick:'Pick a nickname first',
-  conn:'Connection problem, retrying…',loading:'Loading the match…',setup:'Not connected to the database yet.',
+  conn:'Connection problem, retrying…',noMatch:'This match hasn\'t been added yet',loading:'Loading the match…',setup:'Not connected to the database yet.',
   legend:'Card colour = weight in the score',pTitle:'Fair Play Score, this match',pSub:'Confirmed incidents × weight, per 90 minutes played (under 15 minutes counts as 15). Lower is fairer.',colPlayer:'Player',colMin:'Min',colTop:'Most reported',colInc:'Confirmed',colScore:'Score /90',noData:'No confirmed incidents yet',
   rTitle:'Reporter ranking',rSub:'Only confirmed reports earn points: +10, and +5 more if you were first.',colRep:'Reporter',colN:'Reports',colPts:'Points',colAcc:'Accuracy',noRep:'Nobody has reported yet',
   aTitle:'Match admin',login:'Admin code',loginB:'Log in',bad:'Wrong code',logout:'Log out',
@@ -199,7 +199,7 @@ const T={
   feed:'Canlı bildirimler',feedSub:n=>n+' farklı taraftar 90 saniye içinde aynı şeyi bildirince onaylanır.',fAll:'Tümü',fStad:'Tribünden',fTv:'TV\'den',split:(s,v)=>s+' tribün · '+v+' TV',empty:'Henüz bildirim yok',
   fans:n=>n+' taraftar',ok:'Onaylandı',wait:'Bekliyor',no:'Onaylanmadı',you:'Sen',
   sent:'Bildirildi',waitT:'Diğer taraftarların onayı bekleniyor',undo:'Geri al',undone:'Bildirim silindi',dup:'Bunu zaten bildirdin',fast:'Birkaç saniyede bir bildirim lütfen',netErr:'Gönderilemedi. Bağlantını kontrol et.',needNick:'Önce bir takma ad seç',
-  conn:'Bağlantı sorunu, tekrar deneniyor…',loading:'Maç yükleniyor…',setup:'Veritabanına henüz bağlı değil.',
+  conn:'Bağlantı sorunu, tekrar deneniyor…',noMatch:'Bu maç henüz eklenmedi',loading:'Maç yükleniyor…',setup:'Veritabanına henüz bağlı değil.',
   legend:'Kart rengi = skordaki ağırlık',pTitle:'Fair Play Skoru, bu maç',pSub:'Onaylı olaylar × ağırlık, oynanan 90 dakika başına (15 dakikadan az oynayan 15 sayılır). Düşük olan daha centilmen.',colPlayer:'Oyuncu',colMin:'Dk',colTop:'En çok bildirilen',colInc:'Onaylı',colScore:'Skor /90',noData:'Henüz onaylı olay yok',
   rTitle:'Muhabir sıralaması',rSub:'Sadece onaylanan bildirimler puan kazandırır: +10, ilk bildiren sensen +5 daha.',colRep:'Muhabir',colN:'Bildirim',colPts:'Puan',colAcc:'Doğruluk',noRep:'Henüz kimse bildirmedi',
   aTitle:'Maç yönetimi',login:'Yönetici kodu',loginB:'Giriş',bad:'Kod yanlış',logout:'Çıkış',
@@ -267,7 +267,8 @@ async function poll(force){
  if(polling)return;polling=true;
  try{
   const [m]=await api(`matches?id=eq.${MID}&select=*`);
-  if(!m)throw new Error('no match');
+  if(!m){S.err=false;S.noMatch=true;polling=false;renderBoard();return}
+  S.noMatch=false;
   const rp=await api(`reports?match_id=eq.${MID}&select=id,rep,nick,pid,inc,src,half,minute,created_at&order=id`);
   if(force||m.updated_at!==lastUpd){
    const [pl,ev]=await Promise.all([api(`players?match_id=eq.${MID}&select=*&order=num`),api(`events?match_id=eq.${MID}&select=*&order=id`)]);
@@ -317,7 +318,7 @@ function reporters(C){
 // ---- render ----
 function renderBoard(){
  const x=t(),m=S.m;
- if(!m){$('board').innerHTML=`<div></div><div style="text-align:center"><span class="status">${S.err?(SB_URL.startsWith('http')?x.conn:x.setup):x.loading}</span></div><div></div>`;return}
+ if(!m){$('board').innerHTML=`<div></div><div style="text-align:center"><span class="status">${S.noMatch?x.noMatch:S.err?(SB_URL.startsWith('http')?x.conn:x.setup):x.loading}</span></div><div></div>`;return}
  const half=m.phase==='h1'?1:2;
  const pill=m.phase==='pre'?x.soon:m.phase==='ht'?x.htS:m.phase==='ft'?x.ftS:x.live+' '+minLabel(curMin(),half)+'\'';
  $('board').innerHTML=`<div class="team"><span class="crest">${kitSvg(m.home.kit)}</span>${esc(m.home.name)}</div><div style="text-align:center"><div class="score">${m.goals[0]} – ${m.goals[1]}</div><span class="min${live()?'':' ft'}"><span class="dot"></span>${pill}</span>${S.err?`<div><span class="status">${x.conn}</span></div>`:''}</div><div class="team away">${esc(m.away.name)}<span class="crest">${kitSvg(m.away.kit)}</span></div>`;
