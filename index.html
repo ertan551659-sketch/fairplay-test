@@ -478,7 +478,7 @@ document.addEventListener('click',async e=>{
 // ---- install as an app ----
 let deferredInstall=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isIOS=!/android/i.test(navigator.userAgent)&&(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 const isPhone=matchMedia('(pointer: coarse)').matches;
 function renderInstall(){
  const x=t(),box=$('inst');
