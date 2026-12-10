@@ -160,7 +160,7 @@ tr.me td{background:color-mix(in srgb,var(--yel) 20%,transparent);font-weight:60
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"><div><span id="tt"></span><small id="ts"></small></div><button id="undo"></button></div>
 <script>
-const SB_URL='https://gxulbzxkorajdbxzszhw.supabase.co',SB_KEY='sb_publishable_GJv5RO4ALnNogy2QzIXikQ_du17mKPr',MID='lask-fb';
+const SB_URL='https://gxulbzxkorajdbxzszhw.supabase.co',SB_KEY='sb_publishable_GJv5RO4ALnNogy2QzIXikQ_du17mKPr',MID=(m=>/^[a-z0-9-]{1,30}$/.test(m||'')?m:'fb-ts')(new URLSearchParams(location.search).get('m'));
 const T={
  en:{report:'Report',players:'Players',rank:'Ranking',admin:'Admin',note:'Private test among friends. Reports are fans\' opinions, not official statistics.',
   nickT:'Your nickname',nickSub:'Shown in the ranking. No password needed.',save:'Save',change:'Change nickname',
@@ -177,7 +177,7 @@ const T={
   lineT:'Line-ups',lineSub:'Tap players to mark the starting 11. Until you mark any, fans see the whole squad.',starters:n=>n+' starters marked',addT:'Add or rename a player',numL:'No.',nameL:'Name',addB:'Save player',delL:'Remove a player',delB:'Remove',
   chT:'Substitutions and red cards',mSub:'Substitution',mRed:'Red card',subOff:'Tap the player going off',subOn:'Tap the player coming on',redTap:'Tap the player sent off',
   log:'Match log',undoLast:'Undo last',emptyLog:'Nothing yet',reset:'Reset match',resetQ:'Delete all reports and reset the match to before kick-off?',
-  logSub:(o,i)=>o+' off, '+i+' on',logRed:p=>p+' sent off',logGoal:c=>'Goal, '+c,live:'LIVE',soon:'Kick-off 20:00 UK · 23:00 TR',htS:'Half-time',ftS:'Full time'},
+  logSub:(o,i)=>o+' off, '+i+' on',logRed:p=>p+' sent off',logGoal:c=>'Goal, '+c,live:'LIVE',soon:'Kick-off 16:00 UK · 19:00 TR',htS:'Half-time',ftS:'Full time'},
  tr:{report:'Bildir',players:'Oyuncular',rank:'Sıralama',admin:'Yönetim',note:'Arkadaşlar arası özel test. Bildirimler taraftar görüşüdür, resmi istatistik değildir.',
   nickT:'Takma adın',nickSub:'Sıralamada görünür. Şifre gerekmez.',save:'Kaydet',change:'Takma adı değiştir',
   where:'Maçı nereden izliyorsun?',wStad:'Tribünde',wTv:'TV\'de',s1:'Oyuncuya dokun',s2:'Ne olduğunu seç',pickFirst:'Önce bir oyuncu seç.',offPitch:'Yedekler ve çıkanlar',sentOff:'Atıldı',
@@ -193,7 +193,7 @@ const T={
   lineT:'Kadrolar',lineSub:'İlk 11\'i işaretlemek için oyunculara dokun. Hiç işaretlemezsen taraftarlar tüm kadroyu görür.',starters:n=>n+' oyuncu ilk 11\'de',addT:'Oyuncu ekle veya adını düzelt',numL:'No',nameL:'Ad',addB:'Oyuncuyu kaydet',delL:'Oyuncu çıkar',delB:'Çıkar',
   chT:'Oyuncu değişikliği ve kırmızı kart',mSub:'Değişiklik',mRed:'Kırmızı kart',subOff:'Çıkan oyuncuya dokun',subOn:'Giren oyuncuya dokun',redTap:'Atılan oyuncuya dokun',
   log:'Maç kaydı',undoLast:'Sonuncuyu geri al',emptyLog:'Henüz kayıt yok',reset:'Maçı sıfırla',resetQ:'Tüm bildirimler silinsin ve maç başlangıca dönsün mü?',
-  logSub:(o,i)=>o+' çıktı, '+i+' girdi',logRed:p=>p+' kırmızı kart gördü',logGoal:c=>'Gol, '+c,live:'CANLI',soon:'Başlama 23:00 (TR)',htS:'Devre arası',ftS:'Maç sonu'}
+  logSub:(o,i)=>o+' çıktı, '+i+' girdi',logRed:p=>p+' kırmızı kart gördü',logGoal:c=>'Gol, '+c,live:'CANLI',soon:'Başlama 19:00 (TR)',htS:'Devre arası',ftS:'Maç sonu'}
 };
 const INC=[
  {id:'fake',w:2,en:'Fake Injury',tr:'Sakatlık Numarası Yapma',den:'Acted hurt more than the contact',dtr:'Temastan fazla acı çekiyormuş gibi yaptı'},
