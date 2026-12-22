@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#0d5c3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Fair Play">
+<meta name="apple-mobile-web-app-title" content="Fairplay">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Fair Play Reporter</title>
+<title>Fairplay Reporter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Roboto+Condensed:wght@600;700&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
@@ -88,6 +88,7 @@ h3{font-size:18px;line-height:1.2;margin:24px 0 10px}
 .inc:disabled{opacity:.4;cursor:not-allowed}
 .inc:not(:disabled):hover,.pl:not(:disabled):hover{border-color:var(--ink)}
 .card{width:14px;height:20px;border-radius:3px;flex:none}
+.card[class*=' g']{display:grid;place-items:center;width:26px;font-size:13px;font-weight:700;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.card.g1{background:#a6e3a1;color:#111}.card.g2{background:#1b7f37}.card.g3{background:#0b4a2d}.good .sbar i{background:#1b7f37}.feed .card{display:inline-block;vertical-align:-4px;margin-right:6px}.feed .card[class*=' g']{display:inline-grid}
 .w1{background:var(--yel)}.w2{background:var(--org)}.w3{background:var(--red)}
 .inc b{display:block;font-weight:600;line-height:1.2}
 .inc small{display:block;color:var(--mute);font-size:13px;line-height:1.25}
@@ -99,6 +100,10 @@ h3{font-size:18px;line-height:1.2;margin:24px 0 10px}
 .feed li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .feed .m{font:700 20px/1 'Barlow Condensed','Roboto Condensed',sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
 .who{font-weight:600}
+.sea{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--line)}
+.sea li{display:grid;grid-template-columns:1.8em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sea .m{font:700 20px/1 'Barlow Condensed','Roboto Condensed',sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.sea .ss{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .what{font-size:14px;color:var(--mute);font-weight:400}
 .chip{font-size:13px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
 .c-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
@@ -126,7 +131,14 @@ tr.me td{background:color-mix(in srgb,var(--yel) 20%,transparent);font-weight:60
 .badge.off{opacity:.6}
 .badge b{display:block}.badge small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
 .toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 14px 12px 16px;display:none;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:5}
-.toast.show{display:flex}
+.toast.show{display:flex;flex-wrap:wrap}
+.toast .seen{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toast .seen:empty{display:none}
+.toast .seen b{flex:1 0 100%;font-size:15px}
+.toast .seen button{background:transparent;color:inherit;border:1px solid currentColor;padding:8px 12px;font-size:15px;white-space:normal}
+.toast .seen button[aria-pressed=true]{background:var(--yel);color:#111;border-color:var(--yel)}
+.stb{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 9px;border-radius:999px;background:#0d5c3a;color:#fff;font-size:13px;font-weight:600}
+.saw{display:block;margin-top:4px}
 .toast>div{flex:1}
 .toast small{display:block;opacity:.8;font-size:14px}
 .toast button{background:var(--yel);color:#111;border:0;border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600;white-space:nowrap}
@@ -166,13 +178,17 @@ tr.me td{background:color-mix(in srgb,var(--yel) 20%,transparent);font-weight:60
 .mt .g{font:700 22px/1 'Barlow Condensed','Roboto Condensed',sans-serif;font-variant-numeric:tabular-nums;text-align:right}
 .mt .lg{grid-column:2/4;font-size:13px;color:var(--mute)}
 .logl .m{display:inline-block;min-width:3.4em;color:var(--mute);font-weight:600}
+.gsi{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 20px;border:1px solid #747775;border-radius:24px;background:#fff;color:#1f1f1f;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;width:100%;max-width:340px}
+.gsi:disabled{opacity:.6}.gsi+.gsi{margin-top:10px}
+.foot{margin:40px 0 0;font-size:14px}.foot a,.plink{display:inline-block;padding:10px 0;color:var(--mute)}
+.lnk{background:none;border:0;padding:10px 2px;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="top">
-      <div class="brand" id="brand">Fair Play Reporter</div>
+      <div class="brand" id="brand">Fairplay Reporter</div>
       <select class="lang" id="lang" aria-label="Language"></select>
     </div>
     <div class="board" id="board"></div>
@@ -183,21 +199,23 @@ tr.me td{background:color-mix(in srgb,var(--yel) 20%,transparent);font-weight:60
   <div id="inst"></div>
   <p class="sample" id="note"></p>
   <div id="view"></div>
+  <p class="foot"><a id="priv" href="privacy.html"></a></p>
 </main>
-<div class="toast" id="toast" role="status" aria-live="polite"><div><span id="tt"></span><small id="ts"></small></div><button id="undo"></button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><div><span id="tt"></span><small id="ts"></small></div><button id="undo"></button><div class="seen" id="seen"></div></div>
 <script>
+const PROVIDERS=['google']; // add 'apple' once Apple sign-in is set up in Supabase
 const SB_URL='https://gxulbzxkorajdbxzszhw.supabase.co',SB_KEY='sb_publishable_GJv5RO4ALnNogy2QzIXikQ_du17mKPr',MID=(m=>/^[a-z0-9-]{1,30}$/.test(m||'')?m:null)(new URLSearchParams(location.search).get('m'));
 // No ?m= in the address -> home page with the day's matches (HOME). ?m=<match id> -> that match.
 const HOME=!MID;
 const T={
  en:{report:'Report',players:'Players',rank:'Ranking',admin:'Admin',note:'Reports are fans\' opinions, not official statistics.',
-  hTitle:'Matches',days:['Yesterday','Today','Tomorrow'],hLive:'Live now',hFeat:'Big matches',hAll:'All matches',hOnly:'Matches',hNone:'No matches from our leagues on this day.',back:'Matches',noLine:'Line-ups usually arrive 20–60 minutes before kick-off.',notYet:'Not started',kick:h=>'Kick-off '+h,
+  hTitle:'Matches',days:['Yesterday','Today','Tomorrow'],hLive:'Live now',hFeat:'Popular teams',hAll:'All matches',hOnly:'Matches',hNone:'No matches from our leagues on this day.',back:'Matches',noLine:'Line-ups usually arrive 20–60 minutes before kick-off.',notYet:'Not started',kick:h=>'Kick-off '+h,
   nickT:'Your nickname',nickSub:'Shown in the ranking. No password needed.',save:'Save',change:'Change nickname',
   where:'Where are you watching?',wStad:'In the stadium',wTv:'On TV',s1:'Tap the player',s2:'Tap what happened',pickFirst:'Pick a player first.',offPitch:'Off the pitch',sentOff:'Sent off',
   nl:{pre:'Reporting opens at kick-off.',ht:'Half-time. Reporting reopens in the second half.',ft:'Full time. Reporting is closed for this match.'},
   feed:'Live reports',feedSub:n=>'Confirmed when '+n+' different fans report the same thing within 90 seconds.',fAll:'All',fStad:'From the stands',fTv:'From TV',split:(s,v)=>s+' stadium · '+v+' TV',empty:'No reports yet',
   fans:n=>n===1?'1 fan':n+' fans',ok:'Confirmed',wait:'Waiting',no:'Not confirmed',you:'You',
-  sent:'Reported',waitT:'Waiting for other fans to confirm',undo:'Undo',undone:'Report removed',dup:'You already reported this',fast:'One report every few seconds, please',netErr:'Couldn\'t send. Check your connection.',needNick:'Pick a nickname first',
+  sent:'Reported',undone:'Report removed',dup:'You already reported this',fast:'One report every few seconds, please',netErr:'Couldn\'t send. Check your connection.',needNick:'Pick a nickname first',
   conn:'Connection problem, retrying…',noMatch:'This match hasn\'t been added yet',loading:'Loading the match…',setup:'Not connected to the database yet.',
   legend:'Card colour = weight in the score',pTitle:'Fair Play Score, this match',pSub:'Confirmed incidents × weight, per 90 minutes played (under 15 minutes counts as 15). Lower is fairer.',colPlayer:'Player',colMin:'Min',colTop:'Most reported',colInc:'Confirmed',colScore:'Score /90',noData:'No confirmed incidents yet',
   rTitle:'Reporter ranking',rSub:'Only confirmed reports earn points: +10, and +5 more if you were first.',colRep:'Reporter',colN:'Reports',colPts:'Points',colAcc:'Accuracy',noRep:'Nobody has reported yet',
@@ -208,13 +226,13 @@ const T={
   log:'Match log',undoLast:'Undo last',emptyLog:'Nothing yet',reset:'Reset match',resetQ:'Delete all reports and reset the match to before kick-off?',
   instT:'Add it to your phone',instA:'Opens full screen, like an app.',instB:'Install',instI:'Tap Share (the square with an arrow) then "Add to Home Screen".',instClose:'Close',logSub:(o,i)=>o+' off, '+i+' on',logRed:p=>p+' sent off',logGoal:c=>'Goal, '+c,live:'LIVE',htS:'Half-time',ftS:'Full time'},
  tr:{report:'Bildir',players:'Oyuncular',rank:'Sıralama',admin:'Yönetim',note:'Bildirimler taraftar görüşüdür, resmi istatistik değildir.',
-  hTitle:'Maçlar',days:['Dün','Bugün','Yarın'],hLive:'Şu an canlı',hFeat:'Öne çıkan maçlar',hAll:'Tüm maçlar',hOnly:'Maçlar',hNone:'Bu gün takip ettiğimiz liglerde maç yok.',back:'Maçlar',noLine:'Kadrolar genelde maçtan 20–60 dakika önce gelir.',notYet:'Başlamadı',kick:h=>'Başlama '+h,
+  hTitle:'Maçlar',days:['Dün','Bugün','Yarın'],hLive:'Şu an canlı',hFeat:'Popüler takımlar',hAll:'Tüm maçlar',hOnly:'Maçlar',hNone:'Bu gün takip ettiğimiz liglerde maç yok.',back:'Maçlar',noLine:'Kadrolar genelde maçtan 20–60 dakika önce gelir.',notYet:'Başlamadı',kick:h=>'Başlama '+h,
   nickT:'Takma adın',nickSub:'Sıralamada görünür. Şifre gerekmez.',save:'Kaydet',change:'Takma adı değiştir',
   where:'Maçı nereden izliyorsun?',wStad:'Tribünde',wTv:'TV\'de',s1:'Oyuncuya dokun',s2:'Ne olduğunu seç',pickFirst:'Önce bir oyuncu seç.',offPitch:'Oyundan çıkanlar',sentOff:'Atıldı',
   nl:{pre:'Bildirimler başlama düdüğüyle açılır.',ht:'Devre arası. Bildirimler ikinci yarıda yeniden açılır.',ft:'Maç bitti. Bu maç için bildirim kapandı.'},
   feed:'Canlı bildirimler',feedSub:n=>n+' farklı taraftar 90 saniye içinde aynı şeyi bildirince onaylanır.',fAll:'Tümü',fStad:'Tribünden',fTv:'TV\'den',split:(s,v)=>s+' tribün · '+v+' TV',empty:'Henüz bildirim yok',
   fans:n=>n+' taraftar',ok:'Onaylandı',wait:'Bekliyor',no:'Onaylanmadı',you:'Sen',
-  sent:'Bildirildi',waitT:'Diğer taraftarların onayı bekleniyor',undo:'Geri al',undone:'Bildirim silindi',dup:'Bunu zaten bildirdin',fast:'Birkaç saniyede bir bildirim lütfen',netErr:'Gönderilemedi. Bağlantını kontrol et.',needNick:'Önce bir takma ad seç',
+  sent:'Bildirildi',undone:'Bildirim silindi',dup:'Bunu zaten bildirdin',fast:'Birkaç saniyede bir bildirim lütfen',netErr:'Gönderilemedi. Bağlantını kontrol et.',needNick:'Önce bir takma ad seç',
   conn:'Bağlantı sorunu, tekrar deneniyor…',noMatch:'Bu maç henüz eklenmedi',loading:'Maç yükleniyor…',setup:'Veritabanına henüz bağlı değil.',
   legend:'Kart rengi = skordaki ağırlık',pTitle:'Fair Play Skoru, bu maç',pSub:'Onaylı olaylar × ağırlık, oynanan 90 dakika başına (15 dakikadan az oynayan 15 sayılır). Düşük olan daha centilmen.',colPlayer:'Oyuncu',colMin:'Dk',colTop:'En çok bildirilen',colInc:'Onaylı',colScore:'Skor /90',noData:'Henüz onaylı olay yok',
   rTitle:'Muhabir sıralaması',rSub:'Sadece onaylanan bildirimler puan kazandırır: +10, ilk bildiren sensen +5 daha.',colRep:'Muhabir',colN:'Bildirim',colPts:'Puan',colAcc:'Doğruluk',noRep:'Henüz kimse bildirmedi',
@@ -228,73 +246,73 @@ const T={
 // More languages. Admin texts fall back to English (only the match admin sees them).
 const more=(l,o)=>{T[l]={...T.en,...o}};
 more('es',{report:'Reportar',players:'Jugadores',rank:'Clasificación',note:'Los reportes son opiniones de aficionados, no estadísticas oficiales.',
- hTitle:'Partidos',days:['Ayer','Hoy','Mañana'],hLive:'En directo',hFeat:'Partidos destacados',hAll:'Todos los partidos',hOnly:'Partidos',hNone:'No hay partidos de nuestras ligas este día.',back:'Partidos',noLine:'Las alineaciones suelen llegar entre 20 y 60 minutos antes del inicio.',notYet:'Sin empezar',kick:h=>'Inicio '+h,
+ hTitle:'Partidos',days:['Ayer','Hoy','Mañana'],hLive:'En directo',hFeat:'Equipos populares',hAll:'Todos los partidos',hOnly:'Partidos',hNone:'No hay partidos de nuestras ligas este día.',back:'Partidos',noLine:'Las alineaciones suelen llegar entre 20 y 60 minutos antes del inicio.',notYet:'Sin empezar',kick:h=>'Inicio '+h,
  nickT:'Tu apodo',nickSub:'Aparece en la clasificación. No hace falta contraseña.',save:'Guardar',change:'Cambiar apodo',
  where:'¿Dónde ves el partido?',wStad:'En el estadio',wTv:'Por TV',s1:'Toca al jugador',s2:'Toca lo que pasó',offPitch:'Fuera del campo',sentOff:'Expulsado',
  nl:{pre:'Los reportes se abren con el pitido inicial.',ht:'Descanso. Los reportes vuelven en la segunda parte.',ft:'Final del partido. Los reportes están cerrados.'},
  feed:'Reportes en directo',feedSub:n=>'Se confirma cuando '+n+' aficionados distintos reportan lo mismo en 90 segundos.',fAll:'Todos',fStad:'Del estadio',fTv:'De la TV',split:(s,v)=>s+' estadio · '+v+' TV',empty:'Aún no hay reportes',
  fans:n=>n===1?'1 aficionado':n+' aficionados',ok:'Confirmado',wait:'En espera',no:'No confirmado',you:'Tú',
- sent:'Reportado',waitT:'Esperando a que otros aficionados lo confirmen',undo:'Deshacer',undone:'Reporte eliminado',dup:'Ya lo has reportado',fast:'Espera unos segundos entre reportes',netErr:'No se pudo enviar. Revisa tu conexión.',needNick:'Primero elige un apodo',
+ sent:'Reportado',undone:'Reporte eliminado',dup:'Ya lo has reportado',fast:'Espera unos segundos entre reportes',netErr:'No se pudo enviar. Revisa tu conexión.',needNick:'Primero elige un apodo',
  conn:'Problema de conexión, reintentando…',noMatch:'Este partido aún no está disponible',loading:'Cargando…',
  legend:'Color de la tarjeta = peso en la puntuación',pTitle:'Puntuación Fair Play, este partido',pSub:'Incidentes confirmados × peso, por cada 90 minutos jugados (menos de 15 minutos cuenta como 15). Cuanto más baja, más deportivo.',colPlayer:'Jugador',colMin:'Min',colTop:'Más reportado',colInc:'Confirmados',colScore:'Punt. /90',noData:'Aún no hay incidentes confirmados',
  rTitle:'Clasificación de reporteros',rSub:'Solo los reportes confirmados dan puntos: +10, y +5 más si fuiste el primero.',colRep:'Reportero',colN:'Reportes',colPts:'Puntos',colAcc:'Acierto',noRep:'Nadie ha reportado todavía',
  instT:'Añádela a tu móvil',instA:'Se abre a pantalla completa, como una app.',instB:'Instalar',instI:'Toca Compartir (el cuadrado con flecha) y luego "Añadir a pantalla de inicio".',instClose:'Cerrar',live:'EN VIVO',htS:'Descanso',ftS:'Final'});
 more('de',{report:'Melden',players:'Spieler',rank:'Rangliste',note:'Meldungen sind Meinungen von Fans, keine offizielle Statistik.',
- hTitle:'Spiele',days:['Gestern','Heute','Morgen'],hLive:'Jetzt live',hFeat:'Top-Spiele',hAll:'Alle Spiele',hOnly:'Spiele',hNone:'An diesem Tag gibt es keine Spiele in unseren Ligen.',back:'Spiele',noLine:'Die Aufstellungen kommen meist 20–60 Minuten vor Anpfiff.',notYet:'Noch nicht begonnen',kick:h=>'Anpfiff '+h,
+ hTitle:'Spiele',days:['Gestern','Heute','Morgen'],hLive:'Jetzt live',hFeat:'Beliebte Teams',hAll:'Alle Spiele',hOnly:'Spiele',hNone:'An diesem Tag gibt es keine Spiele in unseren Ligen.',back:'Spiele',noLine:'Die Aufstellungen kommen meist 20–60 Minuten vor Anpfiff.',notYet:'Noch nicht begonnen',kick:h=>'Anpfiff '+h,
  nickT:'Dein Spitzname',nickSub:'Wird in der Rangliste angezeigt. Kein Passwort nötig.',save:'Speichern',change:'Spitznamen ändern',
  where:'Wo schaust du das Spiel?',wStad:'Im Stadion',wTv:'Im TV',s1:'Tippe auf den Spieler',s2:'Tippe an, was passiert ist',offPitch:'Nicht mehr auf dem Platz',sentOff:'Vom Platz',
  nl:{pre:'Meldungen sind ab Anpfiff möglich.',ht:'Halbzeit. In der zweiten Hälfte geht es weiter.',ft:'Abpfiff. Für dieses Spiel sind keine Meldungen mehr möglich.'},
  feed:'Live-Meldungen',feedSub:n=>'Bestätigt, wenn '+n+' verschiedene Fans innerhalb von 90 Sekunden dasselbe melden.',fAll:'Alle',fStad:'Aus dem Stadion',fTv:'Vom TV',split:(s,v)=>s+' Stadion · '+v+' TV',empty:'Noch keine Meldungen',
  fans:n=>n===1?'1 Fan':n+' Fans',ok:'Bestätigt',wait:'Wartet',no:'Nicht bestätigt',you:'Du',
- sent:'Gemeldet',waitT:'Warten auf Bestätigung durch andere Fans',undo:'Rückgängig',undone:'Meldung gelöscht',dup:'Das hast du schon gemeldet',fast:'Bitte warte ein paar Sekunden zwischen Meldungen',netErr:'Senden fehlgeschlagen. Prüfe deine Verbindung.',needNick:'Wähle zuerst einen Spitznamen',
+ sent:'Gemeldet',undone:'Meldung gelöscht',dup:'Das hast du schon gemeldet',fast:'Bitte warte ein paar Sekunden zwischen Meldungen',netErr:'Senden fehlgeschlagen. Prüfe deine Verbindung.',needNick:'Wähle zuerst einen Spitznamen',
  conn:'Verbindungsproblem, neuer Versuch…',noMatch:'Dieses Spiel ist noch nicht verfügbar',loading:'Wird geladen…',
  legend:'Kartenfarbe = Gewicht in der Wertung',pTitle:'Fair-Play-Wert, dieses Spiel',pSub:'Bestätigte Vorfälle × Gewicht, pro 90 gespielte Minuten (unter 15 Minuten zählt als 15). Niedriger ist fairer.',colPlayer:'Spieler',colMin:'Min',colTop:'Am häufigsten',colInc:'Bestätigt',colScore:'Wert /90',noData:'Noch keine bestätigten Vorfälle',
  rTitle:'Rangliste der Reporter',rSub:'Nur bestätigte Meldungen bringen Punkte: +10, und +5 extra, wenn du zuerst gemeldet hast.',colRep:'Reporter',colN:'Meldungen',colPts:'Punkte',colAcc:'Trefferquote',noRep:'Noch hat niemand gemeldet',
  instT:'Zum Handy hinzufügen',instA:'Öffnet sich im Vollbild, wie eine App.',instB:'Installieren',instI:'Tippe auf Teilen (Quadrat mit Pfeil), dann auf "Zum Home-Bildschirm".',instClose:'Schließen',live:'LIVE',htS:'Halbzeit',ftS:'Beendet'});
 more('fr',{report:'Signaler',players:'Joueurs',rank:'Classement',note:'Les signalements sont des avis de supporters, pas des statistiques officielles.',
- hTitle:'Matchs',days:['Hier','Aujourd\'hui','Demain'],hLive:'En direct',hFeat:'Grandes affiches',hAll:'Tous les matchs',hOnly:'Matchs',hNone:'Aucun match de nos championnats ce jour-là.',back:'Matchs',noLine:'Les compositions arrivent en général 20 à 60 minutes avant le coup d\'envoi.',notYet:'Pas commencé',kick:h=>'Coup d\'envoi '+h,
+ hTitle:'Matchs',days:['Hier','Aujourd\'hui','Demain'],hLive:'En direct',hFeat:'Équipes populaires',hAll:'Tous les matchs',hOnly:'Matchs',hNone:'Aucun match de nos championnats ce jour-là.',back:'Matchs',noLine:'Les compositions arrivent en général 20 à 60 minutes avant le coup d\'envoi.',notYet:'Pas commencé',kick:h=>'Coup d\'envoi '+h,
  nickT:'Ton pseudo',nickSub:'Visible dans le classement. Pas de mot de passe.',save:'Enregistrer',change:'Changer de pseudo',
  where:'Où regardes-tu le match ?',wStad:'Au stade',wTv:'À la télé',s1:'Touche le joueur',s2:'Touche ce qui s\'est passé',offPitch:'Joueurs sortis',sentOff:'Expulsé',
  nl:{pre:'Les signalements ouvrent au coup d\'envoi.',ht:'Mi-temps. Les signalements reprennent en seconde période.',ft:'Match terminé. Les signalements sont fermés.'},
  feed:'Signalements en direct',feedSub:n=>'Confirmé quand '+n+' supporters différents signalent la même chose en 90 secondes.',fAll:'Tous',fStad:'Du stade',fTv:'De la télé',split:(s,v)=>s+' stade · '+v+' télé',empty:'Aucun signalement pour l\'instant',
  fans:n=>n===1?'1 supporter':n+' supporters',ok:'Confirmé',wait:'En attente',no:'Non confirmé',you:'Toi',
- sent:'Signalé',waitT:'En attente de confirmation par d\'autres supporters',undo:'Annuler',undone:'Signalement supprimé',dup:'Tu l\'as déjà signalé',fast:'Attends quelques secondes entre deux signalements',netErr:'Envoi impossible. Vérifie ta connexion.',needNick:'Choisis d\'abord un pseudo',
+ sent:'Signalé',undone:'Signalement supprimé',dup:'Tu l\'as déjà signalé',fast:'Attends quelques secondes entre deux signalements',netErr:'Envoi impossible. Vérifie ta connexion.',needNick:'Choisis d\'abord un pseudo',
  conn:'Problème de connexion, nouvel essai…',noMatch:'Ce match n\'est pas encore disponible',loading:'Chargement…',
  legend:'Couleur du carton = poids dans le score',pTitle:'Score Fair Play, ce match',pSub:'Incidents confirmés × poids, pour 90 minutes jouées (moins de 15 minutes compte pour 15). Plus c\'est bas, plus c\'est fair-play.',colPlayer:'Joueur',colMin:'Min',colTop:'Le plus signalé',colInc:'Confirmés',colScore:'Score /90',noData:'Aucun incident confirmé pour l\'instant',
  rTitle:'Classement des reporters',rSub:'Seuls les signalements confirmés rapportent des points : +10, et +5 si tu étais le premier.',colRep:'Reporter',colN:'Signalements',colPts:'Points',colAcc:'Précision',noRep:'Personne n\'a encore signalé',
  instT:'Ajoute-la à ton téléphone',instA:'S\'ouvre en plein écran, comme une appli.',instB:'Installer',instI:'Touche Partager (le carré avec une flèche), puis « Sur l\'écran d\'accueil ».',instClose:'Fermer',live:'DIRECT',htS:'Mi-temps',ftS:'Terminé'});
 more('it',{report:'Segnala',players:'Giocatori',rank:'Classifica',note:'Le segnalazioni sono opinioni dei tifosi, non statistiche ufficiali.',
- hTitle:'Partite',days:['Ieri','Oggi','Domani'],hLive:'In diretta',hFeat:'Partite in evidenza',hAll:'Tutte le partite',hOnly:'Partite',hNone:'Nessuna partita dei nostri campionati in questo giorno.',back:'Partite',noLine:'Le formazioni arrivano di solito 20–60 minuti prima del calcio d\'inizio.',notYet:'Non iniziata',kick:h=>'Inizio '+h,
+ hTitle:'Partite',days:['Ieri','Oggi','Domani'],hLive:'In diretta',hFeat:'Squadre popolari',hAll:'Tutte le partite',hOnly:'Partite',hNone:'Nessuna partita dei nostri campionati in questo giorno.',back:'Partite',noLine:'Le formazioni arrivano di solito 20–60 minuti prima del calcio d\'inizio.',notYet:'Non iniziata',kick:h=>'Inizio '+h,
  nickT:'Il tuo nickname',nickSub:'Appare in classifica. Non serve una password.',save:'Salva',change:'Cambia nickname',
  where:'Dove guardi la partita?',wStad:'Allo stadio',wTv:'In TV',s1:'Tocca il giocatore',s2:'Tocca cosa è successo',offPitch:'Fuori dal campo',sentOff:'Espulso',
  nl:{pre:'Le segnalazioni si aprono al fischio d\'inizio.',ht:'Intervallo. Le segnalazioni riaprono nel secondo tempo.',ft:'Partita finita. Le segnalazioni sono chiuse.'},
  feed:'Segnalazioni in diretta',feedSub:n=>'Confermata quando '+n+' tifosi diversi segnalano la stessa cosa entro 90 secondi.',fAll:'Tutte',fStad:'Dallo stadio',fTv:'Dalla TV',split:(s,v)=>s+' stadio · '+v+' TV',empty:'Ancora nessuna segnalazione',
  fans:n=>n===1?'1 tifoso':n+' tifosi',ok:'Confermata',wait:'In attesa',no:'Non confermata',you:'Tu',
- sent:'Segnalato',waitT:'In attesa della conferma di altri tifosi',undo:'Annulla',undone:'Segnalazione eliminata',dup:'L\'hai già segnalato',fast:'Aspetta qualche secondo tra una segnalazione e l\'altra',netErr:'Invio non riuscito. Controlla la connessione.',needNick:'Prima scegli un nickname',
+ sent:'Segnalato',undone:'Segnalazione eliminata',dup:'L\'hai già segnalato',fast:'Aspetta qualche secondo tra una segnalazione e l\'altra',netErr:'Invio non riuscito. Controlla la connessione.',needNick:'Prima scegli un nickname',
  conn:'Problema di connessione, nuovo tentativo…',noMatch:'Questa partita non è ancora disponibile',loading:'Caricamento…',
  legend:'Colore del cartellino = peso nel punteggio',pTitle:'Punteggio Fair Play, questa partita',pSub:'Episodi confermati × peso, ogni 90 minuti giocati (meno di 15 minuti conta come 15). Più è basso, più è corretto.',colPlayer:'Giocatore',colMin:'Min',colTop:'Più segnalato',colInc:'Confermati',colScore:'Punt. /90',noData:'Ancora nessun episodio confermato',
  rTitle:'Classifica dei reporter',rSub:'Solo le segnalazioni confermate danno punti: +10, e altri +5 se sei stato il primo.',colRep:'Reporter',colN:'Segnalazioni',colPts:'Punti',colAcc:'Precisione',noRep:'Nessuno ha ancora segnalato',
  instT:'Aggiungila al telefono',instA:'Si apre a schermo intero, come un\'app.',instB:'Installa',instI:'Tocca Condividi (il quadrato con la freccia), poi "Aggiungi alla schermata Home".',instClose:'Chiudi',live:'LIVE',htS:'Intervallo',ftS:'Finita'});
 more('pt',{report:'Reportar',players:'Jogadores',rank:'Ranking',note:'Os relatos são opiniões de torcedores, não estatísticas oficiais.',
- hTitle:'Jogos',days:['Ontem','Hoje','Amanhã'],hLive:'Ao vivo',hFeat:'Grandes jogos',hAll:'Todos os jogos',hOnly:'Jogos',hNone:'Não há jogos das nossas ligas neste dia.',back:'Jogos',noLine:'As escalações costumam sair de 20 a 60 minutos antes do início.',notYet:'Não começou',kick:h=>'Início '+h,
+ hTitle:'Jogos',days:['Ontem','Hoje','Amanhã'],hLive:'Ao vivo',hFeat:'Times populares',hAll:'Todos os jogos',hOnly:'Jogos',hNone:'Não há jogos das nossas ligas neste dia.',back:'Jogos',noLine:'As escalações costumam sair de 20 a 60 minutos antes do início.',notYet:'Não começou',kick:h=>'Início '+h,
  nickT:'Seu apelido',nickSub:'Aparece no ranking. Não precisa de senha.',save:'Salvar',change:'Mudar apelido',
  where:'Onde você está assistindo?',wStad:'No estádio',wTv:'Na TV',s1:'Toque no jogador',s2:'Toque no que aconteceu',offPitch:'Fora de campo',sentOff:'Expulso',
  nl:{pre:'Os relatos abrem no apito inicial.',ht:'Intervalo. Os relatos voltam no segundo tempo.',ft:'Fim de jogo. Os relatos estão encerrados.'},
  feed:'Relatos ao vivo',feedSub:n=>'Confirmado quando '+n+' torcedores diferentes relatam a mesma coisa em 90 segundos.',fAll:'Todos',fStad:'Do estádio',fTv:'Da TV',split:(s,v)=>s+' estádio · '+v+' TV',empty:'Nenhum relato ainda',
  fans:n=>n===1?'1 torcedor':n+' torcedores',ok:'Confirmado',wait:'Aguardando',no:'Não confirmado',you:'Você',
- sent:'Relatado',waitT:'Aguardando a confirmação de outros torcedores',undo:'Desfazer',undone:'Relato removido',dup:'Você já relatou isso',fast:'Espere alguns segundos entre os relatos',netErr:'Não foi possível enviar. Verifique sua conexão.',needNick:'Primeiro escolha um apelido',
+ sent:'Relatado',undone:'Relato removido',dup:'Você já relatou isso',fast:'Espere alguns segundos entre os relatos',netErr:'Não foi possível enviar. Verifique sua conexão.',needNick:'Primeiro escolha um apelido',
  conn:'Problema de conexão, tentando de novo…',noMatch:'Este jogo ainda não está disponível',loading:'Carregando…',
  legend:'Cor do cartão = peso na pontuação',pTitle:'Pontuação Fair Play, este jogo',pSub:'Incidentes confirmados × peso, a cada 90 minutos jogados (menos de 15 minutos conta como 15). Quanto menor, mais justo.',colPlayer:'Jogador',colMin:'Min',colTop:'Mais relatado',colInc:'Confirmados',colScore:'Pont. /90',noData:'Nenhum incidente confirmado ainda',
  rTitle:'Ranking de repórteres',rSub:'Só relatos confirmados dão pontos: +10, e mais +5 se você foi o primeiro.',colRep:'Repórter',colN:'Relatos',colPts:'Pontos',colAcc:'Precisão',noRep:'Ninguém relatou ainda',
  instT:'Adicione ao seu celular',instA:'Abre em tela cheia, como um app.',instB:'Instalar',instI:'Toque em Compartilhar (o quadrado com a seta) e depois em "Adicionar à Tela de Início".',instClose:'Fechar',live:'AO VIVO',htS:'Intervalo',ftS:'Fim'});
 more('el',{report:'Αναφορά',players:'Παίκτες',rank:'Κατάταξη',note:'Οι αναφορές είναι γνώμες φιλάθλων, όχι επίσημα στατιστικά.',
- hTitle:'Αγώνες',days:['Χθες','Σήμερα','Αύριο'],hLive:'Ζωντανά τώρα',hFeat:'Μεγάλα ματς',hAll:'Όλοι οι αγώνες',hOnly:'Αγώνες',hNone:'Δεν υπάρχουν αγώνες από τα πρωταθλήματά μας αυτή τη μέρα.',back:'Αγώνες',noLine:'Οι ενδεκάδες βγαίνουν συνήθως 20–60 λεπτά πριν από τη σέντρα.',notYet:'Δεν ξεκίνησε',kick:h=>'Έναρξη '+h,
+ hTitle:'Αγώνες',days:['Χθες','Σήμερα','Αύριο'],hLive:'Ζωντανά τώρα',hFeat:'Δημοφιλείς ομάδες',hAll:'Όλοι οι αγώνες',hOnly:'Αγώνες',hNone:'Δεν υπάρχουν αγώνες από τα πρωταθλήματά μας αυτή τη μέρα.',back:'Αγώνες',noLine:'Οι ενδεκάδες βγαίνουν συνήθως 20–60 λεπτά πριν από τη σέντρα.',notYet:'Δεν ξεκίνησε',kick:h=>'Έναρξη '+h,
  nickT:'Το ψευδώνυμό σου',nickSub:'Φαίνεται στην κατάταξη. Δεν χρειάζεται κωδικός.',save:'Αποθήκευση',change:'Αλλαγή ψευδωνύμου',
  where:'Πού βλέπεις τον αγώνα;',wStad:'Στο γήπεδο',wTv:'Στην τηλεόραση',s1:'Πάτησε τον παίκτη',s2:'Πάτησε τι έγινε',offPitch:'Βγήκαν από τον αγώνα',sentOff:'Αποβλήθηκε',
  nl:{pre:'Οι αναφορές ανοίγουν με την έναρξη του αγώνα.',ht:'Ημίχρονο. Οι αναφορές ανοίγουν ξανά στο δεύτερο ημίχρονο.',ft:'Τέλος αγώνα. Οι αναφορές έκλεισαν.'},
  feed:'Ζωντανές αναφορές',feedSub:n=>'Επιβεβαιώνεται όταν '+n+' διαφορετικοί φίλαθλοι αναφέρουν το ίδιο μέσα σε 90 δευτερόλεπτα.',fAll:'Όλες',fStad:'Από το γήπεδο',fTv:'Από την TV',split:(s,v)=>s+' γήπεδο · '+v+' TV',empty:'Καμία αναφορά ακόμα',
  fans:n=>n===1?'1 φίλαθλος':n+' φίλαθλοι',ok:'Επιβεβαιώθηκε',wait:'Σε αναμονή',no:'Δεν επιβεβαιώθηκε',you:'Εσύ',
- sent:'Στάλθηκε',waitT:'Αναμονή για επιβεβαίωση από άλλους φιλάθλους',undo:'Αναίρεση',undone:'Η αναφορά διαγράφηκε',dup:'Το έχεις ήδη αναφέρει',fast:'Περίμενε λίγα δευτερόλεπτα ανάμεσα στις αναφορές',netErr:'Δεν στάλθηκε. Έλεγξε τη σύνδεσή σου.',needNick:'Διάλεξε πρώτα ψευδώνυμο',
+ sent:'Στάλθηκε',undone:'Η αναφορά διαγράφηκε',dup:'Το έχεις ήδη αναφέρει',fast:'Περίμενε λίγα δευτερόλεπτα ανάμεσα στις αναφορές',netErr:'Δεν στάλθηκε. Έλεγξε τη σύνδεσή σου.',needNick:'Διάλεξε πρώτα ψευδώνυμο',
  conn:'Πρόβλημα σύνδεσης, νέα προσπάθεια…',noMatch:'Αυτός ο αγώνας δεν είναι ακόμα διαθέσιμος',loading:'Φόρτωση…',
  legend:'Χρώμα κάρτας = βάρος στη βαθμολογία',pTitle:'Βαθμός Fair Play, αυτός ο αγώνας',pSub:'Επιβεβαιωμένα περιστατικά × βάρος, ανά 90 λεπτά συμμετοχής (κάτω από 15 λεπτά μετράνε ως 15). Όσο πιο χαμηλά, τόσο πιο τίμιο παιχνίδι.',colPlayer:'Παίκτης',colMin:'Λεπτά',colTop:'Πιο συχνό',colInc:'Επιβεβ.',colScore:'Βαθμός /90',noData:'Κανένα επιβεβαιωμένο περιστατικό ακόμα',
  rTitle:'Κατάταξη ρεπόρτερ',rSub:'Μόνο οι επιβεβαιωμένες αναφορές δίνουν πόντους: +10, και +5 ακόμα αν ήσουν ο πρώτος.',colRep:'Ρεπόρτερ',colN:'Αναφορές',colPts:'Πόντοι',colAcc:'Ακρίβεια',noRep:'Κανείς δεν έχει κάνει αναφορά ακόμα',
@@ -320,15 +338,46 @@ const INCX={
  time:{el:['Καθυστέρηση','Καθυστέρησε επίτηδες το παιχνίδι'],es:['Perder tiempo','Ralentizó el juego a propósito'],de:['Zeitspiel','Verzögerte das Spiel absichtlich'],fr:['Gain de temps','A ralenti le jeu volontairement'],it:['Perdita di tempo','Ha rallentato il gioco apposta'],pt:['Cera','Atrasou o jogo de propósito']},
  aggr:{el:['Επιθετικότητα','Ήρθε σε αντιπαράθεση ή έσπρωξε αντίπαλο'],es:['Agresividad','Se encaró con un rival o lo empujó'],de:['Aggression','Ging auf einen Gegner los oder schubste ihn'],fr:['Agressivité','A bousculé ou affronté un adversaire'],it:['Aggressività','Ha affrontato o spinto un avversario'],pt:['Agressividade','Encarou ou empurrou um adversário']}};
 for(const i of INC)for(const l in INCX[i.id])[i[l],i['d'+l]]=INCX[i.id][l];
+// ---- sign-in texts ----
+const AUTHX={
+ en:{waitT:'It goes online in 30 seconds if other fans confirm it. If not, it stays private. Not sure? Take it back now.',undo:'Take back',soon:'Online soon',onlyYou:'only you can see this',feedHold:'Confirmed reports go online after 30 seconds. The rest stay private.',signT:'Sign in to report',signSub:'One account per fan keeps the reports honest. Only your nickname is shown to others.',signG:'Continue with Google',signA:'Continue with Apple',signOut:'Sign out',delAcc:'Delete account',delQ:'Delete your account and all your reports? This cannot be undone.',delOk:'Account deleted',needSign:'Sign in first',signErr:'Sign-in didn\'t work. Please try again.',nickBad:'Use 2 to 20 characters',nickTaken:'Someone already uses this nickname',onePhone:'Another account already reported from this phone in this match',limM:'You reached the limit for this match',limP:'You reached the limit for this player',blocked:'This account is blocked'},
+ tr:{waitT:'Diğer taraftarlar onaylarsa 30 saniye sonra yayına girer. Onaylanmazsa bizde kalır. Emin değilsen şimdi geri al.',undo:'Geri al',soon:'Birazdan yayında',onlyYou:'sadece sen görüyorsun',feedHold:'Onaylananlar 30 saniye sonra yayına girer. Diğerleri gizli kalır.',signT:'Bildirmek için giriş yap',signSub:'Her taraftara tek hesap, bildirimlerin dürüst kalmasını sağlar. Diğerleri sadece takma adını görür.',signG:'Google ile devam et',signA:'Apple ile devam et',signOut:'Çıkış yap',delAcc:'Hesabı sil',delQ:'Hesabın ve tüm bildirimlerin silinsin mi? Bu işlem geri alınamaz.',delOk:'Hesap silindi',needSign:'Önce giriş yap',signErr:'Giriş yapılamadı. Lütfen tekrar dene.',nickBad:'2 ile 20 karakter arasında olmalı',nickTaken:'Bu takma ad kullanılıyor',onePhone:'Bu maçta bu telefondan başka bir hesap bildirim yaptı',limM:'Bu maç için bildirim sınırına ulaştın',limP:'Bu oyuncu için bildirim sınırına ulaştın',blocked:'Bu hesap engellendi'},
+ es:{waitT:'Se publica en 30 segundos si otros aficionados lo confirman. Si no, queda en privado. ¿No estás seguro? Retíralo ahora.',undo:'Retirar',soon:'Pronto visible',onlyYou:'solo lo ves tú',feedHold:'Los confirmados se publican a los 30 segundos. El resto queda en privado.',signT:'Inicia sesión para reportar',signSub:'Una cuenta por aficionado mantiene los reportes honestos. Los demás solo ven tu apodo.',signG:'Continuar con Google',signA:'Continuar con Apple',signOut:'Cerrar sesión',delAcc:'Eliminar cuenta',delQ:'¿Eliminar tu cuenta y todos tus reportes? No se puede deshacer.',delOk:'Cuenta eliminada',needSign:'Primero inicia sesión',signErr:'No se pudo iniciar sesión. Inténtalo de nuevo.',nickBad:'Usa entre 2 y 20 caracteres',nickTaken:'Ese apodo ya está en uso',onePhone:'Otra cuenta ya reportó desde este teléfono en este partido',limM:'Has llegado al límite de este partido',limP:'Has llegado al límite para este jugador',blocked:'Esta cuenta está bloqueada'},
+ de:{waitT:'Geht in 30 Sekunden online, wenn andere Fans es bestätigen. Sonst bleibt es privat. Nicht sicher? Nimm es jetzt zurück.',undo:'Zurück',soon:'Gleich online',onlyYou:'nur für dich sichtbar',feedHold:'Bestätigte Meldungen gehen nach 30 Sekunden online. Der Rest bleibt privat.',signT:'Zum Melden anmelden',signSub:'Ein Konto pro Fan hält die Meldungen ehrlich. Andere sehen nur deinen Spitznamen.',signG:'Weiter mit Google',signA:'Weiter mit Apple',signOut:'Abmelden',delAcc:'Konto löschen',delQ:'Dein Konto und alle deine Meldungen löschen? Das kann nicht rückgängig gemacht werden.',delOk:'Konto gelöscht',needSign:'Melde dich zuerst an',signErr:'Anmeldung fehlgeschlagen. Bitte versuche es noch einmal.',nickBad:'2 bis 20 Zeichen verwenden',nickTaken:'Dieser Spitzname ist schon vergeben',onePhone:'Ein anderes Konto hat in diesem Spiel schon von diesem Handy gemeldet',limM:'Du hast das Limit für dieses Spiel erreicht',limP:'Du hast das Limit für diesen Spieler erreicht',blocked:'Dieses Konto ist gesperrt'},
+ fr:{waitT:'En ligne dans 30 secondes si d\'autres supporters confirment. Sinon, ça reste privé. Pas sûr ? Retire-le maintenant.',undo:'Retirer',soon:'Bientôt en ligne',onlyYou:'visible par toi seul',feedHold:'Les signalements confirmés sont publiés après 30 secondes. Les autres restent privés.',signT:'Connecte-toi pour signaler',signSub:'Un compte par supporter garde les signalements honnêtes. Les autres ne voient que ton pseudo.',signG:'Continuer avec Google',signA:'Continuer avec Apple',signOut:'Se déconnecter',delAcc:'Supprimer le compte',delQ:'Supprimer ton compte et tous tes signalements ? C\'est définitif.',delOk:'Compte supprimé',needSign:'Connecte-toi d\'abord',signErr:'La connexion a échoué. Réessaie.',nickBad:'Utilise 2 à 20 caractères',nickTaken:'Ce pseudo est déjà pris',onePhone:'Un autre compte a déjà signalé depuis ce téléphone pour ce match',limM:'Tu as atteint la limite pour ce match',limP:'Tu as atteint la limite pour ce joueur',blocked:'Ce compte est bloqué'},
+ it:{waitT:'Va online tra 30 secondi se altri tifosi confermano. Altrimenti resta privata. Hai dubbi? Ritirala ora.',undo:'Ritira',soon:'Presto online',onlyYou:'la vedi solo tu',feedHold:'Le segnalazioni confermate vanno online dopo 30 secondi. Le altre restano private.',signT:'Accedi per segnalare',signSub:'Un account per tifoso mantiene oneste le segnalazioni. Gli altri vedono solo il tuo nickname.',signG:'Continua con Google',signA:'Continua con Apple',signOut:'Esci',delAcc:'Elimina account',delQ:'Eliminare il tuo account e tutte le tue segnalazioni? Non si può annullare.',delOk:'Account eliminato',needSign:'Prima accedi',signErr:'Accesso non riuscito. Riprova.',nickBad:'Usa da 2 a 20 caratteri',nickTaken:'Questo nickname è già in uso',onePhone:'Un altro account ha già segnalato da questo telefono in questa partita',limM:'Hai raggiunto il limite per questa partita',limP:'Hai raggiunto il limite per questo giocatore',blocked:'Questo account è bloccato'},
+ pt:{waitT:'Vai ao ar em 30 segundos se outros torcedores confirmarem. Se não, fica privado. Na dúvida? Retire agora.',undo:'Retirar',soon:'Em breve no ar',onlyYou:'só você vê',feedHold:'Os relatos confirmados vão ao ar após 30 segundos. Os outros ficam privados.',signT:'Entre para relatar',signSub:'Uma conta por torcedor mantém os relatos honestos. Os outros só veem seu apelido.',signG:'Continuar com o Google',signA:'Continuar com a Apple',signOut:'Sair',delAcc:'Excluir conta',delQ:'Excluir sua conta e todos os seus relatos? Isso não pode ser desfeito.',delOk:'Conta excluída',needSign:'Entre primeiro',signErr:'Não foi possível entrar. Tente de novo.',nickBad:'Use de 2 a 20 caracteres',nickTaken:'Esse apelido já está em uso',onePhone:'Outra conta já relatou deste celular nesta partida',limM:'Você atingiu o limite desta partida',limP:'Você atingiu o limite para este jogador',blocked:'Esta conta está bloqueada'},
+ el:{waitT:'Δημοσιεύεται σε 30 δευτερόλεπτα αν το επιβεβαιώσουν άλλοι φίλαθλοι. Αλλιώς μένει ιδιωτική. Δεν είσαι σίγουρος; Πάρ\' την πίσω τώρα.',undo:'Αναίρεση',soon:'Σύντομα online',onlyYou:'τη βλέπεις μόνο εσύ',feedHold:'Οι επιβεβαιωμένες αναφορές δημοσιεύονται μετά από 30 δευτερόλεπτα. Οι υπόλοιπες μένουν ιδιωτικές.',signT:'Συνδέσου για να αναφέρεις',signSub:'Ένας λογαριασμός ανά φίλαθλο κρατά τις αναφορές ειλικρινείς. Οι άλλοι βλέπουν μόνο το ψευδώνυμό σου.',signG:'Συνέχεια με Google',signA:'Συνέχεια με Apple',signOut:'Αποσύνδεση',delAcc:'Διαγραφή λογαριασμού',delQ:'Να διαγραφούν ο λογαριασμός και όλες οι αναφορές σου; Δεν αναιρείται.',delOk:'Ο λογαριασμός διαγράφηκε',needSign:'Συνδέσου πρώτα',signErr:'Η σύνδεση απέτυχε. Δοκίμασε ξανά.',nickBad:'Χρησιμοποίησε 2 έως 20 χαρακτήρες',nickTaken:'Αυτό το ψευδώνυμο χρησιμοποιείται ήδη',onePhone:'Άλλος λογαριασμός έκανε ήδη αναφορά από αυτό το τηλέφωνο σε αυτόν τον αγώνα',limM:'Έφτασες το όριο για αυτόν τον αγώνα',limP:'Έφτασες το όριο για αυτόν τον παίκτη',blocked:'Αυτός ο λογαριασμός είναι αποκλεισμένος'}};
+for(const l in AUTHX)Object.assign(T[l],AUTHX[l]);
+// ---- what stadium fans saw (fixed answers; same list as add_seen() in the database) ----
+const SEEN={'dive':['nocontact','slight','upfast'],'fake':['nocontact','upfast','playon'],'time':['slowre','ballaway','staydown'],'dissent':['argue','surround','gesture'],'prov':['words','gesture','offball'],'cele':['fans','rivals','gesture'],'aggr':['push','faceoff','offball']};
+const SEENX={
+ en:{seenQ:'What did you see?',seenB:'Seen from the stands',seen:{nocontact:'No contact',slight:'Only slight contact',upfast:'Got up straight away',playon:'Played on normally',slowre:'Slow restart',ballaway:'Sent the ball away',staydown:'Stayed down',argue:'Kept arguing',surround:'Crowded the referee',gesture:'Gesture',words:'Words',offball:'Away from the ball',fans:'Towards the fans',rivals:'Towards opponents',push:'Push',faceoff:'Squared up'}},
+ tr:{seenQ:'Ne gördün?',seenB:'Tribünden görüldü',seen:{nocontact:'Temas yoktu',slight:'Çok hafif temas',upfast:'Hemen ayağa kalktı',playon:'Normal oynamaya devam etti',slowre:'Oyunu yavaş başlattı',ballaway:'Topu uzaklaştırdı',staydown:'Yerden kalkmadı',argue:'İtirazı sürdürdü',surround:'Hakemin etrafını sardı',gesture:'El kol hareketi',words:'Sözlü',offball:'Top uzaktayken',fans:'Tribünlere doğru',rivals:'Rakibe doğru',push:'İtme',faceoff:'Üstüne yürüme'}},
+ es:{seenQ:'¿Qué viste?',seenB:'Visto desde la grada',seen:{nocontact:'Sin contacto',slight:'Contacto leve',upfast:'Se levantó enseguida',playon:'Siguió jugando normal',slowre:'Reanudó despacio',ballaway:'Alejó el balón',staydown:'Se quedó en el suelo',argue:'Siguió protestando',surround:'Rodeó al árbitro',gesture:'Gesto',words:'Palabras',offball:'Lejos del balón',fans:'Hacia la afición',rivals:'Hacia los rivales',push:'Empujón',faceoff:'Se encaró'}},
+ de:{seenQ:'Was hast du gesehen?',seenB:'Im Stadion gesehen',seen:{nocontact:'Kein Kontakt',slight:'Nur leichter Kontakt',upfast:'Stand sofort auf',playon:'Spielte normal weiter',slowre:'Langsame Ausführung',ballaway:'Ball weggeschlagen',staydown:'Blieb liegen',argue:'Meckerte weiter',surround:'Bedrängte den Schiri',gesture:'Geste',words:'Worte',offball:'Abseits des Balls',fans:'Richtung Fans',rivals:'Richtung Gegner',push:'Schubser',faceoff:'Baute sich auf'}},
+ fr:{seenQ:'Qu\'as-tu vu ?',seenB:'Vu du stade',seen:{nocontact:'Aucun contact',slight:'Contact léger',upfast:'Relevé aussitôt',playon:'A continué à jouer',slowre:'Reprise lente',ballaway:'A éloigné le ballon',staydown:'Resté au sol',argue:'A continué à contester',surround:'A entouré l\'arbitre',gesture:'Geste',words:'Paroles',offball:'Loin du ballon',fans:'Vers les supporters',rivals:'Vers les adversaires',push:'Poussée',faceoff:'Face-à-face'}},
+ it:{seenQ:'Che cosa hai visto?',seenB:'Visto dallo stadio',seen:{nocontact:'Nessun contatto',slight:'Contatto lieve',upfast:'Si è rialzato subito',playon:'Ha continuato a giocare',slowre:'Ripresa lenta',ballaway:'Ha allontanato il pallone',staydown:'È rimasto a terra',argue:'Ha continuato a protestare',surround:'Ha accerchiato l\'arbitro',gesture:'Gesto',words:'Parole',offball:'Lontano dal pallone',fans:'Verso i tifosi',rivals:'Verso gli avversari',push:'Spinta',faceoff:'Faccia a faccia'}},
+ pt:{seenQ:'O que você viu?',seenB:'Visto do estádio',seen:{nocontact:'Sem contato',slight:'Contato leve',upfast:'Levantou na hora',playon:'Seguiu jogando normal',slowre:'Reinício lento',ballaway:'Afastou a bola',staydown:'Ficou no chão',argue:'Continuou reclamando',surround:'Cercou o árbitro',gesture:'Gesto',words:'Palavras',offball:'Longe da bola',fans:'Para a torcida',rivals:'Para os rivais',push:'Empurrão',faceoff:'Encarou'}},
+ el:{seenQ:'Τι είδες;',seenB:'Από το γήπεδο',seen:{nocontact:'Καμία επαφή',slight:'Ελαφριά επαφή',upfast:'Σηκώθηκε αμέσως',playon:'Συνέχισε κανονικά',slowre:'Αργή επανέναρξη',ballaway:'Έδιωξε την μπάλα',staydown:'Έμεινε κάτω',argue:'Συνέχισε να διαμαρτύρεται',surround:'Περικύκλωσε τον διαιτητή',gesture:'Χειρονομία',words:'Λόγια',offball:'Μακριά από την μπάλα',fans:'Προς τους φιλάθλους',rivals:'Προς τους αντιπάλους',push:'Σπρώξιμο',faceoff:'Πρόσωπο με πρόσωπο'}}};
+for(const l in SEENX)Object.assign(T[l],SEENX[l]);
+// ---- good acts: same rules, own score (ids and weights also in migrations 003 and 004) ----
+const GOOD=[{"id": "help", "w": 1, "good": 1, "en": "Helped an Opponent", "den": "Helped them up or comforted them", "tr": "Rakibe Yardım", "dtr": "Rakibi yerden kaldırdı veya teselli etti", "es": "Ayudó a un rival", "des": "Lo levantó o lo consoló", "de": "Half dem Gegner", "dde": "Half ihm auf oder tröstete ihn", "fr": "A aidé un adversaire", "dfr": "L’a relevé ou consolé", "it": "Ha aiutato un avversario", "dit": "Lo ha rialzato o consolato", "pt": "Ajudou um rival", "dpt": "Levantou ou consolou o rival", "el": "Βοήθησε αντίπαλο", "del": "Τον σήκωσε ή τον παρηγόρησε"}, {"id": "ballback", "w": 1, "good": 1, "en": "Gave the Ball Back", "den": "Returned it after a stop for an injury", "tr": "Topu Geri Verme", "dtr": "Sakatlık için duran oyunda topu rakibe verdi", "es": "Devolvió el balón", "des": "Lo devolvió tras parar por una lesión", "de": "Gab den Ball zurück", "dde": "Nach einer Unterbrechung wegen Verletzung", "fr": "A rendu le ballon", "dfr": "Après un arrêt pour blessure", "it": "Ha restituito il pallone", "dit": "Dopo uno stop per infortunio", "pt": "Devolveu a bola", "dpt": "Depois de uma parada por lesão", "el": "Επέστρεψε την μπάλα", "del": "Μετά από διακοπή για τραυματισμό"}, {"id": "sorry", "w": 2, "good": 1, "en": "Apology", "den": "Said sorry after a foul", "tr": "Özür Dileme", "dtr": "Faulden sonra özür diledi", "es": "Disculpa", "des": "Pidió perdón tras una falta", "de": "Entschuldigung", "dde": "Entschuldigte sich nach einem Foul", "fr": "Excuses", "dfr": "S’est excusé après une faute", "it": "Scuse", "dit": "Si è scusato dopo un fallo", "pt": "Desculpas", "dpt": "Pediu desculpas depois de uma falta", "el": "Συγγνώμη", "del": "Ζήτησε συγγνώμη μετά από φάουλ"}, {"id": "calm", "w": 2, "good": 1, "en": "Calmed Things Down", "den": "Pulled teammates away from the referee or a fight", "tr": "Ortamı Sakinleştirme", "dtr": "Arkadaşlarını hakemden veya kavgadan uzaklaştırdı", "es": "Puso calma", "des": "Apartó a compañeros del árbitro o de una pelea", "de": "Beruhigte die Lage", "dde": "Zog Mitspieler vom Schiri oder aus einem Streit weg", "fr": "A calmé le jeu", "dfr": "A éloigné ses coéquipiers de l’arbitre ou d’une bagarre", "it": "Ha calmato gli animi", "dit": "Ha allontanato i compagni dall’arbitro o da una lite", "pt": "Acalmou os ânimos", "dpt": "Afastou colegas do árbitro ou de uma briga", "el": "Ηρέμησε τα πνεύματα", "del": "Απομάκρυνε συμπαίκτες από τον διαιτητή ή από καβγά"}, {"id": "honest", "w": 3, "good": 1, "en": "Told the Truth", "den": "Admitted the truth to the referee", "tr": "Doğruyu Söyleme", "dtr": "Hakeme gerçeği söyledi", "es": "Dijo la verdad", "des": "Admitió la verdad ante el árbitro", "de": "Sagte die Wahrheit", "dde": "Gab es vor dem Schiri zu", "fr": "A dit la vérité", "dfr": "A avoué la vérité à l’arbitre", "it": "Ha detto la verità", "dit": "Ha ammesso la verità all’arbitro", "pt": "Disse a verdade", "dpt": "Admitiu a verdade ao árbitro", "el": "Είπε την αλήθεια", "del": "Παραδέχτηκε την αλήθεια στον διαιτητή"}, {"id": "giveup", "w": 3, "good": 1, "en": "Gave Up an Advantage", "den": "Stopped playing because an opponent was hurt", "tr": "Avantajdan Vazgeçme", "dtr": "Rakip sakatlanınca atağı bıraktı", "es": "Renunció a la ventaja", "des": "Paró de jugar porque un rival estaba lesionado", "de": "Verzichtete auf Vorteil", "dde": "Hörte auf, weil ein Gegner verletzt war", "fr": "A renoncé à l’avantage", "dfr": "A arrêté de jouer car un adversaire était blessé", "it": "Ha rinunciato al vantaggio", "dit": "Si è fermato perché un avversario era a terra", "pt": "Abriu mão da vantagem", "dpt": "Parou porque um rival estava machucado", "el": "Θυσίασε πλεονέκτημα", "del": "Σταμάτησε επειδή χτύπησε αντίπαλος"}];
+const GOODX={"en": {"kBad": "Unsporting", "kGood": "Sporting", "gTitle": "Good acts, this match", "gSub": "Confirmed good acts × weight, per 90 minutes played. Higher is better. Good acts do not cancel bad ones.", "gNone": "No confirmed good acts yet", "sSubB": "Based on reports confirmed by fans, not official statistics. The score is the weight of the good acts per 90 minutes played.", "sRowG": "Good acts: {a} · Matches: {m}"}, "tr": {"kBad": "Centilmence değil", "kGood": "Centilmence", "gTitle": "Bu maçtaki güzel hareketler", "gSub": "Onaylanan güzel hareketler × ağırlık, oynanan 90 dakika başına. Yüksek olan daha iyi. Güzel hareketler kötüleri silmez.", "gNone": "Henüz onaylanmış güzel hareket yok", "sSubB": "Taraftarların onayladığı bildirimlere dayanır, resmi istatistik değildir. Skor, güzel hareketlerin ağırlığının oynanan 90 dakikaya oranıdır.", "sRowG": "{a} güzel hareket · {m} maç"}, "es": {"kBad": "Antideportivo", "kGood": "Deportivo", "gTitle": "Buenos gestos, este partido", "gSub": "Buenos gestos confirmados × peso, por cada 90 minutos jugados. Más alto es mejor. No borran los malos.", "gNone": "Aún no hay buenos gestos confirmados", "sSubB": "Se basa en reportes confirmados por aficionados, no en estadísticas oficiales. La puntuación es el peso de los buenos gestos por cada 90 minutos jugados.", "sRowG": "Buenos gestos: {a} · Partidos: {m}"}, "de": {"kBad": "Unfair", "kGood": "Fair", "gTitle": "Gute Aktionen, dieses Spiel", "gSub": "Bestätigte gute Aktionen × Gewicht, pro 90 gespielte Minuten. Höher ist besser. Gute Aktionen löschen schlechte nicht.", "gNone": "Noch keine bestätigten guten Aktionen", "sSubB": "Beruht auf von Fans bestätigten Meldungen, nicht auf offizieller Statistik. Der Wert ist das Gewicht der guten Aktionen pro 90 gespielte Minuten.", "sRowG": "Gute Aktionen: {a} · Spiele: {m}"}, "fr": {"kBad": "Antisportif", "kGood": "Fair-play", "gTitle": "Beaux gestes, ce match", "gSub": "Beaux gestes confirmés × poids, par 90 minutes jouées. Plus haut, c’est mieux. Ils n’effacent pas les mauvais.", "gNone": "Pas encore de beau geste confirmé", "sSubB": "Basé sur des signalements confirmés par les supporters, pas sur des statistiques officielles. Le score est le poids des beaux gestes par 90 minutes jouées.", "sRowG": "Beaux gestes : {a} · Matchs : {m}"}, "it": {"kBad": "Antisportivo", "kGood": "Sportivo", "gTitle": "Bei gesti, questa partita", "gSub": "Bei gesti confermati × peso, ogni 90 minuti giocati. Più alto è meglio. Non cancellano quelli brutti.", "gNone": "Ancora nessun bel gesto confermato", "sSubB": "Si basa su segnalazioni confermate dai tifosi, non su statistiche ufficiali. Il punteggio è il peso dei bei gesti ogni 90 minuti giocati.", "sRowG": "Bei gesti: {a} · Partite: {m}"}, "pt": {"kBad": "Antidesportivo", "kGood": "Esportivo", "gTitle": "Bons gestos, este jogo", "gSub": "Bons gestos confirmados × peso, por 90 minutos jogados. Mais alto é melhor. Eles não apagam os ruins.", "gNone": "Ainda não há bons gestos confirmados", "sSubB": "Baseado em relatos confirmados por torcedores, não em estatísticas oficiais. A pontuação é o peso dos bons gestos por 90 minutos jogados.", "sRowG": "Bons gestos: {a} · Jogos: {m}"}, "el": {"kBad": "Αντιαθλητικό", "kGood": "Αθλητικό", "gTitle": "Καλές πράξεις, αυτός ο αγώνας", "gSub": "Επιβεβαιωμένες καλές πράξεις × βάρος, ανά 90 λεπτά παιχνιδιού. Το υψηλότερο είναι καλύτερο. Δεν σβήνουν τις κακές.", "gNone": "Καμία επιβεβαιωμένη καλή πράξη ακόμα", "sSubB": "Βασίζεται σε αναφορές που επιβεβαίωσαν φίλαθλοι, όχι σε επίσημα στατιστικά. Η βαθμολογία είναι το βάρος των καλών πράξεων ανά 90 λεπτά παιχνιδιού.", "sRowG": "Καλές πράξεις: {a} · Αγώνες: {m}"}};
+for(const l in GOODX)Object.assign(T[l],GOODX[l]);
+const cardOf=i=>i.good?`<span class="card g${i.w}">+${i.w}</span>`:`<span class="card w${i.w}"></span>`;
+// ---- season list, least to most gentlemanly ----
+const SEASX={"en": {"sTab": "Season", "sTitle": "Season list", "sWorst": "Least gentlemanly", "sBest": "Most gentlemanly", "sSub": "Based on reports confirmed by fans, not official statistics. The score is the weight of the acts per 90 minutes played.", "sRule": "A player appears after {m} matches and {n} minutes, counting only matches at least {r} fans reported in. “Least gentlemanly” needs reports in 2 or more matches.", "sNone": "No list yet. It fills up as fans report more matches.", "sRow": "Acts: {a} · Matches: {m}", "sM": "matches", "sClean": "No confirmed acts"}, "tr": {"sTab": "Sezon", "sTitle": "Sezon listesi", "sWorst": "En az centilmen", "sBest": "En centilmen", "sSub": "Taraftarların onayladığı bildirimlere dayanır, resmi istatistik değildir. Skor, hareketlerin ağırlığının oynanan 90 dakikaya oranıdır.", "sRule": "Bir oyuncu {m} maç ve {n} dakikadan sonra listeye girer. Yalnızca en az {r} taraftarın bildirim yaptığı maçlar sayılır. “En az centilmen” için en az 2 ayrı maçta bildirim gerekir.", "sNone": "Henüz liste yok. Taraftarlar bildirim yaptıkça dolacak.", "sRow": "{a} hareket · {m} maç", "sM": "maç", "sClean": "Onaylanmış hareket yok"}, "es": {"sTab": "Temporada", "sTitle": "Lista de la temporada", "sWorst": "Menos caballerosos", "sBest": "Más caballerosos", "sSub": "Se basa en reportes confirmados por aficionados, no en estadísticas oficiales. La puntuación es el peso de las acciones por cada 90 minutos jugados.", "sRule": "Un jugador aparece tras {m} partidos y {n} minutos, contando solo partidos con reportes de al menos {r} aficionados. “Menos caballerosos” exige reportes en 2 o más partidos.", "sNone": "Aún no hay lista. Se llenará con los reportes de los aficionados.", "sRow": "Acciones: {a} · Partidos: {m}", "sM": "partidos", "sClean": "Sin acciones confirmadas"}, "de": {"sTab": "Saison", "sTitle": "Saisonliste", "sWorst": "Am wenigsten fair", "sBest": "Am fairsten", "sSub": "Beruht auf von Fans bestätigten Meldungen, nicht auf offizieller Statistik. Der Wert ist das Gewicht der Aktionen pro 90 gespielte Minuten.", "sRule": "Ein Spieler erscheint nach {m} Spielen und {n} Minuten. Es zählen nur Spiele, in denen mindestens {r} Fans gemeldet haben. „Am wenigsten fair“ braucht Meldungen in 2 oder mehr Spielen.", "sNone": "Noch keine Liste. Sie füllt sich mit den Meldungen der Fans.", "sRow": "Aktionen: {a} · Spiele: {m}", "sM": "Spiele", "sClean": "Keine bestätigten Aktionen"}, "fr": {"sTab": "Saison", "sTitle": "Liste de la saison", "sWorst": "Les moins fair-play", "sBest": "Les plus fair-play", "sSub": "Basé sur des signalements confirmés par les supporters, pas sur des statistiques officielles. Le score est le poids des gestes par 90 minutes jouées.", "sRule": "Un joueur apparaît après {m} matchs et {n} minutes, en comptant seulement les matchs signalés par au moins {r} supporters. « Les moins fair-play » exige des signalements dans 2 matchs ou plus.", "sNone": "Pas encore de liste. Elle se remplira avec les signalements des supporters.", "sRow": "Gestes : {a} · Matchs : {m}", "sM": "matchs", "sClean": "Aucun geste confirmé"}, "it": {"sTab": "Stagione", "sTitle": "Lista della stagione", "sWorst": "Meno corretti", "sBest": "Più corretti", "sSub": "Si basa su segnalazioni confermate dai tifosi, non su statistiche ufficiali. Il punteggio è il peso dei gesti ogni 90 minuti giocati.", "sRule": "Un giocatore appare dopo {m} partite e {n} minuti, contando solo le partite con segnalazioni di almeno {r} tifosi. “Meno corretti” richiede segnalazioni in 2 o più partite.", "sNone": "Ancora nessuna lista. Si riempirà con le segnalazioni dei tifosi.", "sRow": "Gesti: {a} · Partite: {m}", "sM": "partite", "sClean": "Nessun gesto confermato"}, "pt": {"sTab": "Temporada", "sTitle": "Lista da temporada", "sWorst": "Menos cavalheiros", "sBest": "Mais cavalheiros", "sSub": "Baseado em relatos confirmados por torcedores, não em estatísticas oficiais. A pontuação é o peso das ações por 90 minutos jogados.", "sRule": "Um jogador aparece após {m} jogos e {n} minutos, contando só jogos com relatos de pelo menos {r} torcedores. “Menos cavalheiros” exige relatos em 2 ou mais jogos.", "sNone": "Ainda não há lista. Ela se enche com os relatos dos torcedores.", "sRow": "Ações: {a} · Jogos: {m}", "sM": "jogos", "sClean": "Nenhuma ação confirmada"}, "el": {"sTab": "Σεζόν", "sTitle": "Λίστα της σεζόν", "sWorst": "Λιγότερο τζέντλεμαν", "sBest": "Πιο τζέντλεμαν", "sSub": "Βασίζεται σε αναφορές που επιβεβαίωσαν φίλαθλοι, όχι σε επίσημα στατιστικά. Η βαθμολογία είναι το βάρος των πράξεων ανά 90 λεπτά παιχνιδιού.", "sRule": "Ένας παίκτης εμφανίζεται μετά από {m} αγώνες και {n} λεπτά. Μετρούν μόνο αγώνες με αναφορές από τουλάχιστον {r} φιλάθλους. Το «Λιγότερο τζέντλεμαν» θέλει αναφορές σε 2 ή περισσότερους αγώνες.", "sNone": "Δεν υπάρχει λίστα ακόμα. Θα γεμίσει με τις αναφορές των φιλάθλων.", "sRow": "Πράξεις: {a} · Αγώνες: {m}", "sM": "αγώνες", "sClean": "Καμία επιβεβαιωμένη πράξη"}};
+for(const l in SEASX)Object.assign(T[l],SEASX[l]);
 const POS={GK:0,DF:1,MF:2,FW:3};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem('fp_'+k);if(v===null)localStorage.removeItem('fp_'+k);else localStorage.setItem('fp_'+k,v)}catch(e){return null}};
 const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
-if(!LS('rep'))LS('rep',rid(8));if(!LS('sec'))LS('sec',rid(16));
-const S={lang:LS('lang')||((navigator.languages||[navigator.language]).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>T[l])||'en'),day:0,list:null,view:'report',side:'h',sel:null,where:LS('where')||'tv',filter:'all',nick:LS('nick')||'',editNick:false,rep:LS('rep'),sec:LS('sec'),pin:LS('pin')||'',
- showAdmin:/admin/.test(location.hash)||!!LS('pin'),m:null,pl:[],ev:[],rp:[],err:false,loaded:false,toast:null,a:{side:'h',mode:'sub',off:null,line:'h'},aErr:''};
-const t=()=>T[S.lang],I=id=>INC.find(i=>i.id===id),P=pid=>S.pl.find(p=>p.pid===pid);
+if(!LS('dev'))LS('dev',rid(16));LS('rep',null);LS('sec',null);LS('nick',null); // dev: this phone; nickname now belongs to the account
+const S={lang:LS('lang')||((navigator.languages||[navigator.language]).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>T[l])||'en'),day:0,list:null,view:'report',side:'h',sel:null,where:LS('where')||'tv',filter:'all',nick:'',editNick:false,rep:'',ses:null,known:false,nErr:'',nDraft:null,pin:LS('pin')||'',
+ showAdmin:/admin/.test(location.hash)||!!LS('pin'),m:null,pl:[],ev:[],rp:[],my:[],rk:[],err:false,loaded:false,toast:null,a:{side:'h',mode:'sub',off:null,line:'h'},aErr:''};
+const t=()=>T[S.lang],I=id=>INC.find(i=>i.id===id)||GOOD.find(i=>i.id===id),P=pid=>S.pl.find(p=>p.pid===pid);
 const short=n=>{const w=String(n).trim().split(/\s+/);return w.length>1?w[w.length-1]:w[0]};
 const club=k=>k==='h'?S.m.home:S.m.away;
 
@@ -358,6 +407,7 @@ const shBall=p=>{const k=club(p.team).kit;return `<span class="sh" style="backgr
 async function api(path,opt={}){
  const h={apikey:SB_KEY,'Content-Type':'application/json'};
  if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;
+ if(opt.auth)h.Authorization='Bearer '+await token();
  if(opt.prefer)h.Prefer=opt.prefer;
  const r=await fetch(SB_URL+'/rest/v1/'+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'});
  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
@@ -365,14 +415,63 @@ async function api(path,opt={}){
  return j;
 }
 const rpc=(fn,body)=>api('rpc/'+fn,{method:'POST',body});
-let lastUpd=null,lastSig='',polling=false;
+const arpc=(fn,body)=>api('rpc/'+fn,{method:'POST',body:body||{},auth:true}); // as the signed-in fan
+
+// ---- sign-in (Supabase Auth, PKCE) ----
+const readSes=()=>{try{const s=JSON.parse(LS('ses')||'null');return s&&s.at&&s.rt?s:null}catch(e){return null}};
+S.ses=readSes();
+function keepSes(j){S.ses={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};LS('ses',JSON.stringify(S.ses))}
+function dropSes(){S.ses=null;S.known=false;S.my=[];S.nick='';S.rep='';S.editNick=false;S.nErr='';S.nDraft=null;LS('ses',null)}
+async function authPost(path,body,at){
+ const h={apikey:SB_KEY,'Content-Type':'application/json'};if(at)h.Authorization='Bearer '+at;
+ const r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:h,body:JSON.stringify(body||{})});
+ const j=await r.json().catch(()=>null);
+ if(!r.ok){const e=new Error('auth '+r.status);e.status=r.status;throw e}
+ return j;
+}
+async function freshToken(){
+ S.ses=readSes(); // another tab may have renewed it already
+ if(!S.ses){dropSes();throw new Error('sign in first')}
+ if(S.ses.exp-Date.now()>60000)return S.ses.at;
+ try{keepSes(await authPost('token?grant_type=refresh_token',{refresh_token:S.ses.rt}))}
+ catch(e){if(e.status>=400&&e.status<500&&e.status!==429){dropSes();throw new Error('sign in first')}throw e}
+ return S.ses.at;
+}
+let renewing=null;
+const token=()=>renewing??=(navigator.locks?navigator.locks.request('fp_ses',freshToken):freshToken()).finally(()=>{renewing=null});
+async function signIn(provider){
+ const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const ver=rid(32),ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
+ LS('pkce',ver);LS('ret',location.search);
+ location.href=SB_URL+'/auth/v1/authorize?'+new URLSearchParams({provider,redirect_to:location.origin+location.pathname,code_challenge:ch,code_challenge_method:'s256'});
+}
+// Back from Google: swap the one-time code for a session, then return to the match the fan came from.
+async function finishSignIn(){
+ const q=new URLSearchParams(location.search),ver=LS('pkce');
+ if(!ver||!(q.has('code')||q.has('error')))return false;
+ const ret=LS('ret')||'';LS('pkce',null);LS('ret',null);
+ try{if(!q.has('code'))throw new Error('refused');keepSes(await authPost('token?grant_type=pkce',{auth_code:q.get('code'),code_verifier:ver}))}
+ catch(e){if(q.get('error')!=='access_denied')LS('signErr','1')}
+ location.replace(location.pathname+(/^\?m=[a-z0-9-]{1,30}$/.test(ret)?ret:''));
+ return true;
+}
+async function loadMe(){
+ if(!S.ses)return;
+ try{const p=await arpc('me');S.known=true;if(p){S.nick=p.nick;S.rep=p.rep}else{S.nick='';S.rep=''}}
+ catch(e){if(S.ses&&e.status===401)dropSes()}
+ renderMain();
+}
+const authMsg=m=>{const x=t();return /sign in first|JWT|permission denied/.test(m)?x.needSign:/pick a nick/.test(m)?x.needNick:/nickname taken/.test(m)?x.nickTaken:/bad nick/.test(m)?x.nickBad:/one account/.test(m)?x.onePhone:/match limit/.test(m)?x.limM:/player limit/.test(m)?x.limP:/blocked/.test(m)?x.blocked:x.netErr};
+let rankAt=0,lastUpd=null,lastSig='',polling=false;
 async function poll(force){
  if(polling)return;polling=true;
  try{
   const [m]=await api(`matches?id=eq.${MID}&select=*`);
   if(!m){S.err=false;S.noMatch=true;polling=false;renderBoard();return}
   S.noMatch=false;
-  const rp=await api(`reports?match_id=eq.${MID}&select=id,rep,nick,pid,inc,src,half,minute,created_at&order=id`);
+  const rp=await api(`reports?match_id=eq.${MID}&select=id,rep,nick,pid,inc,src,half,minute,created_at,grp,seen&order=id`);
+  if(S.ses&&S.rep)try{S.my=await arpc('my_reports',{mid:MID})}catch(e){if(!S.ses)S.my=[]}
+  if(S.view==='rank'&&(force||Date.now()-rankAt>9000)){S.rk=await rpc('reporter_rank',{mid:MID});rankAt=Date.now()}
   if(force||m.updated_at!==lastUpd){
    const [pl,ev]=await Promise.all([api(`players?match_id=eq.${MID}&select=*&order=num`),api(`events?match_id=eq.${MID}&select=*&order=id`)]);
    S.pl=pl;S.ev=ev;lastUpd=m.updated_at;
@@ -380,13 +479,16 @@ async function poll(force){
   S.m=m;S.rp=rp;S.err=false;S.loaded=true;
  }catch(e){S.err=true}
  polling=false;
- const sig=JSON.stringify([S.err,S.m&&S.m.updated_at,S.m&&S.m.phase,S.rp.map(r=>r.id).join(',')]);
+ const sig=JSON.stringify([S.err,S.m&&S.m.updated_at,S.m&&S.m.phase,S.rp.map(r=>r.id).join(','),S.rp.map(r=>r.seen).join(),S.my.map(r=>r.id+':'+r.ok+r.seen).join(','),S.view==='rank'&&S.rk]);
  renderBoard();
+ if(S.ses&&!S.known&&!S.err)loadMe();
  if(sig!==lastSig||force){lastSig=sig;renderMain()}
 }
 
 // ---- match logic ----
 const live=()=>!!S.m&&(S.m.phase==='h1'||S.m.phase==='h2');
+const sinceWhistle=()=>S.m&&S.m.phase_at&&/^(ht|ft)$/.test(S.m.phase)?Date.now()-Date.parse(S.m.phase_at):Infinity;
+const open_=()=>live()||sinceWhistle()<60000; // late streams: one more minute after the whistle
 const hhmm=iso=>new Date(iso).toLocaleTimeString(S.lang==='en'?'en-GB':S.lang,{hour:'2-digit',minute:'2-digit'});
 function clockMin(m){const from=m.phase==='h1'?m.h1_at:m.h2_at;return (m.phase==='h1'?0:45)+Math.max(1,Math.floor((Date.now()-Date.parse(from))/60000)+1)}
 function curMin(){const m=S.m;if(!m)return 0;
@@ -403,28 +505,34 @@ function lineup(){
   if(e.kind==='red'){const r=M[e.data.pid];if(r){r.st='red';r.out=e.minute}}}
  return M}
 function played(pid,L){const s=L[pid];if(!s||s.st==='bench'||!S.m||S.m.phase==='pre')return 0;const end=s.out??curMin();return Math.max(0,end-s.in)}
+// S.rp: confirmed reports that are online. S.my: this fan's own, also the private ones.
 function clusters(){
- const g={},out=[];
- for(const r of S.rp)(g[r.pid+'|'+r.inc]??=[]).push(r);
- for(const k in g){let c=null;
-  for(const r of g[k]){const ts=Date.parse(r.created_at);
-   if(!c||ts-c.t0>90000){c={pid:r.pid,inc:r.inc,t0:ts,min:r.minute,half:r.half,first:r.rep,rs:[],reps:new Set()};out.push(c)}
-   if(!c.reps.has(r.rep)){c.reps.add(r.rep);c.rs.push(r)}}}
- const need=S.m?S.m.confirm_n:2;
- for(const c of out){c.n=c.reps.size;c.sd=c.rs.filter(r=>r.src==='stad').length;
-  c.st=c.n>=need?'ok':(live()&&Date.now()-c.t0<120000?'wait':'no');c.mine=c.reps.has(S.rep)}
- return out.sort((a,b)=>b.t0-a.t0)}
-function reporters(C){
- const R={};
- for(const r of S.rp){const x=R[r.rep]??={rep:r.rep,nick:r.nick,n:0,ok:0,wait:0,pts:0};x.n++;x.nick=r.nick}
- for(const c of C)for(const rep of c.reps){const x=R[rep];if(!x)continue;
-  if(c.st==='ok'){x.ok++;x.pts+=10;if(c.first===rep)x.pts+=5}else if(c.st==='wait')x.wait++}
- return Object.values(R).map(x=>({...x,acc:x.n-x.wait>0?Math.round(100*x.ok/(x.n-x.wait)):null})).sort((a,b)=>b.pts-a.pts||b.ok-a.ok)}
+ const g={};
+ const add=(r,pub)=>{const c=g[r.grp]??={pid:r.pid,inc:r.inc,t0:Date.parse(r.t0||r.created_at),min:r.minute,half:r.half,rs:[],reps:new Set(),pub,ok:pub||r.ok,fans:r.fans||0};
+  if(!c.reps.has(r.rep)){c.reps.add(r.rep);c.rs.push(r)}};
+ for(const r of S.rp)add(r,true);
+ for(const r of S.my)add(r,false);
+ return Object.values(g).map(c=>{c.n=c.reps.size;c.sd=c.rs.filter(r=>r.src==='stad').length;
+  c.st=c.ok?'ok':(Date.now()-c.t0<120000?'wait':'no');c.mine=!!S.rep&&c.reps.has(S.rep);return c}).sort((a,b)=>b.t0-a.t0)}
 
 // ---- home page: the day's matches ----
 const LG=["UEFA Champions League","UEFA Europa League","UEFA Conference League","UEFA Super Cup","Copa Libertadores","Copa Sudamericana","Recopa Sudamericana","CONCACAF Champions Cup",'Süper Lig','Premier League','La Liga','Bundesliga','Serie A','Ligue 1','Eredivisie','Primeira Liga','Belgian Pro League','Scottish Premiership','Greek Super League','Austrian Bundesliga','Swiss Super League','MLS','Brasileirão','Liga Profesional Argentina',"Türkiye Kupası","Türkiye Süper Kupa","FA Cup","EFL Cup","Community Shield","Copa del Rey","Supercopa de España","DFB-Pokal","German Super Cup","Coppa Italia","Supercoppa Italiana","Coupe de France","Trophée des Champions","KNVB Beker","Dutch Super Cup","Taça de Portugal","Taça da Liga","Supertaça de Portugal","Belgian Cup","Belgian Super Cup","Scottish Cup","Scottish League Cup","Greek Cup","Greek Super Cup","Austrian Cup","Swiss Cup","US Open Cup","Copa do Brasil","Supercopa do Brasil","Copa Argentina","Supercopa Argentina","Trofeo de Campeones"];
 let homeReq=0;
+async function pollSeason(){
+ const req=++homeReq,best=!!S.best;
+ try{const j=await rpc('season_list',{best});if(req!==homeReq)return;S.sea=j;S.err=false}catch(e){if(req!==homeReq)return;S.err=true}
+ renderHome();
+}
+function vSeason(){
+ const x=t(),j=S.sea,fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]),val=r=>+(S.best?r.gscore:r.score),max=j?Math.max(.01,...j.rows.map(val)):1;
+ return `<p class="hint" style="margin:0 0 12px">${S.best?x.sSubB:x.sSub}</p>
+ <div class="seg" role="group" aria-label="${x.sTitle}">${[[0,x.sWorst],[1,x.sBest]].map(([k,l])=>`<button id="sb-${k}" data-best="${k}" aria-pressed="${!!S.best===!!k}">${l}</button>`).join('')}</div>`
+ +(!j?(S.err?'':`<p class="hint">${x.loading}</p>`):!j.rows.length?`<p class="closed">${x.sNone}</p>`
+  :`<ol class="sea${S.best?' good':''}">${j.rows.map((r,i)=>`<li><span class="m">${i+1}</span><div><div class="who"><span class="tdot" style="background:${/^#[0-9a-f]{3,8}$/i.test(r.shirt||'')?r.shirt:'#999'}"></span>${esc(r.name)} <span class="what">· ${esc(r.team)}</span></div><div class="what">${S.best&&r.good?fill(x.sRowG,{a:r.good,m:r.matches})+' · '+esc(I(r.gtop)[S.lang]):r.acts?fill(x.sRow,{a:r.acts,m:r.matches})+' · '+esc(I(r.top)[S.lang]):x.sClean+' · '+r.matches+' '+x.sM}</div></div><span class="ss"><span class="sbar"><i style="width:${Math.round(100*val(r)/max)}%"></i></span>${val(r).toFixed(2)}</span></li>`).join('')}</ol>`)
+ +(j?`<p class="hint">${fill(x.sRule,{m:j.rules.matches,n:j.rules.minutes,r:j.rules.reporters})}</p>`:'');
+}
 async function pollHome(){
+ if(S.day==='s')return pollSeason();
  const req=++homeReq,a=new Date();a.setHours(0,0,0,0);a.setDate(a.getDate()+S.day);const b=new Date(a);b.setDate(b.getDate()+1);
  try{
   const l=await api(`matches?select=id,home,away,phase,h1_at,h2_at,goals,league,kickoff,featured,status&kickoff=gte.${a.toISOString()}&kickoff=lt.${b.toISOString()}&order=kickoff,id`);
@@ -442,10 +550,11 @@ function vMatch(m,showLg){
 function renderHome(){
  const x=t(),fid=document.activeElement&&document.activeElement.id;
  document.documentElement.lang=S.lang;
- $('board').className='hero';$('board').innerHTML=`<h1 style="font:inherit;margin:0">${x.hTitle}</h1>`;
- $('nav').innerHTML=x.days.map((d,i)=>`<button role="tab" id="d-${i-1}" data-day="${i-1}" aria-selected="${S.day===i-1}">${d}</button>`).join('');
- $('note').textContent=x.note;
+ $('board').className='hero';$('board').innerHTML=`<h1 style="font:inherit;margin:0">${S.day==='s'?x.sTitle:x.hTitle}</h1>`;
+ $('nav').innerHTML=x.days.map((d,i)=>`<button role="tab" id="d-${i-1}" data-day="${i-1}" aria-selected="${S.day===i-1}">${d}</button>`).join('')+`<button role="tab" id="d-s" data-day="s" aria-selected="${S.day==='s'}">${x.sTab}</button>`;
+ $('note').textContent=x.note;privLink();
  const L=S.list,isOn=m=>['h1','ht','h2'].includes(m.phase),warn=S.err?`<p class="warn">${x.conn}</p>`:'';
+ if(S.day==='s'){$('view').innerHTML=warn+vSeason();if(fid&&$(fid)&&document.activeElement.id!==fid)$(fid).focus({preventScroll:true});return}
  if(!L){$('view').innerHTML=warn||`<p class="hint">${x.loading}</p>`;return}
  if(!L.length){$('view').innerHTML=warn+`<p class="closed">${x.hNone}</p>`;return}
  const on=L.filter(isOn).sort((a,b)=>b.featured-a.featured),feat=L.filter(m=>m.featured&&!isOn(m)),rest=L.filter(m=>!m.featured&&!isOn(m));
@@ -470,7 +579,7 @@ function renderNav(){
 function renderMain(){
  const x=t();
  document.documentElement.lang=S.lang;
- $('undo').textContent=x.undo;$('note').textContent=x.note;
+ if(!(S.toast&&S.toast.undoId))$('undo').textContent=x.undo;$('note').textContent=x.note;privLink();
  $('brand').innerHTML=`<a class="back" href="./">‹ ${x.back}</a>`;
  renderNav();
  const ae=document.activeElement;
@@ -480,20 +589,34 @@ function renderMain(){
  $('view').innerHTML=S.view==='report'?vReport():S.view==='players'?vPlayers():S.view==='rank'?vRank():vAdmin();
  if(fid&&$(fid))$(fid).focus();
 }
+const LOGO={google:'<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',apple:''};
+const PRIV={"en": ["Privacy", "What we store and how to delete it"], "tr": ["Gizlilik", "Neyi saklıyoruz, nasıl silinir"], "es": ["Privacidad", "Qué guardamos y cómo borrarlo"], "de": ["Datenschutz", "Was wir speichern und wie du es löschst"], "fr": ["Confidentialité", "Ce que nous gardons et comment le supprimer"], "it": ["Privacy", "Cosa conserviamo e come eliminarlo"], "pt": ["Privacidade", "O que guardamos e como apagar"], "el": ["Απόρρητο", "Τι αποθηκεύουμε και πώς διαγράφεται"]};
+const privUrl=()=>'privacy.html#'+(S.lang==='tr'?'tr':'en');
+function privLink(){$('priv').textContent=PRIV[S.lang][0];$('priv').href=privUrl()}
 function vNick(){
  const x=t();
+ if(!S.ses)return `<div class="panel"><p class="step" style="margin-bottom:4px">${x.signT}</p><p class="hint" style="margin:0 0 12px">${x.signSub}</p>${PROVIDERS.map(p=>`<button class="gsi" id="si-${p}" data-signin="${p}">${LOGO[p]}<span>${p==='apple'?x.signA:x.signG}</span></button>`).join('')}<a class="plink" href="${privUrl()}">${PRIV[S.lang][1]}</a></div>`;
+ if(!S.known)return ''; // still asking the server who this is
  return `<div class="panel"><p class="step" style="margin-bottom:4px">${x.nickT}</p><p class="hint" style="margin:0 0 10px">${x.nickSub}</p>
- <form class="field" id="nickf"><input class="nm" id="nick" maxlength="20" autocomplete="nickname" value="${esc(S.nick)}" aria-label="${x.nickT}"><button class="primary" id="nick-save">${x.save}</button></form></div>`;
+ <form class="field" id="nickf"><input class="nm" id="nick" maxlength="20" autocomplete="nickname" value="${esc(S.nDraft??S.nick)}" aria-label="${x.nickT}"><button class="primary" id="nick-save">${x.save}</button></form>${S.nErr?`<p class="err" role="alert" style="margin:8px 0 0">${esc(S.nErr)}</p>`:''}${vAcc()}</div>`;
+}
+const vAcc=()=>`<p class="hint" style="margin:12px 0 0"><button class="lnk" id="sign-out">${t().signOut}</button> · <button class="lnk" id="del-acc">${t().delAcc}</button></p>`;
+// Badge for reports seen from the stands, with the most common answers.
+function stands(c){
+ if(!c.sd)return '';const x=t(),a={};
+ for(const r of c.rs)if(r.src==='stad'&&x.seen[r.seen])a[r.seen]=(a[r.seen]||0)+1;
+ const top=Object.entries(a).sort((p,q)=>q[1]-p[1]).slice(0,2).map(([k,n])=>esc(x.seen[k])+(n>1?' ×'+n:'')).join(', ');
+ return `<span class="stb">${x.seenB}: ${c.sd}</span>${top?`<span class="what saw">${top}</span>`:''}`;
 }
 function vReport(){
  const x=t(),L=lineup(),C=clusters();
  const team=S.pl.filter(p=>p.team===S.side).sort((a,b)=>(POS[a.pos]??9)-(POS[b.pos]??9)||a.num-b.num);
  const on=team.filter(p=>L[p.pid].st==='on'),off=team.filter(p=>['off','red'].includes(L[p.pid].st));
  const pb=(p,mini)=>{const s=L[p.pid].st;return `<button class="pl${mini?' mini':''}${s==='red'?' red':''}" id="p-${p.pid}" data-p="${p.pid}" aria-pressed="${S.sel===p.pid}" ${s==='red'?'disabled':''}>${shBall(p)}<span class="nm">${esc(short(p.name))}</span>${s==='red'?`<span class="tag">${x.sentOff}</span>`:''}</button>`};
- const closed=!live()?`<p class="closed">${x.nl[S.m.phase]||''}</p>`:'';
+ const closed=!open_()?`<p class="closed">${x.nl[S.m.phase]||''}</p>`:'';
  const f=S.filter,list=C.filter(c=>f==='all'||(f==='stad'?c.sd>0:c.n-c.sd>0));
  const feed=list.length?list.map(c=>{const p=P(c.pid),i=I(c.inc);if(!p||!i)return '';const n=f==='all'?c.n:f==='stad'?c.sd:c.n-c.sd;
-  return `<li><span class="m">${minLabel(c.min,c.half)}'</span><div><div class="who">${p.num} ${esc(short(p.name))} <span class="what">· ${esc(club(p.team).name)}</span>${c.mine?`<span class="mine">${x.you}</span>`:''}</div><div class="what">${esc(i[S.lang])} · ${x.fans(n)}${f==='all'?` <span class="src">(${x.split(c.sd,c.n-c.sd)})</span>`:''}</div></div><span class="chip c-${c.st}">${x[c.st]}</span></li>`}).join(''):`<li><span></span><span class="what">${x.empty}</span><span></span></li>`;
+  return `<li><span class="m">${minLabel(c.min,c.half)}'</span><div><div class="who">${p.num} ${esc(short(p.name))} <span class="what">· ${esc(club(p.team).name)}</span>${c.mine?`<span class="mine">${x.you}</span>`:''}</div><div class="what">${cardOf(i)}${esc(i[S.lang])} ${c.pub?` · ${x.fans(n)}`:` · ${x.onlyYou}`}</div>${stands(c)}</div><span class="chip c-${c.st}">${c.st==='ok'&&!c.pub?x.soon:x[c.st]}</span></li>`}).join(''):`<li><span></span><span class="what">${x.empty}</span><span></span></li>`;
  return `<div class="grid2"><div>
  ${!S.nick||S.editNick?vNick():''}
  ${closed}
@@ -504,23 +627,26 @@ function vReport(){
  ${team.length?'':`<p class="closed">${x.noLine}</p>`}<div class="players">${on.map(p=>pb(p)).join('')}</div>
  ${off.length?`<p class="step sub">${x.offPitch}</p><div class="players">${off.map(p=>pb(p,true)).join('')}</div>`:''}
  <p class="step" style="margin-top:22px"><span class="num">2</span>${x.s2}${S.sel&&P(S.sel)?` <span class="what">· ${esc(short(P(S.sel).name))}</span>`:''}</p>
- <div class="incs">${INC.map(i=>`<button class="inc" id="i-${i.id}" data-inc="${i.id}" ${S.sel&&live()?'':'disabled'}><span class="card w${i.w}"></span><span><b>${esc(i[S.lang])}</b><small>${esc(i['d'+S.lang])}</small></span></button>`).join('')}</div>
- <div class="legend">${x.legend}: <span><i class="card w1"></i>×1</span><span><i class="card w2"></i>×2</span><span><i class="card w3"></i>×3</span></div>
- ${S.nick&&!S.editNick?`<p class="hint">${esc(S.nick)} · <button class="ghost" id="nick-edit" style="min-height:36px;padding:4px 10px">${x.change}</button></p>`:''}
- </div><div><h2>${x.feed}</h2><p class="hint" style="margin:0 0 12px">${x.feedSub(S.m.confirm_n)}</p>
+ <div class="seg" role="group" aria-label="${x.s2}"><button id="k-bad" data-kind="bad" aria-pressed="${S.kind!=='good'}">${x.kBad}</button><button id="k-good" data-kind="good" aria-pressed="${S.kind==='good'}">${x.kGood}</button></div>
+ <div class="incs">${(S.kind==='good'?GOOD:INC).map(i=>`<button class="inc" id="i-${i.id}" data-inc="${i.id}" ${S.sel&&open_()?'':'disabled'}>${cardOf(i)}<span><b>${esc(i[S.lang])}</b><small>${esc(i['d'+S.lang])}</small></span></button>`).join('')}</div>
+ ${S.kind==='good'?'':`<div class="legend">${x.legend}: <span><i class="card w1"></i>×1</span><span><i class="card w2"></i>×2</span><span><i class="card w3"></i>×3</span></div>`}
+ ${S.nick&&!S.editNick?`<p class="hint">${esc(S.nick)} · <button class="ghost" id="nick-edit" style="min-height:36px;padding:4px 10px">${x.change}</button></p>${vAcc()}`:''}
+ </div><div><h2>${x.feed}</h2><p class="hint" style="margin:0 0 12px">${x.feedSub(S.m.confirm_n)} ${x.feedHold}</p>
  <div class="seg s3" role="group" aria-label="${x.feed}">${[['all',x.fAll],['stad',x.fStad],['tv',x.fTv]].map(([k,l])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}</div>
  <ul class="feed">${feed}</ul></div></div>`;
 }
-function vPlayers(){
- const x=t(),L=lineup(),C=clusters().filter(c=>c.st==='ok'),by={};
+// Two tables: unsporting acts and good acts. They never cancel each other out.
+function vPlayers(){return vTable(false)+`<div class="good" style="margin-top:32px">${vTable(true)}</div>`}
+function vTable(good){
+ const x=t(),L=lineup(),C=clusters().filter(c=>c.pub&&I(c.inc)&&!!I(c.inc).good===good),by={};
  for(const c of C){const b=by[c.pid]??={n:0,w:0,inc:{}};b.n++;b.w+=I(c.inc).w;b.inc[c.inc]=(b.inc[c.inc]||0)+1}
  const rows=S.pl.map(p=>{const b=by[p.pid],m=played(p.pid,L);return {p,m,n:b?b.n:0,top:b?Object.entries(b.inc).sort((a,c)=>c[1]-a[1])[0][0]:null,s:b?b.w/Math.max(15,m)*90:0}})
   .filter(r=>r.n>0).sort((a,b)=>b.s-a.s);
  const max=Math.max(1,...rows.map(r=>r.s));
- return `<h2>${x.pTitle}</h2><p class="hint" style="margin:0 0 14px">${x.pSub}</p><div class="scroll"><table><thead><tr><th>${x.colPlayer}</th><th class="n">${x.colMin}</th><th>${x.colTop}</th><th class="n">${x.colInc}</th><th class="n">${x.colScore}</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td><span class="tdot" style="background:${esc(club(r.p.team).kit.shirt)}"></span>${r.p.num} ${esc(r.p.name)}</td><td class="n">${r.m}'</td><td>${esc(I(r.top)[S.lang])}</td><td class="n">${r.n}</td><td class="n"><span class="sbar"><i style="width:${Math.round(100*r.s/max)}%"></i></span>${r.s.toFixed(1)}</td></tr>`).join(''):`<tr><td colspan="5" class="what">${x.noData}</td></tr>`}</tbody></table></div>`;
+ return `<h2>${good?x.gTitle:x.pTitle}</h2><p class="hint" style="margin:0 0 14px">${good?x.gSub:x.pSub}</p><div class="scroll"><table><thead><tr><th>${x.colPlayer}</th><th class="n">${x.colMin}</th><th>${x.colTop}</th><th class="n">${x.colInc}</th><th class="n">${x.colScore}</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td><span class="tdot" style="background:${esc(club(r.p.team).kit.shirt)}"></span>${r.p.num} ${esc(r.p.name)}</td><td class="n">${r.m}'</td><td>${esc(I(r.top)[S.lang])}</td><td class="n">${r.n}</td><td class="n"><span class="sbar"><i style="width:${Math.round(100*r.s/max)}%"></i></span>${r.s.toFixed(1)}</td></tr>`).join(''):`<tr><td colspan="5" class="what">${good?x.gNone:x.noData}</td></tr>`}</tbody></table></div>`;
 }
 function vRank(){
- const x=t(),R=reporters(clusters());
+ const x=t(),R=S.rk;
  return `<h2>${x.rTitle}</h2><p class="hint" style="margin:0 0 14px">${x.rSub}</p>${!S.nick||S.editNick?vNick():''}<div class="scroll"><table><thead><tr><th class="n">#</th><th>${x.colRep}</th><th class="n">${x.colN}</th><th class="n">${x.colAcc}</th><th class="n">${x.colPts}</th></tr></thead><tbody>${R.length?R.map((r,k)=>`<tr${r.rep===S.rep?' class="me"':''}><td class="n">${k+1}</td><td>${esc(r.nick)}${r.rep===S.rep?` <span class="mine">${x.you}</span>`:''}</td><td class="n">${r.n}</td><td class="n">${r.acc==null?'—':r.acc+'%'}</td><td class="n">${r.pts}</td></tr>`).join(''):`<tr><td colspan="5" class="what">${x.noRep}</td></tr>`}</tbody></table></div>`;
 }
 function logText(e){const x=t(),nm=pid=>{const p=P(pid);return p?p.num+' '+short(p.name):'?'};
@@ -561,20 +687,25 @@ function vAdmin(){
 }
 
 // ---- actions ----
-let toastTimer=null;
-function showToast(title,sub,undoId){
- S.toast={undoId};$('tt').textContent=title;$('ts').textContent=sub||'';$('undo').style.display=undoId?'':'none';
- $('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').classList.remove('show');S.toast=null},undoId?30000:4000);
+let toastTimer=null,undoTick=null;
+const UNDO_S=10;
+function showToast(title,sub,undoId,ask){
+ S.toast={undoId,askId:ask&&undoId};$('seen').innerHTML=ask?`<b>${t().seenQ}</b>`+SEEN[ask].map(k=>`<button id="sn-${k}" data-seen="${k}" aria-pressed="false">${esc(t().seen[k])}</button>`).join(''):'';$('tt').textContent=title;$('ts').textContent=sub||'';$('undo').style.display=undoId?'':'none';
+ clearInterval(undoTick);
+ if(undoId){let left=UNDO_S;const lab=()=>{$('undo').textContent=t().undo+' ('+left+')'};lab();undoTick=setInterval(()=>{if(--left<1){clearInterval(undoTick);if(S.toast)S.toast.undoId=null;$('undo').style.display='none';return}lab()},1000)}
+ $('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').classList.remove('show');S.toast=null},ask?25000:undoId?UNDO_S*1000:4000);
 }
 async function report(inc){
  const x=t();
- if(!S.nick){showToast(x.needNick);return}
- if(!live()||!S.sel)return;
+ if(!S.ses){showToast(x.needSign);$('si-google')?.scrollIntoView({block:'center',behavior:'smooth'});return}
+ if(!S.known){await loadMe();if(!S.known){showToast(S.ses?x.netErr:x.needSign);return}}
+ if(!S.nick){showToast(x.needNick);$('nick')?.focus();return}
+ if(!open_()||!S.sel)return;
  const pid=S.sel,p=P(pid),i=I(inc);
  try{
-  const r=await api('reports?select=id',{method:'POST',body:{match_id:MID,rep:S.rep,secret:S.sec,nick:S.nick,pid,inc,src:S.where},prefer:'return=representation'});
-  S.sel=null;showToast(x.sent+': '+p.num+' '+short(p.name)+' · '+i[S.lang],x.waitT,r&&r[0]&&r[0].id);
- }catch(e){const msg=String(e.message);showToast(/duplicate/.test(msg)?x.dup:/too fast/.test(msg)?x.fast:/not live/.test(msg)?x.nl[S.m.phase]||x.netErr:x.netErr)}
+  const id=await arpc('send_report',{mid:MID,player:pid,incident:inc,source:S.where,dev:LS('dev')||'no-storage-'+rid(8)});
+  S.sel=null;S.kind='bad';showToast(x.sent+': '+p.num+' '+short(p.name)+' · '+i[S.lang],x.waitT,id,S.where==='stad'&&SEEN[inc]?inc:null);
+ }catch(e){const msg=String(e.message);showToast(/duplicate/.test(msg)?x.dup:/too fast/.test(msg)?x.fast:/not live/.test(msg)?x.nl[S.m.phase]||x.netErr:authMsg(msg));if(!S.ses)renderMain()}
  poll(true);
 }
 async function adm(action,arg){
@@ -584,22 +715,28 @@ async function adm(action,arg){
 }
 document.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target;
- if(f.id==='nickf'){const v=$('nick').value.trim().slice(0,20);if(!v)return;S.nick=v;LS('nick',v);S.editNick=false;$('nick').blur();renderMain()}
+ if(f.id==='nickf'){const v=$('nick').value.trim().slice(0,20);S.nDraft=v;try{const p=await arpc('set_nick',{n:v});S.nick=p.nick;S.rep=p.rep;S.editNick=false;S.nErr='';S.nDraft=null}catch(err){S.nErr=authMsg(String(err.message))}$('nick')?.blur();renderMain();poll(true)}
  if(f.id==='pinf'){const v=$('pin').value.trim();try{const ok=await rpc('adm_check',{mid:MID,p:v});if(ok){S.pin=v;LS('pin',v);S.aErr=''}else S.aErr=t().bad}catch(err){S.aErr=t().netErr}$('pin').blur();renderMain()}
  if(f.id==='addf'){const n=parseInt($('add-num').value,10),nm=$('add-name').value.trim();if(!(n>=0&&n<100)||!nm)return;$('add-name').blur();await adm('addplayer',{team:S.a.line,num:n,name:nm})}
 });
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(b.type==='submit'&&b.form)return; // handled by submit
- if(d.day!==undefined){S.day=+d.day;S.list=null;renderHome();pollHome();return}
- if(d.view){S.view=d.view;renderMain();$('t-'+d.view)?.focus();return}
+ if(d.day!==undefined){S.day=d.day==='s'?'s':+d.day;S.list=null;history.replaceState(null,'',S.day==='s'?'#season':location.pathname+location.search);renderHome();pollHome();return}
+ if(d.best!==undefined){S.best=d.best==='1';S.sea=null;renderHome();pollHome();return}
+ if(d.view){S.view=d.view;renderMain();if(d.view==='rank')poll(true);$('t-'+d.view)?.focus();return}
  if(d.where){S.where=d.where;LS('where',d.where);renderMain();return}
  if(d.f){S.filter=d.f;renderMain();return}
  if(d.side){S.side=d.side;S.sel=null;renderMain();return}
- if(d.p){S.sel=S.sel===d.p?null:d.p;renderMain();if(S.sel&&live())$('i-'+INC[0].id)?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ if(d.p){S.sel=S.sel===d.p?null:d.p;renderMain();if(S.sel&&open_())$('k-bad')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ if(d.kind){S.kind=d.kind;renderMain();return}
  if(d.inc){report(d.inc);return}
  if(b.id==='nick-edit'){S.editNick=true;renderMain();$('nick')?.focus();return}
- if(b.id==='undo'&&S.toast&&S.toast.undoId){const id=S.toast.undoId;try{await rpc('undo_report',{rid:id,sec:S.sec})}catch(err){}showToast(t().undone);poll(true);return}
+ if(b.id==='undo'&&S.toast&&S.toast.undoId){const id=S.toast.undoId;let ok=false;try{ok=await arpc('undo_report',{rid:id})}catch(err){}showToast(ok?t().undone:t().netErr);poll(true);return}
+ if(d.seen&&S.toast&&S.toast.askId){let ok=false;try{ok=await arpc('add_seen',{rid:S.toast.askId,answer:d.seen})}catch(err){}if(!ok){showToast(t().netErr);return}document.querySelectorAll('#seen button').forEach(e=>e.setAttribute('aria-pressed',e===b));if(S.toast&&!S.toast.undoId){clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').classList.remove('show');S.toast=null},1200)}poll(true);return}
+ if(d.signin){b.disabled=true;signIn(d.signin).catch(()=>{b.disabled=false;showToast(t().signErr)});return}
+ if(b.id==='sign-out'){const at=S.ses&&S.ses.at;dropSes();renderMain();if(at)authPost('logout?scope=local',{},at).catch(()=>{});return}
+ if(b.id==='del-acc'){if(!confirm(t().delQ))return;try{await arpc('delete_me');dropSes();showToast(t().delOk)}catch(err){showToast(authMsg(String(err.message)))}renderMain();poll(true);return}
  // admin
  if(d.ph){adm('phase',{to:d.ph});return}
  if(d.goal){adm('goal',{side:d.goal});return}
@@ -639,10 +776,13 @@ document.addEventListener('click',async e=>{
 });
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 renderInstall();
+if(LS('signErr')){LS('signErr',null);setTimeout(()=>showToast(t().signErr),300)}
+finishSignIn().then(back=>{if(!back&&!HOME)loadMe()});
+if(HOME&&location.hash==='#season')S.day='s';
 if(HOME){renderHome();pollHome();setInterval(pollHome,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollHome()})}
 else{
  renderBoard();renderMain();poll(true);setInterval(poll,3000);
- setInterval(()=>{renderBoard();if(live()&&S.view!=='admin')renderMain()},10000);
+ setInterval(()=>{renderBoard();if((live()||sinceWhistle()<200000)&&S.view!=='admin')renderMain()},10000);
  setInterval(renderBoard,1000);
 }
 </script>
