@@ -35,8 +35,17 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 header{background:linear-gradient(180deg,var(--pitch),var(--pitch2));color:#fff;padding-top:14px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{font:700 22px/1 'Barlow Condensed','Roboto Condensed',sans-serif}
-.lang{font:inherit;font-weight:600;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:999px;min-height:44px;padding:8px 12px}
-.lang option{color:#0f1f18;background:#fff}.lang:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.lang{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:24px;line-height:1}
+.lang::after{content:'';border:5px solid transparent;border-top-color:#fff;margin-top:5px}
+.lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.lang option{color:#0f1f18;background:#fff}.lang:focus-within{outline:3px solid var(--yel);outline-offset:2px}
+.tl{display:flex;align-items:center;gap:10px;min-width:0}.tl .brand{flex:none}#me{min-width:0}
+.me{position:relative}.me summary,.mein{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;color:#fff;font:inherit;font-weight:600;cursor:pointer;list-style:none;background:none;border:0;white-space:nowrap}
+.me summary::-webkit-details-marker{display:none}.me summary::after{content:'';flex:none;border:5px solid transparent;border-top-color:#fff;margin-top:5px}
+.me summary span{overflow:hidden;text-overflow:ellipsis}.mein{text-decoration:underline}
+.me summary:focus-visible,.mein:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-radius:8px}
+.memenu{position:absolute;z-index:30;left:0;top:100%;min-width:190px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.memenu button{display:block;width:100%;min-height:44px;padding:8px 12px;text-align:left;background:none;border:0;border-radius:10px;color:inherit;font:inherit;font-weight:600;cursor:pointer}.memenu button:hover{background:var(--card)}
 .board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:22px 0 18px}
 .team{display:flex;align-items:center;gap:10px;font:700 clamp(19px,3.2vw,30px)/1.05 'Barlow Condensed','Roboto Condensed',sans-serif}
 .team.away{justify-content:flex-end;text-align:right}
@@ -190,8 +199,8 @@ tr.me td{background:color-mix(in srgb,var(--yel) 20%,transparent);font-weight:60
 <header>
   <div class="wrap">
     <div class="top">
-      <div class="brand" id="brand">Fairplay Reporter</div>
-      <select class="lang" id="lang" aria-label="Language"></select>
+      <div class="tl"><div class="brand" id="brand">Fairplay Reporter</div><div id="me"></div></div>
+      <label class="lang"><span id="flag" aria-hidden="true"></span><select id="lang" aria-label="Language"></select></label>
     </div>
     <div class="board" id="board"></div>
     <nav role="tablist" id="nav"></nav>
@@ -200,6 +209,7 @@ tr.me td{background:color-mix(in srgb,var(--yel) 20%,transparent);font-weight:60
 <main class="wrap">
   <div id="intro"><div class="inst intro"><div><b>Fans report fair play, live.</b>Fairplay Reporter lets fans report sporting and unsporting behaviour during football matches. Pick a match, tap the player, tap what you saw.</div></div></div>
   <div id="inst"></div>
+  <div id="acct"></div>
   <p class="sample" id="note"></p>
   <div id="view"></div>
   <p class="foot"><a id="priv" href="privacy.html"></a></p>
@@ -472,6 +482,7 @@ async function loadMe(){
 const authMsg=m=>{const x=t();return /sign in first|JWT|permission denied/.test(m)?x.needSign:/pick a nick/.test(m)?x.needNick:/nickname taken/.test(m)?x.nickTaken:/bad nick/.test(m)?x.nickBad:/one account/.test(m)?x.onePhone:/match limit/.test(m)?x.limM:/player limit/.test(m)?x.limP:/blocked/.test(m)?x.blocked:x.netErr};
 let rankAt=0,lastUpd=null,lastSig='',polling=false;
 async function poll(force){
+ if(HOME)return pollHome();
  if(polling)return;polling=true;
  try{
   const [m]=await api(`matches?id=eq.${MID}&select=*`);
@@ -545,7 +556,7 @@ async function pollHome(){
  try{
   const l=await api(`matches?select=id,home,away,phase,h1_at,h2_at,goals,league,kickoff,featured,status&kickoff=gte.${a.toISOString()}&kickoff=lt.${b.toISOString()}&order=kickoff,id`);
   if(req!==homeReq)return; // the day was changed meanwhile
-  S.list=l;S.err=false;
+  S.list=l;S.err=false;if(S.ses&&!S.known)loadMe();
  }catch(e){if(req!==homeReq)return;S.err=true}
  renderHome();
 }
@@ -560,7 +571,7 @@ function renderHome(){
  document.documentElement.lang=S.lang;
  $('board').className='hero';$('board').innerHTML=`<h1 style="font:inherit;margin:0">${S.day==='s'?x.sTitle:x.hTitle}</h1>`;
  $('nav').innerHTML=x.days.map((d,i)=>`<button role="tab" id="d-${i-1}" data-day="${i-1}" aria-selected="${S.day===i-1}">${d}</button>`).join('')+`<button role="tab" id="d-s" data-day="s" aria-selected="${S.day==='s'}">${x.sTab}</button>`;
- $('note').textContent=x.note;privLink();renderInstall();
+ $('note').textContent=x.note;privLink();renderInstall();renderMe();
  const L=S.list,isOn=m=>['h1','ht','h2'].includes(m.phase),warn=S.err?`<p class="warn">${x.conn}</p>`:'';
  if(S.day==='s'){$('view').innerHTML=warn+vSeason();if(fid&&$(fid)&&document.activeElement.id!==fid)$(fid).focus({preventScroll:true});return}
  if(!L){$('view').innerHTML=warn||`<p class="hint">${x.loading}</p>`;return}
@@ -585,9 +596,10 @@ function renderNav(){
  $('nav').innerHTML=tabs.map(v=>`<button role="tab" id="t-${v}" data-view="${v}" aria-selected="${S.view===v}">${x[v]}</button>`).join('');
 }
 function renderMain(){
+ if(HOME){renderHome();return}
  const x=t();
  document.documentElement.lang=S.lang;
- if(!(S.toast&&S.toast.undoId))$('undo').textContent=x.undo;$('note').textContent=x.note;privLink();
+ if(!(S.toast&&S.toast.undoId))$('undo').textContent=x.undo;$('note').textContent=x.note;privLink();renderMe();
  $('brand').innerHTML=`<a class="back" href="./">‹ ${x.back}</a>`;
  renderNav();
  const ae=document.activeElement;
@@ -601,6 +613,18 @@ const LOGO={google:'<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden=
 const PRIV={"en": ["Privacy", "What we store and how to delete it"], "tr": ["Gizlilik", "Neyi saklıyoruz, nasıl silinir"], "es": ["Privacidad", "Qué guardamos y cómo borrarlo"], "de": ["Datenschutz", "Was wir speichern und wie du es löschst"], "fr": ["Confidentialité", "Ce que nous gardons et comment le supprimer"], "it": ["Privacy", "Cosa conserviamo e come eliminarlo"], "pt": ["Privacidade", "O que guardamos e como apagar"], "el": ["Απόρρητο", "Τι αποθηκεύουμε και πώς διαγράφεται"]};
 const privUrl=()=>'privacy.html#'+S.lang;
 function privLink(){$('priv').textContent=PRIV[S.lang][0];$('priv').href=privUrl()}
+const FLAG={en:'🇬🇧',tr:'🇹🇷',es:'🇪🇸',de:'🇩🇪',fr:'🇫🇷',it:'🇮🇹',pt:'🇧🇷',el:'🇬🇷'};
+const SIGNIN={en:'Sign in',tr:'Giriş yap',es:'Iniciar sesión',de:'Anmelden',fr:'Connexion',it:'Accedi',pt:'Entrar',el:'Σύνδεση'};
+const put=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}}; // leaves an open menu or half-typed name alone
+// Top left: the fan's nickname with a small menu, or "Sign in".
+function renderMe(){
+ const x=t();$('flag').textContent=FLAG[S.lang];
+ put('me',!S.ses?`<button class="mein" id="me-in" data-signin="google">${SIGNIN[S.lang]}</button>`:!S.known?'':`<details class="me"><summary id="me-b"><span>${S.nick?esc(S.nick):'👤'}</span></summary><div class="memenu">${S.nick?`<button id="me-nick" data-acc="nick">${x.change}</button>`:''}<button id="me-out" data-acc="out">${x.signOut}</button></div></details>`);
+ put('acct',HOME&&S.ses&&S.known&&(!S.nick||S.editNick)?vNick():'');
+}
+function signOut(){const at=S.ses&&S.ses.at;dropSes();document.activeElement?.blur();renderMain();if(at)authPost('logout?scope=local',{},at).catch(()=>{})}
+document.addEventListener('click',e=>{const m=document.querySelector('.me[open]');if(m&&!m.contains(e.target))m.open=false});
+document.addEventListener('keydown',e=>{const m=document.querySelector('.me[open]');if(m&&e.key==='Escape'){m.open=false;$('me-b').focus()}});
 function vNick(){
  const x=t();
  if(!S.ses)return `<div class="panel"><p class="step" style="margin-bottom:4px">${x.signT}</p><p class="hint" style="margin:0 0 12px">${x.signSub}</p>${PROVIDERS.map(p=>`<button class="gsi" id="si-${p}" data-signin="${p}">${LOGO[p]}<span>${p==='apple'?x.signA:x.signG}</span></button>`).join('')}<a class="plink" href="${privUrl()}">${PRIV[S.lang][1]}</a></div>`;
@@ -743,7 +767,8 @@ document.addEventListener('click',async e=>{
  if(b.id==='undo'&&S.toast&&S.toast.undoId){const id=S.toast.undoId;let ok=false;try{ok=await arpc('undo_report',{rid:id})}catch(err){}showToast(ok?t().undone:t().netErr);poll(true);return}
  if(d.seen&&S.toast&&S.toast.askId){let ok=false;try{ok=await arpc('add_seen',{rid:S.toast.askId,answer:d.seen})}catch(err){}if(!ok){showToast(t().netErr);return}document.querySelectorAll('#seen button').forEach(e=>e.setAttribute('aria-pressed',e===b));if(S.toast&&!S.toast.undoId){clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').classList.remove('show');S.toast=null},1200)}poll(true);return}
  if(d.signin){b.disabled=true;signIn(d.signin).catch(()=>{b.disabled=false;showToast(t().signErr)});return}
- if(b.id==='sign-out'){const at=S.ses&&S.ses.at;dropSes();renderMain();if(at)authPost('logout?scope=local',{},at).catch(()=>{});return}
+ if(b.id==='sign-out'||d.acc==='out'){signOut();$('me-in')?.focus({preventScroll:true});return}
+ if(d.acc==='nick'){document.querySelector('.me').open=false;S.editNick=true;if(!HOME)S.view='report';renderMain();$('nick')?.focus();return}
  if(b.id==='del-acc'){if(!confirm(t().delQ))return;try{await arpc('delete_me');dropSes();showToast(t().delOk)}catch(err){showToast(authMsg(String(err.message)))}renderMain();poll(true);return}
  // admin
  if(d.ph){adm('phase',{to:d.ph});return}
@@ -761,7 +786,7 @@ document.addEventListener('click',async e=>{
  if(b.id==='a-reset'){if(confirm(t().resetQ))adm('reset');return}
  if(b.id==='a-out'){S.pin='';LS('pin',null);renderMain();return}
 });
-$('lang').innerHTML=Object.entries(LANGS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+$('lang').innerHTML=Object.entries(LANGS).map(([k,n])=>`<option value="${k}">${FLAG[k]} ${n}</option>`).join('');
 if(!LANGS[S.lang])S.lang='en';
 $('lang').value=S.lang;
 $('lang').addEventListener('change',e=>{S.lang=e.target.value;LS('lang',S.lang);if(HOME)renderHome();else{renderBoard();renderMain()}renderInstall()});
@@ -790,7 +815,7 @@ document.addEventListener('click',async e=>{
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 renderInstall();
 if(LS('signErr')){LS('signErr',null);setTimeout(()=>showToast(t().signErr),300)}
-finishSignIn().then(back=>{if(!back&&!HOME)loadMe()});
+finishSignIn().then(back=>{if(!back)loadMe()});
 if(HOME&&location.hash==='#season')S.day='s';
 if(HOME){renderHome();pollHome();setInterval(pollHome,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollHome()})}
 else{
