@@ -203,7 +203,8 @@ tr.me td{background:color-mix(in srgb,var(--yel) 20%,transparent);font-weight:60
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"><div><span id="tt"></span><small id="ts"></small></div><button id="undo"></button><div class="seen" id="seen"></div></div>
 <script>
-const PROVIDERS=['google']; // add 'apple' once Apple sign-in is set up in Supabase
+const PROVIDERS=['google']; // Apple would need its own signIn()
+const GOOGLE_URL='https://accounts.google.com/o/oauth2/v2/auth',GOOGLE_ID='437757828480-ihmotsa1iv4sdo727r88v8terge4dq9o.apps.googleusercontent.com';
 const SB_URL='https://gxulbzxkorajdbxzszhw.supabase.co',SB_KEY='sb_publishable_GJv5RO4ALnNogy2QzIXikQ_du17mKPr',MID=(m=>/^[a-z0-9-]{1,30}$/.test(m||'')?m:null)(new URLSearchParams(location.search).get('m'));
 // No ?m= in the address -> home page with the day's matches (HOME). ?m=<match id> -> that match.
 const HOME=!MID;
@@ -376,7 +377,7 @@ const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem('fp_'+k);if(v=
 const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 if(!LS('dev'))LS('dev',rid(16));LS('rep',null);LS('sec',null);LS('nick',null); // dev: this phone; nickname now belongs to the account
 const S={lang:LS('lang')||((navigator.languages||[navigator.language]).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>T[l])||'en'),day:0,list:null,view:'report',side:'h',sel:null,where:LS('where')||'tv',filter:'all',nick:'',editNick:false,rep:'',ses:null,known:false,nErr:'',nDraft:null,pin:LS('pin')||'',
- showAdmin:/admin/.test(location.hash)||!!LS('pin'),m:null,pl:[],ev:[],rp:[],my:[],rk:[],err:false,loaded:false,toast:null,a:{side:'h',mode:'sub',off:null,line:'h'},aErr:''};
+ showAdmin:/^#admin/.test(location.hash)||!!LS('pin'),m:null,pl:[],ev:[],rp:[],my:[],rk:[],err:false,loaded:false,toast:null,a:{side:'h',mode:'sub',off:null,line:'h'},aErr:''};
 const t=()=>T[S.lang],I=id=>INC.find(i=>i.id===id)||GOOD.find(i=>i.id===id),P=pid=>S.pl.find(p=>p.pid===pid);
 const short=n=>{const w=String(n).trim().split(/\s+/);return w.length>1?w[w.length-1]:w[0]};
 const club=k=>k==='h'?S.m.home:S.m.away;
@@ -417,7 +418,7 @@ async function api(path,opt={}){
 const rpc=(fn,body)=>api('rpc/'+fn,{method:'POST',body});
 const arpc=(fn,body)=>api('rpc/'+fn,{method:'POST',body:body||{},auth:true}); // as the signed-in fan
 
-// ---- sign-in (Supabase Auth, PKCE) ----
+// ---- sign-in (Google directly, session from Supabase Auth) ----
 const readSes=()=>{try{const s=JSON.parse(LS('ses')||'null');return s&&s.at&&s.rt?s:null}catch(e){return null}};
 S.ses=readSes();
 function keepSes(j){S.ses={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};LS('ses',JSON.stringify(S.ses))}
@@ -439,20 +440,24 @@ async function freshToken(){
 }
 let renewing=null;
 const token=()=>renewing??=(navigator.locks?navigator.locks.request('fp_ses',freshToken):freshToken()).finally(()=>{renewing=null});
-async function signIn(provider){
- const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
- const ver=rid(32),ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
- LS('pkce',ver);LS('ret',location.search);
- location.href=SB_URL+'/auth/v1/authorize?'+new URLSearchParams({provider,redirect_to:location.origin+location.pathname,code_challenge:ch,code_challenge_method:'s256'});
+const hex=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+// The app talks to Google itself, so Google shows our own address. Supabase checks the signed answer and the nonce.
+async function signIn(){
+ const state=rid(32),nonce=rid(32);
+ LS('oidc',JSON.stringify({state,nonce,ret:location.search,at:Date.now()}));
+ location.href=GOOGLE_URL+'?'+new URLSearchParams({client_id:GOOGLE_ID,redirect_uri:location.origin+'/',response_type:'id_token',scope:'openid email profile',state,nonce:await hex(nonce)});
 }
-// Back from Google: swap the one-time code for a session, then return to the match the fan came from.
+// Back from Google: swap the signed answer for a session, then return to the match the fan came from.
 async function finishSignIn(){
- const q=new URLSearchParams(location.search),ver=LS('pkce');
- if(!ver||!(q.has('code')||q.has('error')))return false;
- const ret=LS('ret')||'';LS('pkce',null);LS('ret',null);
- try{if(!q.has('code'))throw new Error('refused');keepSes(await authPost('token?grant_type=pkce',{auth_code:q.get('code'),code_verifier:ver}))}
+ const q=new URLSearchParams(location.hash.slice(1));
+ if(!(q.has('id_token')||(q.has('error')&&q.has('state'))))return false;
+ history.replaceState(null,'',location.pathname+location.search); // keep the answer out of the address bar and history
+ let o=null;try{o=JSON.parse(LS('oidc')||'null')}catch(e){}
+ if(!o||q.get('state')!==o.state||Date.now()-o.at>1800000)return false; // not an answer to a sign-in started here
+ LS('oidc',null);
+ try{if(!q.has('id_token'))throw new Error('refused');keepSes(await authPost('token?grant_type=id_token',{provider:'google',id_token:q.get('id_token'),nonce:o.nonce}))}
  catch(e){if(q.get('error')!=='access_denied')LS('signErr','1')}
- location.replace(location.pathname+(/^\?m=[a-z0-9-]{1,30}$/.test(ret)?ret:''));
+ location.replace(location.pathname+(/^\?m=[a-z0-9-]{1,30}$/.test(o.ret)?o.ret:''));
  return true;
 }
 async function loadMe(){
