@@ -129,6 +129,7 @@ h3{font-size:18px;line-height:1.2;margin:24px 0 10px}
 .sea{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--line)}
 .sea li{display:grid;grid-template-columns:1.8em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .sea .m{font:700 20px/1 'Barlow Condensed','Roboto Condensed',sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.oc{display:flex;gap:10px;font-size:18px}.oc span{display:inline-flex;align-items:center;gap:5px}.oc i{width:12px;height:17px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.ocy{background:#ffcd00}.ocr{background:var(--red)}
 .sea .ss{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .what{font-size:14px;color:var(--mute);font-weight:400}
 .chip{font-size:13px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
@@ -553,6 +554,29 @@ function clusters(){
 // ---- home page: the day's matches ----
 const LG=["UEFA Champions League","UEFA Europa League","UEFA Conference League","UEFA Super Cup","Copa Libertadores","Copa Sudamericana","Recopa Sudamericana","CONCACAF Champions Cup",'Süper Lig','Premier League','La Liga','Bundesliga','Serie A','Ligue 1','Eredivisie','Primeira Liga','Belgian Pro League','Scottish Premiership','Greek Super League','Austrian Bundesliga','Swiss Super League','MLS','Brasileirão','Liga Profesional Argentina',"Türkiye Kupası","Türkiye Süper Kupa","FA Cup","EFL Cup","Community Shield","Copa del Rey","Supercopa de España","DFB-Pokal","German Super Cup","Coppa Italia","Supercoppa Italiana","Coupe de France","Trophée des Champions","KNVB Beker","Dutch Super Cup","Taça de Portugal","Taça da Liga","Supertaça de Portugal","Belgian Cup","Belgian Super Cup","Scottish Cup","Scottish League Cup","Greek Cup","Greek Super Cup","Austrian Cup","Swiss Cup","US Open Cup","Copa do Brasil","Supercopa do Brasil","Copa Argentina","Supercopa Argentina","Trofeo de Campeones"];
 let homeReq=0;
+// Official cards (cards.json, made by cards/build_cards.py): shown only where a players' list has no fan reports yet.
+const CARDX={"en": {"note": "Not enough fan reports here yet, so you see official yellow and red cards. Your reports will replace this list.", "most": "Most cards", "none": "No cards", "since": "Since {a}", "rule": "Cards up to {a}. Yellow = 1, red = 3. A second yellow counts as a red.", "ruleN": "Cards up to {a}. Players without a card, most minutes first. Goalkeepers are not included.", "empty": "No cards here in this period.", "incl": "incl. {r}", "min": "min"}, "tr": {"note": "Burada henüz yeterli taraftar bildirimi yok, o yüzden resmi sarı ve kırmızı kartları görüyorsun. Bildirimleriniz geldikçe bu listenin yerini alacak.", "most": "En çok kart", "none": "Kartsız", "since": "{a} tarihinden beri", "rule": "{a} tarihine kadarki kartlar. Sarı = 1, kırmızı = 3. İkinci sarı, kırmızı sayılır.", "ruleN": "{a} tarihine kadarki kartlar. Kart görmeyenler, en çok oynayan önce. Kaleciler dahil değil.", "empty": "Bu dönemde burada kart yok.", "incl": "{r} dahil", "min": "dk"}, "es": {"note": "Aún no hay suficientes reportes de aficionados aquí, así que ves las tarjetas amarillas y rojas oficiales. Vuestros reportes sustituirán esta lista.", "most": "Más tarjetas", "none": "Sin tarjetas", "since": "Desde el {a}", "rule": "Tarjetas hasta el {a}. Amarilla = 1, roja = 3. Una segunda amarilla cuenta como roja.", "ruleN": "Tarjetas hasta el {a}. Jugadores sin tarjeta, primero los de más minutos. Sin porteros.", "empty": "No hay tarjetas aquí en este periodo.", "incl": "incl. {r}", "min": "min"}, "de": {"note": "Hier gibt es noch nicht genug Fan-Meldungen, deshalb siehst du offizielle Gelbe und Rote Karten. Eure Meldungen ersetzen diese Liste.", "most": "Meiste Karten", "none": "Ohne Karte", "since": "Seit {a}", "rule": "Karten bis {a}. Gelb = 1, Rot = 3. Eine zweite Gelbe zählt als Rot.", "ruleN": "Karten bis {a}. Spieler ohne Karte, meiste Minuten zuerst. Ohne Torhüter.", "empty": "Keine Karten in diesem Zeitraum.", "incl": "u. a. {r}", "min": "Min."}, "fr": {"note": "Pas encore assez de signalements de supporters ici, tu vois donc les cartons jaunes et rouges officiels. Vos signalements remplaceront cette liste.", "most": "Plus de cartons", "none": "Sans carton", "since": "Depuis le {a}", "rule": "Cartons jusqu’au {a}. Jaune = 1, rouge = 3. Un deuxième jaune compte comme un rouge.", "ruleN": "Cartons jusqu’au {a}. Joueurs sans carton, le plus de minutes d’abord. Sans les gardiens.", "empty": "Aucun carton ici sur cette période.", "incl": "dont {r}", "min": "min"}, "it": {"note": "Qui non ci sono ancora abbastanza segnalazioni dei tifosi, quindi vedi i cartellini gialli e rossi ufficiali. Le vostre segnalazioni sostituiranno questa lista.", "most": "Più cartellini", "none": "Senza cartellini", "since": "Dal {a}", "rule": "Cartellini fino al {a}. Giallo = 1, rosso = 3. Il secondo giallo vale come un rosso.", "ruleN": "Cartellini fino al {a}. Giocatori senza cartellini, prima chi ha più minuti. Portieri esclusi.", "empty": "Nessun cartellino qui in questo periodo.", "incl": "incl. {r}", "min": "min"}, "pt": {"note": "Ainda não há relatos suficientes de torcedores aqui, por isso você vê os cartões amarelos e vermelhos oficiais. Os relatos de vocês vão substituir esta lista.", "most": "Mais cartões", "none": "Sem cartões", "since": "Desde {a}", "rule": "Cartões até {a}. Amarelo = 1, vermelho = 3. O segundo amarelo conta como vermelho.", "ruleN": "Cartões até {a}. Jogadores sem cartão, primeiro os de mais minutos. Sem goleiros.", "empty": "Nenhum cartão aqui neste período.", "incl": "incl. {r}", "min": "min"}, "el": {"note": "Δεν υπάρχουν ακόμη αρκετές αναφορές φιλάθλων εδώ, γι’ αυτό βλέπεις τις επίσημες κίτρινες και κόκκινες κάρτες. Οι αναφορές σας θα αντικαταστήσουν τη λίστα.", "most": "Περισσότερες κάρτες", "none": "Χωρίς κάρτα", "since": "Από {a}", "rule": "Κάρτες έως {a}. Κίτρινη = 1, κόκκινη = 3. Η δεύτερη κίτρινη μετρά ως κόκκινη.", "ruleN": "Κάρτες έως {a}. Παίκτες χωρίς κάρτα, πρώτα όσοι έχουν περισσότερα λεπτά. Χωρίς τερματοφύλακες.", "empty": "Καμία κάρτα εδώ σε αυτή την περίοδο.", "incl": "μεταξύ άλλων: {r}", "min": "λ."}};
+let CD=null,cdTry=0;
+async function loadCards(){if(CD||Date.now()-cdTry<3e4)return;cdTry=Date.now();try{const q=await fetch('./cards.json',{cache:'no-cache'});if(q.ok)CD=await q.json()}catch(e){}}
+const contOf=c=>c.startsWith('intl-')?c.slice(5):c==='US'?'NA':c==='BR'||c==='AR'?'SA':'EU';
+function cardRows(){ // [name, team, yellow, red, minutes, matches, reason], for the chosen period and place
+ const w={week:5,month:6,quarter:7,year:8}[F.per],A=F.area,M=new Map();
+ for(const q of CD.rows){
+  const z=q[w],pl=q[3];if(!z)continue;
+  if(F.team?String(q[2])!==String(F.team):A==='intl'?!pl.startsWith('intl-'):A.startsWith('k:')?contOf(pl)!==A.slice(2):A&&pl!==A.slice(2))continue;
+  let o=M.get(q[0]);if(!o)M.set(q[0],o={name:q[1],team:q[2],gk:q[4],y:0,r:0,min:0,n:0,top:0,why:'',wn:0});
+  if(z[3]>o.top){o.top=z[3];o.team=q[2];o.name=q[1]}
+  o.y+=z[0];o.r+=z[1];o.min+=z[2];o.n+=z[3];if(z[4]&&z[4][1]>o.wn){o.why=z[4][0];o.wn=z[4][1]}
+ }
+ const all=[...M.values()],pts=o=>o.y+3*o.r;
+ return (S.best?all.filter(o=>!pts(o)&&!o.gk).sort((a,b)=>b.min-a.min):all.filter(pts).sort((a,b)=>pts(b)-pts(a)||b.r-a.r||a.min-b.min)).slice(0,50);
+}
+function teamOptions(op,rep){ // teams with fan reports, plus every top-division team we have cards for, by country
+ const x=t(),have=new Map((F.teams['']||[]).map(([i,n])=>[String(i),n])),by={};
+ if(CD&&!rep)for(const [i,[n,c]] of Object.entries(CD.teams))if(c){(by[c]=by[c]||[]).push([i,n]);have.delete(i)}
+ const names=a=>a.sort((a,b)=>a[1].localeCompare(b[1],S.lang)).map(([i,n])=>op(i,n,F.team)).join(''),mine=MYCTRY[S.lang];
+ return Object.keys(by).sort((a,b)=>(b===mine)-(a===mine)||placeName(a).localeCompare(placeName(b),S.lang)).map(c=>`<optgroup label="${esc(placeName(c))}">${names(by[c])}</optgroup>`).join('')+(have.size?Object.keys(by).length?`<optgroup label="…">${names([...have])}</optgroup>`:names([...have]):'');
+}
 const F={who:'p',per:'month',by:'all',area:'',team:'',teams:{}}; // the choices on the list page; by = all, team, country, cont or intl
 const MYCTRY={tr:'TR',en:'EN',es:'ES',de:'DE',fr:'FR',it:'IT',pt:'BR',el:'GR'}; // the country shown first, by language
 const tagFlag=c=>'\u{1F3F4}'+[...c].map(x=>String.fromCodePoint(0xE0000+x.charCodeAt(0))).join('')+'\u{E007F}';
@@ -565,6 +589,7 @@ async function pollList(){
  const req=++homeReq,area=F.area||null,q={period:F.per,area,team:F.team?+F.team:null};
  const pick=F.by==='team'&&!F.team; // no team chosen yet: only the team names are needed
  try{const [j,tm]=await Promise.all([pick?null:F.who==='r'?rpc('reporter_list',q):rpc('fair_list',{best:!!S.best,...q}),F.teams[F.area]||rpc('fair_teams',{area})]);
+  if(F.who==='p'&&(pick||!j.rows.length))await loadCards();
   if(req!==homeReq)return;S.sea=j;S.seaAt=Date.now();F.teams[F.area]=tm;S.err=false}catch(e){if(req!==homeReq)return;S.err=true}
  renderHome();
 }
@@ -572,20 +597,23 @@ function vList(){
  const x=t(),j=S.sea,rep=F.who==='r',fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]),val=r=>+(S.best?r.gscore:r.score),days={week:7,month:30,quarter:90,year:365}[F.per];
  const seg=(cls,name,items,cur,id,at)=>`<div class="seg ${cls}" role="group" aria-label="${name}">${items.map(([k,l])=>`<button id="${id}-${k}" data-${at}="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
  const op=(v,l,cur)=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`;
- const pick=F.by==='team'&&!F.team,where=F.by==='team'?((F.teams['']||[]).find(a=>String(a[0])===String(F.team))||[])[1]:F.by==='intl'?x.aIntl:F.area?placeName(F.area.slice(2)):x.aAll;
+ const pick=F.by==='team'&&!F.team,where=F.by==='team'?((F.teams['']||[]).find(a=>String(a[0])===String(F.team))||[])[1]||(CD&&CD.teams[F.team]||[])[0]:F.by==='intl'?x.aIntl:F.area?placeName(F.area.slice(2)):x.aAll;
+ const off=!rep&&!pick&&j&&!j.rows.length&&!!CD,k=CARDX[S.lang],day=d=>new Date(d+'T12:00:00').toLocaleDateString(S.lang,{day:'numeric',month:'long',year:'numeric'}); // off = official cards
+ const cards=()=>{const a=cardRows();return a.length?`<ol class="sea">${a.map((o,i)=>`<li><span class="m">${i+1}</span><div><div class="who">${esc(o.name)} <span class="what">· ${esc((CD.teams[o.team]||[''])[0])}</span></div><div class="what">${o.n} ${x.sM}${S.best?` · ${o.min.toLocaleString(S.lang)} ${k.min}`:o.why?' · '+fill(k.incl,{r:esc(I(o.why)[S.lang])}):''}</div></div><span class="ss oc">${S.best?'':(o.y?`<span aria-label="${o.y} 🟨"><i class="ocy"></i>${o.y}</span>`:'')+(o.r?`<span aria-label="${o.r} 🟥"><i class="ocr"></i>${o.r}</span>`:'')}</span></li>`).join('')}</ol>`:`<p class="closed">${k.empty}</p>`};
  const max=j&&!rep?Math.max(.01,...j.rows.map(val)):1;
  const table=()=>`<div class="scroll"><table><thead><tr><th class="n">#</th><th>${x.colRep}</th><th class="n">${x.colN}</th><th class="n">${x.colAcc}</th><th class="n">${x.colPts}</th></tr></thead><tbody>${j.rows.map((r,i)=>`<tr${r.rep===S.rep?' class="me"':''}><td class="n">${i+1}</td><td>${esc(r.nick)}${r.rep===S.rep?` <span class="mine">${x.you}</span>`:''}</td><td class="n">${+r.n}</td><td class="n">${+r.acc}%</td><td class="n">${+r.pts}</td></tr>`).join('')}</tbody></table></div>`;
  const list=()=>`<ol class="sea${S.best?' good':''}">${j.rows.map((r,i)=>`<li><span class="m">${i+1}</span><div><div class="who"><span class="tdot" style="background:${/^#[0-9a-f]{3,8}$/i.test(r.shirt||'')?r.shirt:'#999'}"></span>${esc(r.name)} <span class="what">· ${esc(r.team)}</span></div><div class="what">${S.best&&r.good?fill(x.sRowG,{a:r.good,m:r.matches})+' · '+esc(I(r.gtop)[S.lang]):r.acts?fill(x.sRow,{a:r.acts,m:r.matches})+' · '+esc(I(r.top)[S.lang]):x.sClean+' · '+r.matches+' '+x.sM}</div></div><span class="ss"><span class="sbar"><i style="width:${Math.round(100*val(r)/max)}%"></i></span>${val(r).toFixed(2)}</span></li>`).join('')}</ol>`;
  return seg('',x.sTitle,[['p',x.kPl],['r',x.kRe]],F.who,'fw','who')
  +seg('s4',fill(x.lp,{d:days}),[['week',x.pW],['month',x.pM],['quarter',x.pQ],['year',x.pY]],F.per,'fp','per')
  +seg('s5',x.aL,[['all',x.bA],['team',x.aT],['country',x.bC],['cont',x.bK],['intl',x.bI]],F.by,'fb','by')
- +(F.by==='team'?`<div class="flt"><select id="f-team" aria-label="${x.tPick}">${op('',x.tPick,F.team)}${(F.teams['']||[]).map(([i,n])=>op(i,n,F.team)).join('')}</select></div>`
+ +(F.by==='team'?`<div class="flt"><select id="f-team" aria-label="${x.tPick}">${op('',x.tPick,F.team)}${teamOptions(op,rep)}</select></div>`
  :F.by==='country'?`<div class="flags" role="group" aria-label="${x.bC}">${COUNTRY.map(c=>`<button id="fc-${c}" data-area="c:${c}" aria-pressed="${F.area==='c:'+c}" aria-label="${esc(placeName(c))}" title="${esc(placeName(c))}">${flagOf(c)}</button>`).join('')}</div>`
  :F.by==='cont'?seg('s3',x.bK,['EU','SA','NA'].map(c=>['k:'+c,placeName(c)]),F.area,'fk','area'):'')
- +(rep?'':seg('',x.sTitle,[['0',x.sWorst],['1',x.sBest]],S.best?'1':'0','sb','best'))
- +`<p class="hint" style="margin:0 0 12px"><b>${fill(x.lp,{d:days})} · ${esc(where||x.tPick)}.</b> ${rep?x.rSubL:S.best?x.sSubB:x.sSub}</p>`
- +(pick?'':!j?(S.err?'':`<p class="hint">${x.loading}</p>`):!j.rows.length?`<p class="closed">${rep?x.rNoneL:x.sNone}</p>`:rep?table():list())
- +(j&&!rep?`<p class="hint">${fill(x.sRule,{m:j.rules.matches,n:j.rules.minutes,r:j.rules.reporters})}${S.best?'':' '+(F.per==='week'?x.habW:x.hab)}</p>`:'');
+ +(rep?'':seg('',x.sTitle,[['0',off?k.most:x.sWorst],['1',off?k.none:x.sBest]],S.best?'1':'0','sb','best'))
+ +(off?`<p class="closed">${k.note}</p>`:'')
+ +`<p class="hint" style="margin:0 0 12px"><b>${off&&F.per==='year'?fill(k.since,{a:day(CD.from)}):fill(x.lp,{d:days})} · ${esc(where||x.tPick)}.</b> ${off?fill(S.best?k.ruleN:k.rule,{a:day(CD.asOf)}):rep?x.rSubL:S.best?x.sSubB:x.sSub}</p>`
+ +(pick?'':!j?(S.err?'':`<p class="hint">${x.loading}</p>`):off?cards():!j.rows.length?`<p class="closed">${rep?x.rNoneL:x.sNone}</p>`:rep?table():list())
+ +(j&&!rep&&!off?`<p class="hint">${fill(x.sRule,{m:j.rules.matches,n:j.rules.minutes,r:j.rules.reporters})}${S.best?'':' '+(F.per==='week'?x.habW:x.hab)}</p>`:'');
 }
 async function pollHome(){
  if(S.day==='s')return pollList();
