@@ -104,6 +104,7 @@ h3{font-size:18px;line-height:1.2;margin:24px 0 10px}
 .pl.mini{min-height:60px;padding:6px 4px}
 .pl.mini .sh{width:28px;height:28px;font-size:15px}
 .pl.red{border-color:var(--red)}
+.moreb{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}.moreb::after{content:'';border:6px solid transparent;border-top-color:currentColor;margin-top:6px}.moreb[aria-expanded=true]::after{border-top-color:transparent;border-bottom-color:currentColor;margin:-6px 0 0}
 .tag{font-size:13px;font-weight:600;color:var(--red);line-height:1}
 .panel{background:var(--card);border-radius:14px;padding:16px;margin-bottom:18px}
 .prow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -265,7 +266,7 @@ const T={
  en:{report:'Report',players:'Players',rank:'Ranking',admin:'Admin',note:'Reports are fans\' opinions, not official statistics.',
   hTitle:'Matches',days:['Yesterday','Today','Tomorrow'],hLive:'Live now',hFeat:'Popular teams',hAll:'All matches',hOnly:'Matches',hNone:'No matches from our leagues on this day.',back:'Matches',noLine:'Line-ups usually arrive 20–60 minutes before kick-off.',notYet:'Not started',kick:h=>'Kick-off '+h,
   nickT:'Your nickname',nickSub:'Shown in the ranking. No password needed.',save:'Save',change:'Change nickname',
-  where:'Where are you watching?',wStad:'In the stadium',wTv:'On TV',s1:'Tap the player',s2:'Tap what happened',pickFirst:'Pick a player first.',offPitch:'Off the pitch',sentOff:'Sent off',
+  where:'Where are you watching?',wStad:'In the stadium',wTv:'On TV',s1:'Tap the player',s2:'Tap what happened',pickFirst:'Pick a player first.',offPitch:'Off the pitch',moreP:'Bench and substituted',bench:'Bench',sentOff:'Sent off',
   nl:{pre:'Reporting opens at kick-off.',ht:'Half-time. Reporting reopens in the second half.',ft:'Full time. Reporting is closed for this match.'},
   feed:'Live reports',feedSub:n=>'Confirmed when '+n+' different fans report the same thing within 90 seconds.',fAll:'All',fStad:'From the stands',fTv:'From TV',split:(s,v)=>s+' stadium · '+v+' TV',empty:'No reports yet',
   fans:n=>n===1?'1 fan':n+' fans',ok:'Confirmed',wait:'Waiting',no:'Not confirmed',you:'You',
@@ -282,7 +283,7 @@ const T={
  tr:{report:'Bildir',players:'Oyuncular',rank:'Sıralama',admin:'Yönetim',note:'Bildirimler taraftar görüşüdür, resmi istatistik değildir.',
   hTitle:'Maçlar',days:['Dün','Bugün','Yarın'],hLive:'Şu an canlı',hFeat:'Popüler takımlar',hAll:'Tüm maçlar',hOnly:'Maçlar',hNone:'Bu gün takip ettiğimiz liglerde maç yok.',back:'Maçlar',noLine:'Kadrolar genelde maçtan 20–60 dakika önce gelir.',notYet:'Başlamadı',kick:h=>'Başlama '+h,
   nickT:'Takma adın',nickSub:'Sıralamada görünür. Şifre gerekmez.',save:'Kaydet',change:'Takma adı değiştir',
-  where:'Maçı nereden izliyorsun?',wStad:'Tribünde',wTv:'TV\'de',s1:'Oyuncuya dokun',s2:'Ne olduğunu seç',pickFirst:'Önce bir oyuncu seç.',offPitch:'Oyundan çıkanlar',sentOff:'Atıldı',
+  where:'Maçı nereden izliyorsun?',wStad:'Tribünde',wTv:'TV\'de',s1:'Oyuncuya dokun',s2:'Ne olduğunu seç',pickFirst:'Önce bir oyuncu seç.',offPitch:'Oyundan çıkanlar',moreP:'Yedekler ve çıkanlar',bench:'Yedekler',sentOff:'Atıldı',
   nl:{pre:'Bildirimler başlama düdüğüyle açılır.',ht:'Devre arası. Bildirimler ikinci yarıda yeniden açılır.',ft:'Maç bitti. Bu maç için bildirim kapandı.'},
   feed:'Canlı bildirimler',feedSub:n=>n+' farklı taraftar 90 saniye içinde aynı şeyi bildirince onaylanır.',fAll:'Tümü',fStad:'Tribünden',fTv:'TV\'den',split:(s,v)=>s+' tribün · '+v+' TV',empty:'Henüz bildirim yok',
   fans:n=>n+' taraftar',ok:'Onaylandı',wait:'Bekliyor',no:'Onaylanmadı',you:'Sen',
@@ -302,7 +303,7 @@ const more=(l,o)=>{T[l]={...T.en,...o}};
 more('es',{report:'Reportar',players:'Jugadores',rank:'Clasificación',note:'Los reportes son opiniones de aficionados, no estadísticas oficiales.',
  hTitle:'Partidos',days:['Ayer','Hoy','Mañana'],hLive:'En directo',hFeat:'Equipos populares',hAll:'Todos los partidos',hOnly:'Partidos',hNone:'No hay partidos de nuestras ligas este día.',back:'Partidos',noLine:'Las alineaciones suelen llegar entre 20 y 60 minutos antes del inicio.',notYet:'Sin empezar',kick:h=>'Inicio '+h,
  nickT:'Tu apodo',nickSub:'Aparece en la clasificación. No hace falta contraseña.',save:'Guardar',change:'Cambiar apodo',
- where:'¿Dónde ves el partido?',wStad:'En el estadio',wTv:'Por TV',s1:'Toca al jugador',s2:'Toca lo que pasó',offPitch:'Fuera del campo',sentOff:'Expulsado',
+ where:'¿Dónde ves el partido?',wStad:'En el estadio',wTv:'Por TV',s1:'Toca al jugador',s2:'Toca lo que pasó',offPitch:'Fuera del campo',moreP:'Banquillo y sustituidos',bench:'Banquillo',sentOff:'Expulsado',
  nl:{pre:'Los reportes se abren con el pitido inicial.',ht:'Descanso. Los reportes vuelven en la segunda parte.',ft:'Final del partido. Los reportes están cerrados.'},
  feed:'Reportes en directo',feedSub:n=>'Se confirma cuando '+n+' aficionados distintos reportan lo mismo en 90 segundos.',fAll:'Todos',fStad:'Del estadio',fTv:'De la TV',split:(s,v)=>s+' estadio · '+v+' TV',empty:'Aún no hay reportes',
  fans:n=>n===1?'1 aficionado':n+' aficionados',ok:'Confirmado',wait:'En espera',no:'No confirmado',you:'Tú',
@@ -314,7 +315,7 @@ more('es',{report:'Reportar',players:'Jugadores',rank:'Clasificación',note:'Los
 more('de',{report:'Melden',players:'Spieler',rank:'Rangliste',note:'Meldungen sind Meinungen von Fans, keine offizielle Statistik.',
  hTitle:'Spiele',days:['Gestern','Heute','Morgen'],hLive:'Jetzt live',hFeat:'Beliebte Teams',hAll:'Alle Spiele',hOnly:'Spiele',hNone:'An diesem Tag gibt es keine Spiele in unseren Ligen.',back:'Spiele',noLine:'Die Aufstellungen kommen meist 20–60 Minuten vor Anpfiff.',notYet:'Noch nicht begonnen',kick:h=>'Anpfiff '+h,
  nickT:'Dein Spitzname',nickSub:'Wird in der Rangliste angezeigt. Kein Passwort nötig.',save:'Speichern',change:'Spitznamen ändern',
- where:'Wo schaust du das Spiel?',wStad:'Im Stadion',wTv:'Im TV',s1:'Tippe auf den Spieler',s2:'Tippe an, was passiert ist',offPitch:'Nicht mehr auf dem Platz',sentOff:'Vom Platz',
+ where:'Wo schaust du das Spiel?',wStad:'Im Stadion',wTv:'Im TV',s1:'Tippe auf den Spieler',s2:'Tippe an, was passiert ist',offPitch:'Nicht mehr auf dem Platz',moreP:'Bank und Ausgewechselte',bench:'Bank',sentOff:'Vom Platz',
  nl:{pre:'Meldungen sind ab Anpfiff möglich.',ht:'Halbzeit. In der zweiten Hälfte geht es weiter.',ft:'Abpfiff. Für dieses Spiel sind keine Meldungen mehr möglich.'},
  feed:'Live-Meldungen',feedSub:n=>'Bestätigt, wenn '+n+' verschiedene Fans innerhalb von 90 Sekunden dasselbe melden.',fAll:'Alle',fStad:'Aus dem Stadion',fTv:'Vom TV',split:(s,v)=>s+' Stadion · '+v+' TV',empty:'Noch keine Meldungen',
  fans:n=>n===1?'1 Fan':n+' Fans',ok:'Bestätigt',wait:'Wartet',no:'Nicht bestätigt',you:'Du',
@@ -326,7 +327,7 @@ more('de',{report:'Melden',players:'Spieler',rank:'Rangliste',note:'Meldungen si
 more('fr',{report:'Signaler',players:'Joueurs',rank:'Classement',note:'Les signalements sont des avis de supporters, pas des statistiques officielles.',
  hTitle:'Matchs',days:['Hier','Aujourd\'hui','Demain'],hLive:'En direct',hFeat:'Équipes populaires',hAll:'Tous les matchs',hOnly:'Matchs',hNone:'Aucun match de nos championnats ce jour-là.',back:'Matchs',noLine:'Les compositions arrivent en général 20 à 60 minutes avant le coup d\'envoi.',notYet:'Pas commencé',kick:h=>'Coup d\'envoi '+h,
  nickT:'Ton pseudo',nickSub:'Visible dans le classement. Pas de mot de passe.',save:'Enregistrer',change:'Changer de pseudo',
- where:'Où regardes-tu le match ?',wStad:'Au stade',wTv:'À la télé',s1:'Touche le joueur',s2:'Touche ce qui s\'est passé',offPitch:'Joueurs sortis',sentOff:'Expulsé',
+ where:'Où regardes-tu le match ?',wStad:'Au stade',wTv:'À la télé',s1:'Touche le joueur',s2:'Touche ce qui s\'est passé',offPitch:'Joueurs sortis',moreP:'Banc et joueurs sortis',bench:'Banc',sentOff:'Expulsé',
  nl:{pre:'Les signalements ouvrent au coup d\'envoi.',ht:'Mi-temps. Les signalements reprennent en seconde période.',ft:'Match terminé. Les signalements sont fermés.'},
  feed:'Signalements en direct',feedSub:n=>'Confirmé quand '+n+' supporters différents signalent la même chose en 90 secondes.',fAll:'Tous',fStad:'Du stade',fTv:'De la télé',split:(s,v)=>s+' stade · '+v+' télé',empty:'Aucun signalement pour l\'instant',
  fans:n=>n===1?'1 supporter':n+' supporters',ok:'Confirmé',wait:'En attente',no:'Non confirmé',you:'Toi',
@@ -338,7 +339,7 @@ more('fr',{report:'Signaler',players:'Joueurs',rank:'Classement',note:'Les signa
 more('it',{report:'Segnala',players:'Giocatori',rank:'Classifica',note:'Le segnalazioni sono opinioni dei tifosi, non statistiche ufficiali.',
  hTitle:'Partite',days:['Ieri','Oggi','Domani'],hLive:'In diretta',hFeat:'Squadre popolari',hAll:'Tutte le partite',hOnly:'Partite',hNone:'Nessuna partita dei nostri campionati in questo giorno.',back:'Partite',noLine:'Le formazioni arrivano di solito 20–60 minuti prima del calcio d\'inizio.',notYet:'Non iniziata',kick:h=>'Inizio '+h,
  nickT:'Il tuo nickname',nickSub:'Appare in classifica. Non serve una password.',save:'Salva',change:'Cambia nickname',
- where:'Dove guardi la partita?',wStad:'Allo stadio',wTv:'In TV',s1:'Tocca il giocatore',s2:'Tocca cosa è successo',offPitch:'Fuori dal campo',sentOff:'Espulso',
+ where:'Dove guardi la partita?',wStad:'Allo stadio',wTv:'In TV',s1:'Tocca il giocatore',s2:'Tocca cosa è successo',offPitch:'Fuori dal campo',moreP:'Panchina e sostituiti',bench:'Panchina',sentOff:'Espulso',
  nl:{pre:'Le segnalazioni si aprono al fischio d\'inizio.',ht:'Intervallo. Le segnalazioni riaprono nel secondo tempo.',ft:'Partita finita. Le segnalazioni sono chiuse.'},
  feed:'Segnalazioni in diretta',feedSub:n=>'Confermata quando '+n+' tifosi diversi segnalano la stessa cosa entro 90 secondi.',fAll:'Tutte',fStad:'Dallo stadio',fTv:'Dalla TV',split:(s,v)=>s+' stadio · '+v+' TV',empty:'Ancora nessuna segnalazione',
  fans:n=>n===1?'1 tifoso':n+' tifosi',ok:'Confermata',wait:'In attesa',no:'Non confermata',you:'Tu',
@@ -350,7 +351,7 @@ more('it',{report:'Segnala',players:'Giocatori',rank:'Classifica',note:'Le segna
 more('pt',{report:'Reportar',players:'Jogadores',rank:'Ranking',note:'Os relatos são opiniões de torcedores, não estatísticas oficiais.',
  hTitle:'Jogos',days:['Ontem','Hoje','Amanhã'],hLive:'Ao vivo',hFeat:'Times populares',hAll:'Todos os jogos',hOnly:'Jogos',hNone:'Não há jogos das nossas ligas neste dia.',back:'Jogos',noLine:'As escalações costumam sair de 20 a 60 minutos antes do início.',notYet:'Não começou',kick:h=>'Início '+h,
  nickT:'Seu apelido',nickSub:'Aparece no ranking. Não precisa de senha.',save:'Salvar',change:'Mudar apelido',
- where:'Onde você está assistindo?',wStad:'No estádio',wTv:'Na TV',s1:'Toque no jogador',s2:'Toque no que aconteceu',offPitch:'Fora de campo',sentOff:'Expulso',
+ where:'Onde você está assistindo?',wStad:'No estádio',wTv:'Na TV',s1:'Toque no jogador',s2:'Toque no que aconteceu',offPitch:'Fora de campo',moreP:'Banco e substituídos',bench:'Banco',sentOff:'Expulso',
  nl:{pre:'Os relatos abrem no apito inicial.',ht:'Intervalo. Os relatos voltam no segundo tempo.',ft:'Fim de jogo. Os relatos estão encerrados.'},
  feed:'Relatos ao vivo',feedSub:n=>'Confirmado quando '+n+' torcedores diferentes relatam a mesma coisa em 90 segundos.',fAll:'Todos',fStad:'Do estádio',fTv:'Da TV',split:(s,v)=>s+' estádio · '+v+' TV',empty:'Nenhum relato ainda',
  fans:n=>n===1?'1 torcedor':n+' torcedores',ok:'Confirmado',wait:'Aguardando',no:'Não confirmado',you:'Você',
@@ -362,7 +363,7 @@ more('pt',{report:'Reportar',players:'Jogadores',rank:'Ranking',note:'Os relatos
 more('el',{report:'Αναφορά',players:'Παίκτες',rank:'Κατάταξη',note:'Οι αναφορές είναι γνώμες φιλάθλων, όχι επίσημα στατιστικά.',
  hTitle:'Αγώνες',days:['Χθες','Σήμερα','Αύριο'],hLive:'Ζωντανά τώρα',hFeat:'Δημοφιλείς ομάδες',hAll:'Όλοι οι αγώνες',hOnly:'Αγώνες',hNone:'Δεν υπάρχουν αγώνες από τα πρωταθλήματά μας αυτή τη μέρα.',back:'Αγώνες',noLine:'Οι ενδεκάδες βγαίνουν συνήθως 20–60 λεπτά πριν από τη σέντρα.',notYet:'Δεν ξεκίνησε',kick:h=>'Έναρξη '+h,
  nickT:'Το ψευδώνυμό σου',nickSub:'Φαίνεται στην κατάταξη. Δεν χρειάζεται κωδικός.',save:'Αποθήκευση',change:'Αλλαγή ψευδωνύμου',
- where:'Πού βλέπεις τον αγώνα;',wStad:'Στο γήπεδο',wTv:'Στην τηλεόραση',s1:'Πάτησε τον παίκτη',s2:'Πάτησε τι έγινε',offPitch:'Βγήκαν από τον αγώνα',sentOff:'Αποβλήθηκε',
+ where:'Πού βλέπεις τον αγώνα;',wStad:'Στο γήπεδο',wTv:'Στην τηλεόραση',s1:'Πάτησε τον παίκτη',s2:'Πάτησε τι έγινε',offPitch:'Βγήκαν από τον αγώνα',moreP:'Πάγκος και όσοι βγήκαν',bench:'Πάγκος',sentOff:'Αποβλήθηκε',
  nl:{pre:'Οι αναφορές ανοίγουν με την έναρξη του αγώνα.',ht:'Ημίχρονο. Οι αναφορές ανοίγουν ξανά στο δεύτερο ημίχρονο.',ft:'Τέλος αγώνα. Οι αναφορές έκλεισαν.'},
  feed:'Ζωντανές αναφορές',feedSub:n=>'Επιβεβαιώνεται όταν '+n+' διαφορετικοί φίλαθλοι αναφέρουν το ίδιο μέσα σε 90 δευτερόλεπτα.',fAll:'Όλες',fStad:'Από το γήπεδο',fTv:'Από την TV',split:(s,v)=>s+' γήπεδο · '+v+' TV',empty:'Καμία αναφορά ακόμα',
  fans:n=>n===1?'1 φίλαθλος':n+' φίλαθλοι',ok:'Επιβεβαιώθηκε',wait:'Σε αναμονή',no:'Δεν επιβεβαιώθηκε',you:'Εσύ',
@@ -768,8 +769,9 @@ function stands(c){
 function vReport(){
  const x=t(),L=lineup(),C=clusters();
  const team=S.pl.filter(p=>p.team===S.side).sort((a,b)=>(POS[a.pos]??9)-(POS[b.pos]??9)||a.num-b.num);
- const on=team.filter(p=>L[p.pid].st==='on'),off=team.filter(p=>['off','red'].includes(L[p.pid].st));
- const pb=(p,mini)=>{const s=L[p.pid].st;return `<button class="pl${mini?' mini':''}${s==='red'?' red':''}" id="p-${p.pid}" data-p="${p.pid}" aria-pressed="${S.sel===p.pid}" ${s==='red'?'disabled':''}>${shBall(p)}<span class="nm">${esc(short(p.name))}</span>${s==='red'?`<span class="tag">${x.sentOff}</span>`:''}</button>`};
+ const on=team.filter(p=>L[p.pid].st==='on'),off=team.filter(p=>['off','red'].includes(L[p.pid].st)),ben=team.filter(p=>L[p.pid].st==='bench'),
+  more=S.more||[...off,...ben].some(p=>p.pid===S.sel);
+ const pb=(p,mini)=>{const s=L[p.pid].st;return `<button class="pl${mini?' mini':''}${s==='red'?' red':''}" id="p-${p.pid}" data-p="${p.pid}" aria-pressed="${S.sel===p.pid}">${shBall(p)}<span class="nm">${esc(short(p.name))}</span>${s==='red'?`<span class="tag">${x.sentOff}</span>`:''}</button>`};
  const closed=!open_()?`<p class="closed">${x.nl[S.m.phase]||''}</p>`:'';
  const f=S.filter,list=C.filter(c=>f==='all'||(f==='stad'?c.sd>0:c.n-c.sd>0));
  const feed=list.length?list.map(c=>{const p=P(c.pid),i=I(c.inc);if(!p||!i)return '';const n=f==='all'?c.n:f==='stad'?c.sd:c.n-c.sd;
@@ -782,7 +784,7 @@ function vReport(){
  <p class="step" style="margin-top:18px"><span class="num">1</span>${x.s1}</p>
  <div class="seg" role="group" aria-label="Team">${['h','a'].map(k=>`<button id="sd-${k}" data-side="${k}" aria-pressed="${S.side===k}">${kitMk(k)}${esc(club(k).name)}</button>`).join('')}</div>
  ${team.length?'':`<p class="closed">${x.noLine}</p>`}<div class="players">${on.map(p=>pb(p)).join('')}</div>
- ${off.length?`<p class="step sub">${x.offPitch}</p><div class="players">${off.map(p=>pb(p,true)).join('')}</div>`:''}
+ ${off.length+ben.length?`<button class="ghost moreb" id="more-b" data-more="1" aria-expanded="${more}">${x.moreP} (${off.length+ben.length})</button>${more?[[x.offPitch,off],[x.bench,ben]].map(([h,l])=>l.length?`<p class="step sub">${h}</p><div class="players">${l.map(p=>pb(p,true)).join('')}</div>`:'').join(''):''}`:''}
  <p class="step" style="margin-top:22px"><span class="num">2</span>${x.s2}${S.sel&&P(S.sel)?` <span class="what">· ${esc(short(P(S.sel).name))}</span>`:''}</p>
  <div class="seg" role="group" aria-label="${x.s2}"><button id="k-bad" data-kind="bad" aria-pressed="${S.kind!=='good'}">${x.kBad}</button><button id="k-good" data-kind="good" aria-pressed="${S.kind==='good'}">${x.kGood}</button></div>
  <div class="incs">${(S.kind==='good'?GOOD:INC).map(i=>`<button class="inc" id="i-${i.id}" data-inc="${i.id}" ${S.sel&&open_()?'':'disabled'}>${cardOf(i)}<span><b>${esc(i[S.lang])}</b><small>${esc(i['d'+S.lang])}</small></span></button>`).join('')}</div>
@@ -896,6 +898,7 @@ document.addEventListener('click',async e=>{
  if(d.where){S.where=d.where;LS('where',d.where);renderMain();return}
  if(d.f){S.filter=d.f;renderMain();return}
  if(d.side){S.side=d.side;S.sel=null;renderMain();return}
+ if(d.more){const o=b.getAttribute('aria-expanded')==='true';S.more=!o;if(o&&S.sel&&S.pl.some(p=>p.pid===S.sel)&&lineup()[S.sel].st!=='on')S.sel=null;renderMain();return}
  if(d.p){S.sel=S.sel===d.p?null:d.p;renderMain();if(S.sel&&open_())$('k-bad')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
  if(d.kind){S.kind=d.kind;renderMain();return}
  if(d.inc){report(d.inc);return}
