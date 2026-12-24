@@ -85,7 +85,7 @@ def main():
     json.dump(C, open(cf, 'w'), ensure_ascii=False, separators=(',', ':'))
     C = json.load(open(cf))  # same key types for new and stored matches
     now = dt.datetime.now(dt.timezone.utc); days = [7, 30, 90, 365]
-    R, T, home, games = {}, {}, {}, {}
+    R, T, home, games, played = {}, {}, {}, {}, {}
     for i in (*SECOND, *TOP):
         for f in fx[i]:
             for t in f['teams'].values(): home[t['id']] = PLACE[{**SECOND, **TOP}[i]][0].strip("'")
@@ -94,6 +94,7 @@ def main():
         if not m: continue
         T.update({int(a): b for a, b in m['t'].items()}); age = (now - dt.datetime.fromisoformat(date)).total_seconds() / 86400
         g = games.setdefault(c.strip("'") if c != 'null' else 'intl-' + k.strip("'"), [0] * 4); g[:] = [n + (age <= d) for n, d in zip(g, days)]
+        for tid in m['t']: w = played.setdefault(int(tid), [0] * 4); w[:] = [n + (age <= d) for n, d in zip(w, days)]  # matches of each team
         for pid, (name, tid, mins, pos, y, r, why) in m['p'].items():
             if str(tid) not in m['t']: continue  # wrong team id in the source
             place = c.strip("'") if c != 'null' else 'intl-' + k.strip("'")
@@ -106,7 +107,7 @@ def main():
         if not (yr[0] or yr[1]) and yr[2] < 450: continue
         rows.append([int(pid), html.unescape(q['n']), tid, place, int(q['pos'].most_common(1)[0][0] == 'G')] + [s[:4] + ([list(s[4].most_common(1)[0])] if s[4] else []) if s[3] else 0 for s in q['s']])
     used = {r[2] for r in rows}
-    out = {'asOf': now.strftime('%Y-%m-%d'), 'from': START, 'games': games, 'teams': {t: [html.unescape(n), home.get(t, '')] for t, n in T.items() if t in used}, 'rows': rows}
+    out = {'asOf': now.strftime('%Y-%m-%d'), 'from': START, 'games': games, 'teams': {t: [html.unescape(n), home.get(t, ''), played[t]] for t, n in T.items() if t in used}, 'rows': rows}
     p = os.environ.get('CARDS_OUT') or os.path.join(live, 'cards.json'); json.dump(out, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(len(info), 'matches,', len(need), 'new,', sum(1 for i in info if str(i) not in C), 'missing,', len(rows), 'rows,', len(out['teams']), 'teams,', os.path.getsize(p) // 1024, 'KB')
 if '--export' in sys.argv:  # copy for GitHub Actions: this file and the league list, no keys
