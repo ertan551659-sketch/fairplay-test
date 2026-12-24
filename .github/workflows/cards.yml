@@ -1,0 +1,40 @@
+name: Daily official cards
+# Every morning: collects the yellow and red cards of newly finished matches and updates cards.json. Touches nothing else.
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: cards
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: .github/cards/cache.json
+          key: cards-${{ github.run_id }}
+          restore-keys: cards-
+      - name: Collect the cards
+        env:
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+          CARDS_OUT: /tmp/cards.json
+        run: python3 -I .github/cards/build_cards.py
+      - name: Check the new list
+        run: python3 -I .github/cards/check.py cards.json /tmp/cards.json
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp /tmp/cards.json cards.json
+          if git diff --quiet -- cards.json; then echo "no change today"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Daily official cards update" -- cards.json
+          git pull -q --rebase
+          git push -q
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --jq .status

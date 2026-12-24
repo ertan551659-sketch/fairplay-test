@@ -1,0 +1,324 @@
+{
+ "blocks": [
+  {
+   "203": "Süper Lig",
+   "39": "Premier League",
+   "140": "La Liga",
+   "78": "Bundesliga",
+   "135": "Serie A",
+   "61": "Ligue 1",
+   "88": "Eredivisie",
+   "94": "Primeira Liga",
+   "144": "Belgian Pro League",
+   "179": "Scottish Premiership",
+   "197": "Greek Super League",
+   "218": "Austrian Bundesliga",
+   "207": "Swiss Super League",
+   "253": "MLS",
+   "71": "Brasileirão",
+   "128": "Liga Profesional Argentina",
+   "307": "Saudi Pro League",
+   "262": "Liga MX",
+   "119": "Danish Superliga",
+   "106": "Ekstraklasa"
+  },
+  {
+   "204": "1. Lig",
+   "40": "Championship"
+  },
+  {
+   "2": "UEFA Champions League",
+   "3": "UEFA Europa League",
+   "848": "UEFA Conference League",
+   "531": "UEFA Super Cup",
+   "13": "Copa Libertadores",
+   "11": "Copa Sudamericana",
+   "541": "Recopa Sudamericana",
+   "16": "CONCACAF Champions Cup"
+  },
+  {
+   "206": "Türkiye Kupası",
+   "551": "Türkiye Süper Kupa",
+   "45": "FA Cup",
+   "48": "EFL Cup",
+   "528": "Community Shield",
+   "143": "Copa del Rey",
+   "556": "Supercopa de España",
+   "81": "DFB-Pokal",
+   "529": "German Super Cup",
+   "137": "Coppa Italia",
+   "547": "Supercoppa Italiana",
+   "66": "Coupe de France",
+   "526": "Trophée des Champions",
+   "90": "KNVB Beker",
+   "543": "Dutch Super Cup",
+   "96": "Taça de Portugal",
+   "97": "Taça da Liga",
+   "550": "Supertaça de Portugal",
+   "147": "Belgian Cup",
+   "519": "Belgian Super Cup",
+   "181": "Scottish Cup",
+   "185": "Scottish League Cup",
+   "199": "Greek Cup",
+   "1210": "Greek Super Cup",
+   "220": "Austrian Cup",
+   "209": "Swiss Cup",
+   "257": "US Open Cup",
+   "73": "Copa do Brasil",
+   "632": "Supercopa do Brasil",
+   "130": "Copa Argentina",
+   "810": "Supercopa Argentina",
+   "517": "Trofeo de Campeones"
+  }
+ ],
+ "place": {
+  "Süper Lig": [
+   "'TR'",
+   "EU"
+  ],
+  "Türkiye Kupası": [
+   "'TR'",
+   "EU"
+  ],
+  "Türkiye Süper Kupa": [
+   "'TR'",
+   "EU"
+  ],
+  "Premier League": [
+   "'EN'",
+   "EU"
+  ],
+  "FA Cup": [
+   "'EN'",
+   "EU"
+  ],
+  "EFL Cup": [
+   "'EN'",
+   "EU"
+  ],
+  "Community Shield": [
+   "'EN'",
+   "EU"
+  ],
+  "La Liga": [
+   "'ES'",
+   "EU"
+  ],
+  "Copa del Rey": [
+   "'ES'",
+   "EU"
+  ],
+  "Supercopa de España": [
+   "'ES'",
+   "EU"
+  ],
+  "Bundesliga": [
+   "'DE'",
+   "EU"
+  ],
+  "DFB-Pokal": [
+   "'DE'",
+   "EU"
+  ],
+  "German Super Cup": [
+   "'DE'",
+   "EU"
+  ],
+  "Serie A": [
+   "'IT'",
+   "EU"
+  ],
+  "Coppa Italia": [
+   "'IT'",
+   "EU"
+  ],
+  "Supercoppa Italiana": [
+   "'IT'",
+   "EU"
+  ],
+  "Ligue 1": [
+   "'FR'",
+   "EU"
+  ],
+  "Coupe de France": [
+   "'FR'",
+   "EU"
+  ],
+  "Trophée des Champions": [
+   "'FR'",
+   "EU"
+  ],
+  "Eredivisie": [
+   "'NL'",
+   "EU"
+  ],
+  "KNVB Beker": [
+   "'NL'",
+   "EU"
+  ],
+  "Dutch Super Cup": [
+   "'NL'",
+   "EU"
+  ],
+  "Primeira Liga": [
+   "'PT'",
+   "EU"
+  ],
+  "Taça de Portugal": [
+   "'PT'",
+   "EU"
+  ],
+  "Taça da Liga": [
+   "'PT'",
+   "EU"
+  ],
+  "Supertaça de Portugal": [
+   "'PT'",
+   "EU"
+  ],
+  "Belgian Pro League": [
+   "'BE'",
+   "EU"
+  ],
+  "Belgian Cup": [
+   "'BE'",
+   "EU"
+  ],
+  "Belgian Super Cup": [
+   "'BE'",
+   "EU"
+  ],
+  "Scottish Premiership": [
+   "'SC'",
+   "EU"
+  ],
+  "Scottish Cup": [
+   "'SC'",
+   "EU"
+  ],
+  "Scottish League Cup": [
+   "'SC'",
+   "EU"
+  ],
+  "Greek Super League": [
+   "'GR'",
+   "EU"
+  ],
+  "Greek Cup": [
+   "'GR'",
+   "EU"
+  ],
+  "Greek Super Cup": [
+   "'GR'",
+   "EU"
+  ],
+  "Austrian Bundesliga": [
+   "'AT'",
+   "EU"
+  ],
+  "Austrian Cup": [
+   "'AT'",
+   "EU"
+  ],
+  "Swiss Super League": [
+   "'CH'",
+   "EU"
+  ],
+  "Swiss Cup": [
+   "'CH'",
+   "EU"
+  ],
+  "MLS": [
+   "'US'",
+   "NA"
+  ],
+  "US Open Cup": [
+   "'US'",
+   "NA"
+  ],
+  "Brasileirão": [
+   "'BR'",
+   "SA"
+  ],
+  "Copa do Brasil": [
+   "'BR'",
+   "SA"
+  ],
+  "Supercopa do Brasil": [
+   "'BR'",
+   "SA"
+  ],
+  "Liga Profesional Argentina": [
+   "'AR'",
+   "SA"
+  ],
+  "Copa Argentina": [
+   "'AR'",
+   "SA"
+  ],
+  "Supercopa Argentina": [
+   "'AR'",
+   "SA"
+  ],
+  "Trofeo de Campeones": [
+   "'AR'",
+   "SA"
+  ],
+  "UEFA Champions League": [
+   "null",
+   "EU"
+  ],
+  "UEFA Europa League": [
+   "null",
+   "EU"
+  ],
+  "UEFA Conference League": [
+   "null",
+   "EU"
+  ],
+  "UEFA Super Cup": [
+   "null",
+   "EU"
+  ],
+  "Copa Libertadores": [
+   "null",
+   "SA"
+  ],
+  "Copa Sudamericana": [
+   "null",
+   "SA"
+  ],
+  "Recopa Sudamericana": [
+   "null",
+   "SA"
+  ],
+  "CONCACAF Champions Cup": [
+   "null",
+   "NA"
+  ],
+  "1. Lig": [
+   "'TR'",
+   "EU"
+  ],
+  "Championship": [
+   "'EN'",
+   "EU"
+  ],
+  "Saudi Pro League": [
+   "'SA'",
+   "AS"
+  ],
+  "Liga MX": [
+   "'MX'",
+   "NA"
+  ],
+  "Danish Superliga": [
+   "'DK'",
+   "EU"
+  ],
+  "Ekstraklasa": [
+   "'PL'",
+   "EU"
+  ]
+ }
+}
