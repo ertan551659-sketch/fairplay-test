@@ -136,6 +136,19 @@ h3{font-size:18px;line-height:1.2;margin:24px 0 10px}
 .feed li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .feed .m{font:700 20px/1 'Barlow Condensed','Roboto Condensed',sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
 .who{font-weight:600}
+.cty{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px}
+.cty button{display:grid;grid-template-columns:1.6em 1.6em minmax(0,1fr) auto;gap:4px 8px;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:var(--btn);text-align:left}
+.cty button:hover{border-color:var(--ink)}
+.cty .m{font:700 20px/1 'Barlow Condensed','Roboto Condensed',sans-serif;color:var(--mute)}
+.cty .f{font-size:22px;line-height:1}
+.cty b{font-weight:700;overflow-wrap:anywhere}
+.cty .v{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}.cty .v small{font-weight:500;font-size:13px;color:var(--mute)}
+.cty .bar{grid-column:1/-1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.cty .bar span{display:flex;height:100%;border-radius:6px;overflow:hidden}.cty .bar i{display:block;height:100%}
+.cty .t{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;scroll-margin-top:12px}
+.chead h2{margin:0;font-size:22px;line-height:1.2}
+.chead button{flex:none;min-height:44px;padding:6px 14px;border:1px solid var(--edge);border-radius:10px;background:var(--btn);font-weight:600}
 .sea{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--line)}
 .sea li{display:grid;grid-template-columns:1.8em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .sea .m{font:700 20px/1 'Barlow Condensed','Roboto Condensed',sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -605,16 +618,29 @@ function drawTeams(){
 function openTeams(){if(F.open)return;F.open=true;F.q='';F.cur=-1;drawTeams();$('f-list').scrollTop=0;$('f-team').select();if(innerWidth<700)$('f-team').parentNode.scrollIntoView({block:'start',behavior:'smooth'})}
 function closeTeams(){F.open=false;F.q='';const el=$('f-team');if(el)el.value=teamName();drawTeams();if(F.late){F.late=false;setTimeout(()=>{if(HOME&&!F.open)renderHome()},300)}}
 function pickTeam(i){F.team=i;closeTeams();$('f-team').blur();S.sea=null;renderHome();pollHome()}
+const CTY={"en": ["per match", "All countries", "Official yellow and red cards per match, by the country where the matches were played. Tap a country to see its players.", "Countries with fewer than 5 matches in this period are at the end.", "matches", "yellow", "red"], "tr": ["maç başına", "Tüm ülkeler", "Maçların oynandığı ülkeye göre, maç başına resmi sarı ve kırmızı kart. Futbolcuları görmek için bir ülkeye dokun.", "Bu dönemde 5’ten az maçı olan ülkeler en sonda.", "maç", "sarı", "kırmızı"], "es": ["por partido", "Todos los países", "Tarjetas amarillas y rojas oficiales por partido, según el país donde se jugó. Toca un país para ver a sus jugadores.", "Los países con menos de 5 partidos en este periodo van al final.", "partidos", "amarillas", "rojas"], "de": ["pro Spiel", "Alle Länder", "Offizielle Gelbe und Rote Karten pro Spiel, nach dem Land, in dem gespielt wurde. Tippe auf ein Land, um die Spieler zu sehen.", "Länder mit weniger als 5 Spielen in diesem Zeitraum stehen am Ende.", "Spiele", "Gelb", "Rot"], "fr": ["par match", "Tous les pays", "Cartons jaunes et rouges officiels par match, selon le pays où le match a été joué. Touche un pays pour voir ses joueurs.", "Les pays avec moins de 5 matchs sur cette période sont à la fin.", "matchs", "jaunes", "rouges"], "it": ["a partita", "Tutti i paesi", "Cartellini gialli e rossi ufficiali a partita, secondo il paese in cui si è giocato. Tocca un paese per vedere i giocatori.", "I paesi con meno di 5 partite in questo periodo sono in fondo.", "partite", "gialli", "rossi"], "pt": ["por jogo", "Todos os países", "Cartões amarelos e vermelhos oficiais por jogo, pelo país onde se jogou. Toque num país para ver os jogadores.", "Países com menos de 5 jogos neste período ficam no fim.", "jogos", "amarelos", "vermelhos"], "el": ["ανά αγώνα", "Όλες οι χώρες", "Επίσημες κίτρινες και κόκκινες κάρτες ανά αγώνα, ανά χώρα διεξαγωγής. Πάτησε μια χώρα για να δεις τους παίκτες.", "Χώρες με λιγότερους από 5 αγώνες σε αυτή την περίοδο είναι στο τέλος.", "αγώνες", "κίτρινες", "κόκκινες"]};
+// Country page for players: first a chart of all countries (official cards per match), then the players of the one chosen.
+const onChart=()=>F.who==='p'&&F.by==='country'&&!F.area;
+function vChart(){
+ const c=CTY[S.lang],i={week:0,month:1,quarter:2,year:3}[F.per],N={},num=(v,d)=>v.toLocaleString(S.lang,{minimumFractionDigits:d,maximumFractionDigits:d});
+ for(const k of COUNTRY)N[k]={k,y:0,r:0,g:((CD.games||{})[k]||[])[i]||0};
+ for(const q of CD.rows){const o=N[q[3]],z=q[5+i];if(o&&z){o.y+=z[0];o.r+=z[1]}}
+ const a=Object.values(N);for(const o of a)o.v=o.g?(o.y+o.r)/o.g:0;
+ a.sort((a,b)=>(b.g>4)-(a.g>4)||b.v-a.v||b.g-a.g);const max=Math.max(.01,...a.map(o=>o.v));
+ const since=F.per==='year'?CARDX[S.lang].since.replace('{a}',new Date(CD.from+'T12:00:00').toLocaleDateString(S.lang,{day:'numeric',month:'long',year:'numeric'})):t().lp.replace('{d}',{week:7,month:30,quarter:90}[F.per]);
+ return `<p class="hint" style="margin:0 0 12px"><b>${since}.</b> ${c[2]}${a.some(o=>o.g<5)?' '+c[3]:''}</p><ol class="cty">${a.map((o,n)=>`<li><button id="fc-${o.k}" data-area="c:${o.k}"><span class="m">${n+1}</span><span class="f" aria-hidden="true">${flagOf(o.k)}</span><b>${esc(placeName(o.k))}</b><span class="v">${o.g?num(o.v,1)+` <small>${c[0]}</small>`:'–'}</span><span class="bar" aria-hidden="true"><span style="width:${100*o.v/max}%"><i style="flex:${o.y};background:var(--yel)"></i><i style="flex:${o.r};background:var(--red)"></i></span></span><span class="t">${num(o.y,0)} ${c[5]} · ${num(o.r,0)} ${c[6]} · ${num(o.g,0)} ${c[4]}</span></button></li>`).join('')}</ol>`;
+}
 const F={who:'p',per:'month',by:'all',area:'',team:'',teams:{},open:false,q:'',cur:-1,late:false}; // the choices on the list page; by = all, team, country, cont or intl
 const MYCTRY={tr:'TR',en:'EN',es:'ES',de:'DE',fr:'FR',it:'IT',pt:'BR',el:'GR'}; // the country shown first, by language
 const tagFlag=c=>'\u{1F3F4}'+[...c].map(x=>String.fromCodePoint(0xE0000+x.charCodeAt(0))).join('')+'\u{E007F}';
 const flagOf=c=>c==='EN'?tagFlag('gbeng'):c==='SC'?tagFlag('gbsct'):[...c].map(x=>String.fromCodePoint(0x1F1A5+x.charCodeAt(0))).join('');
-function setBy(v){F.by=v;F.team='';F.area=v==='country'?'c:'+(LS('ctry')||MYCTRY[S.lang]||'EN'):v==='cont'?'k:EU':v==='intl'?'intl':''}
+function setBy(v){F.by=v;F.team='';F.area=v==='country'?F.who==='p'?'':'c:'+(LS('ctry')||MYCTRY[S.lang]||'EN'):v==='cont'?'k:EU':v==='intl'?'intl':''}
 const COUNTRY=['TR','EN','ES','DE','IT','FR','NL','PT','BE','SC','GR','AT','CH','DK','PL','SA','US','MX','BR','AR'],CONT={en:['Europe','South America','North America','Asia'],tr:['Avrupa','Güney Amerika','Kuzey Amerika','Asya'],es:['Europa','Sudamérica','Norteamérica','Asia'],de:['Europa','Südamerika','Nordamerika','Asien'],fr:['Europe','Amérique du Sud','Amérique du Nord','Asie'],it:['Europa','Sud America','Nord America','Asia'],pt:['Europa','América do Sul','América do Norte','Ásia'],el:['Ευρώπη','Νότια Αμερική','Βόρεια Αμερική','Ασία']};
 function placeName(c,cont){const x=t(),k=['EU','SA','NA','AS'].indexOf(c);if(cont&&k>=0)return CONT[S.lang][k];if(c==='EN')return x.en;if(c==='SC')return x.sc;try{return new Intl.DisplayNames([S.lang],{type:'region'}).of(c)}catch(e){return c}}
 async function pollList(){
  if(S.sea&&Date.now()-S.seaAt<6e5)return; // worked out once an hour, no need to ask every 20 seconds
  const req=++homeReq,area=F.area||null,q={period:F.per,area,team:F.team?+F.team:null};
+ if(onChart()){await loadCards();if(req!==homeReq)return;S.err=!CD;if(CD){S.sea={rows:[]};S.seaAt=Date.now()}renderHome();return}
  const pick=F.by==='team'&&!F.team; // no team chosen yet: only the team names are needed
  try{const [j,tm]=await Promise.all([pick?null:F.who==='r'?rpc('reporter_list',q):rpc('fair_list',{best:!!S.best,...q}),F.teams[F.area]||rpc('fair_teams',{area})]);
   if(F.by==='team'||F.who==='p'&&!j.rows.length)await loadCards();
@@ -631,17 +657,20 @@ function vList(){
  const table=()=>`<div class="scroll"><table><thead><tr><th class="n">#</th><th>${x.colRep}</th><th class="n">${x.colN}</th><th class="n">${x.colAcc}</th><th class="n">${x.colPts}</th></tr></thead><tbody>${j.rows.map((r,i)=>`<tr${r.rep===S.rep?' class="me"':''}><td class="n">${i+1}</td><td>${esc(r.nick)}${r.rep===S.rep?` <span class="mine">${x.you}</span>`:''}</td><td class="n">${+r.n}</td><td class="n">${+r.acc}%</td><td class="n">${+r.pts}</td></tr>`).join('')}</tbody></table></div>`;
  const row=(s,a,r)=>fill(s.split(' · ')[0],{a})+' · '+minTxt(r.minutes); // acts, then minutes
  const list=()=>`<ol class="sea${S.best?' good':''}">${j.rows.map((r,i)=>`<li><span class="m">${i+1}</span><div><div class="who"><span class="tdot" style="background:${/^#[0-9a-f]{3,8}$/i.test(r.shirt||'')?r.shirt:'#999'}"></span>${esc(r.name)} <span class="what">· ${esc(r.team)}</span></div><div class="what">${S.best&&r.good?row(x.sRowG,r.good,r)+' · '+esc(I(r.gtop)[S.lang]):r.acts?row(x.sRow,r.acts,r)+' · '+esc(I(r.top)[S.lang]):x.sClean+' · '+minTxt(r.minutes)}</div></div><span class="ss"><span class="sbar"><i style="width:${Math.round(100*val(r)/max)}%"></i></span>${val(r).toFixed(2)}</span></li>`).join('')}</ol>`;
+ const chart=onChart(),one=!rep&&F.by==='country'&&F.area;
  return seg('',x.sTitle,[['p',x.kPl],['r',x.kRe]],F.who,'fw','who')
  +seg('s4',fill(x.lp,{d:days}),[['week',x.pW],['month',x.pM],['quarter',x.pQ],['year',x.pY]],F.per,'fp','per')
  +seg('s5',x.aL,[['all',x.bA],['team',x.aT],['country',x.bC],['cont',x.bK],['intl',x.bI]],F.by,'fb','by')
  +(F.by==='team'?`<div class="flt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="f-team" type="text" role="combobox" aria-expanded="false" aria-controls="f-list" aria-autocomplete="list" aria-label="${FIND[S.lang][0]}" placeholder="${FIND[S.lang][0]}" value="${esc(teamName())}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="tlist" id="f-list" role="listbox" aria-label="${x.aT}" hidden></ul></div>`
+ :chart?CD?vChart():S.err?'':`<p class="hint">${x.loading}</p>`
+ :one?`<div class="chead" id="chead"><h2>${flagOf(F.area.slice(2))} ${esc(placeName(F.area.slice(2)))}</h2><button id="cback" data-by="country">‹ ${CTY[S.lang][1]}</button></div>`
  :F.by==='country'?`<div class="flags" role="group" aria-label="${x.bC}">${COUNTRY.map(c=>`<button id="fc-${c}" data-area="c:${c}" aria-pressed="${F.area==='c:'+c}" aria-label="${esc(placeName(c))}" title="${esc(placeName(c))}">${flagOf(c)}</button>`).join('')}</div>`
  :F.by==='cont'?seg('s2x',x.bK,['EU','SA','NA','AS'].map(c=>['k:'+c,placeName(c,true)]),F.area,'fk','area'):'')
- +(rep?'':seg('',x.sTitle,[['0',off?k.most:x.sWorst],['1',off?k.none:x.sBest]],S.best?'1':'0','sb','best'))
+ +(chart?'':(rep?'':seg('',x.sTitle,[['0',off?k.most:x.sWorst],['1',off?k.none:x.sBest]],S.best?'1':'0','sb','best'))
  +(off?`<p class="closed">${k.note}</p>`:'')
  +`<p class="hint" style="margin:0 0 12px"><b>${off&&F.per==='year'?fill(k.since,{a:day(CD.from)}):fill(x.lp,{d:days})} · ${esc(where||x.tPick)}.</b> ${off?fill(S.best?k.ruleN:k.rule,{a:day(CD.asOf)}):rep?x.rSubL:S.best?x.sSubB:x.sSub}</p>`
  +(pick?'':!j?(S.err?'':`<p class="hint">${x.loading}</p>`):off?cards():!j.rows.length?`<p class="closed">${rep?x.rNoneL:x.sNone}</p>`:rep?table():list())
- +(j&&!rep&&!off?`<p class="hint">${fill(x.sRule,{m:j.rules.matches,n:j.rules.minutes,r:j.rules.reporters})}${S.best?'':' '+(F.per==='week'?x.habW:x.hab)}</p>`:'');
+ +(j&&!rep&&!off?`<p class="hint">${fill(x.sRule,{m:j.rules.matches,n:j.rules.minutes,r:j.rules.reporters})}${S.best?'':' '+(F.per==='week'?x.habW:x.hab)}</p>`:''));
 }
 async function pollHome(){
  if(S.day==='s')return pollList();
@@ -860,7 +889,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(b.type==='submit'&&b.form)return; // handled by submit
  if(d.day!==undefined){S.day=d.day==='s'?'s':+d.day;S.list=null;S.sea=null;history.replaceState(null,'',S.day==='s'?'#lists':location.pathname+location.search);renderHome();pollHome();return}
- if(d.best!==undefined||d.who||d.per||d.by||d.area){if(d.by)setBy(d.by);if(d.area){F.area=d.area;if(F.by==='country')LS('ctry',d.area.slice(2))}if(d.best!==undefined)S.best=d.best==='1';if(d.who)F.who=d.who;if(d.per)F.per=d.per;S.sea=null;renderHome();pollHome();return}
+ if(d.best!==undefined||d.who||d.per||d.by||d.area){if(d.by)setBy(d.by);if(d.area){F.area=d.area;if(F.by==='country')LS('ctry',d.area.slice(2))}if(d.best!==undefined)S.best=d.best==='1';if(d.who){F.who=d.who;if(F.by==='country')setBy('country')}if(d.per)F.per=d.per;S.sea=null;renderHome();if(d.area&&$('chead'))$('chead').scrollIntoView({block:'start'});else if(b.id==='cback')$('fb-country').scrollIntoView({block:'center'});pollHome();return}
  if(d.view){S.view=d.view;renderMain();if(d.view==='rank')poll(true);$('t-'+d.view)?.focus();return}
  if(d.where){S.where=d.where;LS('where',d.where);renderMain();return}
  if(d.f){S.filter=d.f;renderMain();return}
