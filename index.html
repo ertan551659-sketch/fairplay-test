@@ -87,7 +87,16 @@ h3{font-size:18px;line-height:1.2;margin:24px 0 10px}
 .flags{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:12px}
 .flags button{min-height:44px;padding:0;border:1px solid var(--edge);border-radius:10px;background:var(--btn);font-size:24px;line-height:1}
 .flags button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);box-shadow:0 0 0 2px var(--sel)}
-.flt select{display:block;width:100%;min-height:44px;padding:0 8px;border:1px solid var(--edge);border-radius:10px;background:var(--btn);color:var(--ink);font-family:inherit;font-size:16px;font-weight:600}
+/* team search: blue, so it is not taken for a filter button (green) or a card (yellow, red) */
+.flt{position:relative;scroll-margin-top:12px;--find:light-dark(#1d5fc2,#9ccaff);--onfind:light-dark(#ffffff,#06182c)}
+.flt svg{position:absolute;left:14px;top:15px;width:22px;height:22px;fill:none;stroke:var(--onfind);stroke-width:2.6;stroke-linecap:round;pointer-events:none}
+.flt input{display:block;width:100%;height:52px;padding:0 14px 0 46px;border:0;border-radius:12px;background:var(--find);color:var(--onfind);font-family:inherit;font-size:18px;font-weight:700;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
+.flt input::placeholder{color:var(--onfind);opacity:1}
+.flt input:focus{outline:3px solid var(--ink);outline-offset:2px}
+.tlist{position:absolute;z-index:20;left:0;right:0;top:60px;max-height:min(50vh,380px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px;list-style:none;background:var(--bg);border:2px solid var(--find);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tlist li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:6px 10px;border-radius:8px;font-weight:600;cursor:pointer}
+.tlist li.cur,.tlist li[data-team]:hover{background:var(--find);color:var(--onfind)}
+.tlist li.none{color:var(--mute);cursor:default}
 .seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg.s3 button{font-size:14px;line-height:1.15;padding:4px}
 .src{font-size:13px;color:var(--mute)}
@@ -572,13 +581,28 @@ function cardRows(){ // [name, team, yellow, red, minutes, matches, reason], for
  const all=[...M.values()],pts=o=>o.y+3*o.r;
  return (S.best?all.filter(o=>!pts(o)&&!o.gk).sort((a,b)=>b.min-a.min):all.filter(pts).sort((a,b)=>pts(b)-pts(a)||b.r-a.r||a.min-b.min)).slice(0,50);
 }
-function teamOptions(op,rep){ // teams with fan reports, plus every top-division team we have cards for, by country
- const x=t(),have=new Map((F.teams['']||[]).map(([i,n])=>[String(i),n])),by={};
- if(CD&&!rep)for(const [i,[n,c]] of Object.entries(CD.teams))if(c){(by[c]=by[c]||[]).push([i,n]);have.delete(i)}
- const names=a=>a.sort((a,b)=>a[1].localeCompare(b[1],S.lang)).map(([i,n])=>op(i,n,F.team)).join(''),mine=MYCTRY[S.lang];
- return Object.keys(by).sort((a,b)=>(b===mine)-(a===mine)||placeName(a).localeCompare(placeName(b),S.lang)).map(c=>`<optgroup label="${esc(placeName(c))}">${names(by[c])}</optgroup>`).join('')+(have.size?Object.keys(by).length?`<optgroup label="…">${names([...have])}</optgroup>`:names([...have]):'');
+const FIND={"en": ["Search or choose a team", "No team found"], "tr": ["Takım ara veya seç", "Takım bulunamadı"], "es": ["Busca o elige un equipo", "Ningún equipo encontrado"], "de": ["Team suchen oder wählen", "Kein Team gefunden"], "fr": ["Cherche ou choisis une équipe", "Aucune équipe trouvée"], "it": ["Cerca o scegli una squadra", "Nessuna squadra trovata"], "pt": ["Busque ou escolha um time", "Nenhum time encontrado"], "el": ["Αναζήτησε ή διάλεξε ομάδα", "Δεν βρέθηκε ομάδα"]};
+// Search ignores case, accents and dots: "besiktas" finds "Beşiktaş".
+const plain=s=>s.replace(/[İı]/g,'i').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/ø/g,'o').replace(/ß/g,'ss').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function teamList(){ // every team we have cards or fan reports for, in one alphabetical list: [id, name, country]
+ const M=new Map((F.teams['']||[]).map(([i,n])=>[String(i),[String(i),n.trim(),'']]));
+ if(CD)for(const [i,[n,c]] of Object.entries(CD.teams))M.set(i,[i,n.trim(),c]);
+ const col=new Intl.Collator(S.lang,{numeric:true});return [...M.values()].sort((a,b)=>col.compare(a[1],b[1]));
 }
-const F={who:'p',per:'month',by:'all',area:'',team:'',teams:{}}; // the choices on the list page; by = all, team, country, cont or intl
+const teamName=()=>F.team?(teamList().find(a=>a[0]===String(F.team))||[])[1]||'':'';
+function drawTeams(){
+ const el=$('f-team'),ul=$('f-list');if(!el)return;
+ el.setAttribute('aria-expanded',!!F.open);ul.hidden=!F.open;if(!F.open){el.removeAttribute('aria-activedescendant');return}
+ const q=plain(F.q),hit=n=>{n=plain(n);return !q||n.startsWith(q)?0:(' '+n).includes(' '+q)?1:n.includes(q)?2:3};
+ const a=teamList().map(z=>[hit(z[1]),z]).filter(z=>z[0]<3).sort((a,b)=>a[0]-b[0]).map(z=>z[1]);
+ F.cur=Math.min(F.cur,a.length-1);
+ ul.innerHTML=a.map(([i,n,c],k)=>`<li role="option" id="ft-${i}" data-team="${i}" aria-selected="${i===String(F.team)}"${k===F.cur?' class="cur"':''}><span>${esc(n)}</span>${c?`<span aria-hidden="true">${flagOf(c)}</span>`:''}</li>`).join('')||`<li class="none">${CD?FIND[S.lang][1]:t().loading}</li>`;
+ const c=ul.querySelector('.cur');if(c){el.setAttribute('aria-activedescendant',c.id);c.scrollIntoView({block:'nearest'})}else el.removeAttribute('aria-activedescendant');
+}
+function openTeams(){if(F.open)return;F.open=true;F.q='';F.cur=-1;drawTeams();$('f-list').scrollTop=0;$('f-team').select();if(innerWidth<700)$('f-team').parentNode.scrollIntoView({block:'start',behavior:'smooth'})}
+function closeTeams(){F.open=false;F.q='';const el=$('f-team');if(el)el.value=teamName();drawTeams();if(F.late){F.late=false;setTimeout(()=>{if(HOME&&!F.open)renderHome()},300)}}
+function pickTeam(i){F.team=i;closeTeams();$('f-team').blur();S.sea=null;renderHome();pollHome()}
+const F={who:'p',per:'month',by:'all',area:'',team:'',teams:{},open:false,q:'',cur:-1,late:false}; // the choices on the list page; by = all, team, country, cont or intl
 const MYCTRY={tr:'TR',en:'EN',es:'ES',de:'DE',fr:'FR',it:'IT',pt:'BR',el:'GR'}; // the country shown first, by language
 const tagFlag=c=>'\u{1F3F4}'+[...c].map(x=>String.fromCodePoint(0xE0000+x.charCodeAt(0))).join('')+'\u{E007F}';
 const flagOf=c=>c==='EN'?tagFlag('gbeng'):c==='SC'?tagFlag('gbsct'):[...c].map(x=>String.fromCodePoint(0x1F1A5+x.charCodeAt(0))).join('');
@@ -590,14 +614,13 @@ async function pollList(){
  const req=++homeReq,area=F.area||null,q={period:F.per,area,team:F.team?+F.team:null};
  const pick=F.by==='team'&&!F.team; // no team chosen yet: only the team names are needed
  try{const [j,tm]=await Promise.all([pick?null:F.who==='r'?rpc('reporter_list',q):rpc('fair_list',{best:!!S.best,...q}),F.teams[F.area]||rpc('fair_teams',{area})]);
-  if(F.who==='p'&&(pick||!j.rows.length))await loadCards();
+  if(F.by==='team'||F.who==='p'&&!j.rows.length)await loadCards();
   if(req!==homeReq)return;S.sea=j;S.seaAt=Date.now();F.teams[F.area]=tm;S.err=false}catch(e){if(req!==homeReq)return;S.err=true}
  renderHome();
 }
 function vList(){
  const x=t(),j=S.sea,rep=F.who==='r',fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]),val=r=>+(S.best?r.gscore:r.score),days={week:7,month:30,quarter:90,year:365}[F.per];
  const seg=(cls,name,items,cur,id,at)=>`<div class="seg ${cls}" role="group" aria-label="${name}">${items.map(([k,l])=>`<button id="${id}-${k}" data-${at}="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
- const op=(v,l,cur)=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`;
  const pick=F.by==='team'&&!F.team,where=F.by==='team'?((F.teams['']||[]).find(a=>String(a[0])===String(F.team))||[])[1]||(CD&&CD.teams[F.team]||[])[0]:F.by==='intl'?x.aIntl:F.area?placeName(F.area.slice(2),F.area[0]==='k'):x.aAll;
  const off=!rep&&!pick&&j&&!j.rows.length&&!!CD,k=CARDX[S.lang],day=d=>new Date(d+'T12:00:00').toLocaleDateString(S.lang,{day:'numeric',month:'long',year:'numeric'}); // off = official cards
  const cards=()=>{const a=cardRows();return a.length?`<ol class="sea">${a.map((o,i)=>`<li><span class="m">${i+1}</span><div><div class="who">${esc(o.name)} <span class="what">· ${esc((CD.teams[o.team]||[''])[0])}</span></div><div class="what">${o.n} ${x.sM}${S.best?` · ${o.min.toLocaleString(S.lang)} ${k.min}`:o.why?' · '+fill(k.incl,{r:esc(I(o.why)[S.lang])}):''}</div></div><span class="ss oc">${S.best?'':(o.y?`<span aria-label="${o.y} 🟨"><i class="ocy"></i>${o.y}</span>`:'')+(o.r?`<span aria-label="${o.r} 🟥"><i class="ocr"></i>${o.r}</span>`:'')}</span></li>`).join('')}</ol>`:`<p class="closed">${k.empty}</p>`};
@@ -607,7 +630,7 @@ function vList(){
  return seg('',x.sTitle,[['p',x.kPl],['r',x.kRe]],F.who,'fw','who')
  +seg('s4',fill(x.lp,{d:days}),[['week',x.pW],['month',x.pM],['quarter',x.pQ],['year',x.pY]],F.per,'fp','per')
  +seg('s5',x.aL,[['all',x.bA],['team',x.aT],['country',x.bC],['cont',x.bK],['intl',x.bI]],F.by,'fb','by')
- +(F.by==='team'?`<div class="flt"><select id="f-team" aria-label="${x.tPick}">${op('',x.tPick,F.team)}${teamOptions(op,rep)}</select></div>`
+ +(F.by==='team'?`<div class="flt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="f-team" type="text" role="combobox" aria-expanded="false" aria-controls="f-list" aria-autocomplete="list" aria-label="${FIND[S.lang][0]}" placeholder="${FIND[S.lang][0]}" value="${esc(teamName())}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="tlist" id="f-list" role="listbox" aria-label="${x.aT}" hidden></ul></div>`
  :F.by==='country'?`<div class="flags" role="group" aria-label="${x.bC}">${COUNTRY.map(c=>`<button id="fc-${c}" data-area="c:${c}" aria-pressed="${F.area==='c:'+c}" aria-label="${esc(placeName(c))}" title="${esc(placeName(c))}">${flagOf(c)}</button>`).join('')}</div>`
  :F.by==='cont'?seg('s2x',x.bK,['EU','SA','NA','AS'].map(c=>['k:'+c,placeName(c,true)]),F.area,'fk','area'):'')
  +(rep?'':seg('',x.sTitle,[['0',off?k.most:x.sWorst],['1',off?k.none:x.sBest]],S.best?'1':'0','sb','best'))
@@ -639,6 +662,7 @@ function renderHome(){
  $('nav').innerHTML=x.days.map((d,i)=>`<button role="tab" id="d-${i-1}" data-day="${i-1}" aria-selected="${S.day===i-1}">${d}</button>`).join('')+`<button role="tab" id="d-s" data-day="s" aria-selected="${S.day==='s'}">${x.sTab}</button>`;
  $('note').textContent=x.note;privLink();renderInstall();renderMe();
  const L=S.list,isOn=m=>['h1','ht','h2'].includes(m.phase),warn=S.err?`<p class="warn">${x.conn}</p>`:'';
+ if(S.day==='s'&&F.open&&$('f-team')){F.late=true;drawTeams();return} // someone is typing: keep the box as it is
  if(S.day==='s'){$('view').innerHTML=warn+vList();if(fid&&$(fid)&&document.activeElement.id!==fid)$(fid).focus({preventScroll:true});return}
  if(!L){$('view').innerHTML=warn||`<p class="hint">${x.loading}</p>`;return}
  if(!L.length){$('view').innerHTML=warn+`<p class="closed">${x.hNone}</p>`;return}
@@ -817,10 +841,16 @@ document.addEventListener('submit',async e=>{
  if(f.id==='pinf'){const v=$('pin').value.trim();try{const ok=await rpc('adm_check',{mid:MID,p:v});if(ok){S.pin=v;LS('pin',v);S.aErr=''}else S.aErr=t().bad}catch(err){S.aErr=t().netErr}$('pin').blur();renderMain()}
  if(f.id==='addf'){const n=parseInt($('add-num').value,10),nm=$('add-name').value.trim();if(!(n>=0&&n<100)||!nm)return;$('add-name').blur();await adm('addplayer',{team:S.a.line,num:n,name:nm})}
 });
-document.addEventListener('change',e=>{
- const id=e.target.id,v=e.target.value;if(id!=='f-team')return;
- F.team=v;
- S.sea=null;renderHome();pollHome();
+// team search on the list page
+document.addEventListener('input',e=>{if(e.target.id!=='f-team')return;F.open=true;F.q=e.target.value;F.cur=plain(F.q)?0:-1;drawTeams();$('f-list').scrollTop=0});
+document.addEventListener('click',e=>{if(e.target.id==='f-team')openTeams();else{const l=e.target.closest('[data-team]');if(l)pickTeam(l.dataset.team)}});
+document.addEventListener('mousedown',e=>{if(e.target.closest('#f-list'))e.preventDefault()}); // keep typing focus while choosing
+document.addEventListener('focusout',e=>{if(e.target.id==='f-team'&&F.open)closeTeams()});
+document.addEventListener('keydown',e=>{
+ if(e.target.id!=='f-team'||e.isComposing)return;const n=$('f-list').querySelectorAll('[data-team]');
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!F.open){openTeams();return}F.cur=Math.max(0,Math.min(n.length-1,F.cur+(e.key==='ArrowDown'?1:-1)));drawTeams()}
+ else if(e.key==='Enter'&&F.open){e.preventDefault();if(n[F.cur])pickTeam(n[F.cur].dataset.team)}
+ else if(e.key==='Escape'&&F.open){e.preventDefault();closeTeams()}
 });
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
