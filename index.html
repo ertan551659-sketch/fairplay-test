@@ -795,7 +795,9 @@ function vReport(){
  <ul class="feed">${feed}</ul></div></div>`;
 }
 // Two tables: unsporting acts and good acts. They never cancel each other out.
-function vPlayers(){return vTable(false)+`<div class="good" style="margin-top:32px">${vTable(true)}</div>`}
+// The match tabs show this match only; these buttons open the list of all matches on the home page.
+const vToLists=rep=>{const x=t();return `<section class="sec"><h2>${rep?x.kRe:x.sTitle} · ${x.hAll}</h2><div class="seg s5" role="group" aria-label="${x.sTitle}">${[['all',x.bA],['team',x.aT],['country',x.bC],['cont',x.bK],['intl',x.bI]].map(([k,l])=>`<button id="go-${k}" data-go="${rep?'r-':''}${k}">${l}</button>`).join('')}</div></section>`};
+function vPlayers(){return vToLists()+vTable(false)+`<div class="good" style="margin-top:32px">${vTable(true)}</div>`}
 function vTable(good){
  const x=t(),L=lineup(),C=clusters().filter(c=>c.pub&&I(c.inc)&&!!I(c.inc).good===good),by={};
  for(const c of C){const b=by[c.pid]??={n:0,w:0,inc:{}};b.n++;b.w+=I(c.inc).w;b.inc[c.inc]=(b.inc[c.inc]||0)+1}
@@ -806,7 +808,7 @@ function vTable(good){
 }
 function vRank(){
  const x=t(),R=S.rk;
- return `<h2>${x.rTitle}</h2><p class="hint" style="margin:0 0 14px">${x.rSub}</p>${!S.nick||S.editNick?vNick():''}<div class="scroll"><table><thead><tr><th class="n">#</th><th>${x.colRep}</th><th class="n">${x.colN}</th><th class="n">${x.colAcc}</th><th class="n">${x.colPts}</th></tr></thead><tbody>${R.length?R.map((r,k)=>`<tr${r.rep===S.rep?' class="me"':''}><td class="n">${k+1}</td><td>${esc(r.nick)}${r.rep===S.rep?` <span class="mine">${x.you}</span>`:''}</td><td class="n">${r.n}</td><td class="n">${r.acc==null?'—':r.acc+'%'}</td><td class="n">${r.pts}</td></tr>`).join(''):`<tr><td colspan="5" class="what">${x.noRep}</td></tr>`}</tbody></table></div>`;
+ return vToLists(true)+`<h2>${x.rTitle}</h2><p class="hint" style="margin:0 0 14px">${x.rSub}</p>${!S.nick||S.editNick?vNick():''}<div class="scroll"><table><thead><tr><th class="n">#</th><th>${x.colRep}</th><th class="n">${x.colN}</th><th class="n">${x.colAcc}</th><th class="n">${x.colPts}</th></tr></thead><tbody>${R.length?R.map((r,k)=>`<tr${r.rep===S.rep?' class="me"':''}><td class="n">${k+1}</td><td>${esc(r.nick)}${r.rep===S.rep?` <span class="mine">${x.you}</span>`:''}</td><td class="n">${r.n}</td><td class="n">${r.acc==null?'—':r.acc+'%'}</td><td class="n">${r.pts}</td></tr>`).join(''):`<tr><td colspan="5" class="what">${x.noRep}</td></tr>`}</tbody></table></div>`;
 }
 function logText(e){const x=t(),nm=pid=>{const p=P(pid);return p?p.num+' '+short(p.name):'?'};
  return e.kind==='sub'?x.logSub(nm(e.data.out),nm(e.data.in)):e.kind==='red'?x.logRed(nm(e.data.pid)):e.kind==='goal'?x.logGoal(club(e.data.side).name):x.ph[e.data.to]}
@@ -894,6 +896,7 @@ document.addEventListener('click',async e=>{
  if(b.type==='submit'&&b.form)return; // handled by submit
  if(d.day!==undefined){S.day=d.day==='s'?'s':+d.day;S.list=null;S.sea=null;history.replaceState(null,'',S.day==='s'?'#lists':location.pathname+location.search);renderHome();pollHome();return}
  if(d.best!==undefined||d.who||d.per||d.by||d.area){if(d.by)setBy(d.by);if(d.area){F.area=d.area;if(F.by==='country')LS('ctry',d.area.slice(2))}if(d.best!==undefined)S.best=d.best==='1';if(d.who){F.who=d.who;if(F.by==='country'||F.by==='cont')setBy(F.by)}if(d.per)F.per=d.per;S.sea=null;renderHome();if(d.area&&$('chead'))$('chead').scrollIntoView({block:'start'});else if(b.id==='cback')$('fb-'+F.by).scrollIntoView({block:'center'});pollHome();return}
+ if(d.go){location.href='./#lists-'+d.go;return}
  if(d.view){S.view=d.view;renderMain();if(d.view==='rank')poll(true);$('t-'+d.view)?.focus();return}
  if(d.where){S.where=d.where;LS('where',d.where);renderMain();return}
  if(d.f){S.filter=d.f;renderMain();return}
@@ -955,7 +958,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 renderInstall();
 if(LS('signErr')){LS('signErr',null);setTimeout(()=>showToast(t().signErr),300)}
 finishSignIn().then(back=>{if(!back)loadMe()});
-if(HOME&&/^#(lists|season)$/.test(location.hash))S.day='s';
+{const h=HOME&&location.hash.match(/^#(?:lists|season)(?:-(r-)?(all|team|country|cont|intl))?$/);if(h){S.day='s';if(h[1])F.who='r';if(h[2])setBy(h[2])}}
 if(HOME){renderHome();pollHome();setInterval(pollHome,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollHome()})}
 else{
  renderBoard();renderMain();poll(true);setInterval(poll,3000);
