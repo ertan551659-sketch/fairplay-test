@@ -1,5 +1,5 @@
 // Fairplay Reporter offline shell. Live match data (Supabase) is never cached: it always comes from the network.
-const CACHE = 'fp-shell-v24';
+const CACHE = 'fp-shell-v25';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
