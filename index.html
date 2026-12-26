@@ -991,7 +991,7 @@ if(!LANGS[S.lang])S.lang='en';
 $('lang').value=S.lang;
 $('llang').innerHTML=$('lang').innerHTML;
 for(const id of ['lang','llang'])$(id).addEventListener('change',e=>{S.lang=$('lang').value=e.target.value;LS('lang',S.lang);renderLand();if(HOME)renderHome();else{renderBoard();renderMain()}renderInstall()});
-// ---- opening screen: one drawn scene (a dive, then a helping hand) that shows how a report works ----
+// ---- opening screen: two drawn plays (a dive; then a foul with an apology) that shows how a report works ----
 const LAND={
  en:['Goals get remembered.','Fair play should too.','Fans report fair and unfair play, live during football matches.','Tap the player','Tap what you saw','Other fans confirm','Start now'],
  tr:['Goller unutulmuyor.','Centilmenlik de unutulmasın.','Taraftarlar maç sırasında centilmence olan ve olmayan hareketleri canlı bildiriyor.','Oyuncuya dokun','Gördüğünü seç','Taraftarlar onaylasın','Hemen başla'],
@@ -1008,7 +1008,7 @@ function renderLand(){
  $('l-h').innerHTML=`<span>${l[0]}</span><span>${l[1]}</span>`;$('l-p').textContent=l[2];
  $('l-s').innerHTML=[3,4,5].map(i=>`<li>${l[i]}</li>`).join('');$('l-go').textContent=l[6];
  $('l-priv').textContent=PRIV[S.lang][0];$('l-priv').href=privUrl();renderLandLive();
- $('stage').innerHTML=`<svg viewBox="28 40 344 184"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff" stop-opacity=".7"/><stop offset=".85" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="28" y="212" width="344" height="3" fill="url(#lg)"/><g id="l-g"></g></svg>${act(INC.find(a=>a.id==='dive'),'tagA')}${act(GOOD.find(a=>a.id==='help'),'tagB')}`;
+ $('stage').innerHTML=`<svg viewBox="28 40 344 184"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff" stop-opacity=".7"/><stop offset=".85" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="28" y="212" width="344" height="3" fill="url(#lg)"/><g id="l-g"></g></svg>${act(INC.find(a=>a.id==='dive'),'tagA')}${act(GOOD.find(a=>a.id==='sorry'),'tagB')}`;
  if(landOn())drawLand(landT);
 }
 function renderLandLive(){const n=(S.day===0&&S.list||[]).filter(m=>['h1','ht','h2'].includes(m.phase)).length;$('l-live').innerHTML=n?`<i class="dot"></i>${t().hLive}: ${n}`:''}
@@ -1016,25 +1016,27 @@ function renderLandLive(){const n=(S.day===0&&S.list||[]).filter(m=>['h1','ht','
 const LG_Y=208,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=k=>(k=cl(k),k*k*(3-2*k)),seg=(t,a,b)=>sm((t-a)/(b-a)),mix=(p,q,k)=>p.map((v,i)=>v+(q[i]-v)*k);
 const stand=(x,d)=>[x,LG_Y-48,2*d,7*d,3*d,-7*d,-9*d,12*d,26*d,-14*d,2*d];
 const jog=(x,ph,d)=>{const a=Math.sin(ph),b=Math.cos(ph);return [x,LG_Y-47-3*Math.abs(b),12*d,d*38*a,d*(38*a-22-34*cl(b)),-d*38*a,d*(-38*a-22-34*cl(-b)),-d*36*a,d*(-36*a+75),d*36*a,d*(36*a+75)]};
-const FLY=[166,142,58,-58,-74,-34,-92,128,140,104,112],LIE=[186,197,85,-86,-90,-82,-86,94,100,70,96],KNEEL=[190,182,24,80,-6,2,-88,60,70,10,30];
-let landT=0,landRun=0;
+const FLY=[166,142,58,-58,-74,-34,-92,128,140,104,112],LIE=[186,197,85,-86,-90,-82,-86,94,100,70,96],SQUAT=[195,187,24,102,5,92,-8,60,70,10,30],
+ SIT=[186,197,-24,112,28,88,66,-38,-20,-30,-8],LUNGE=[250,170,16,-74,-80,24,66,-60,-95,60,30];
+const PLAY2=5.7;let landT=0,landRun=0;
 function drawLand(t){
- // white player: dribbles in, dives with nobody near, lies there, is helped up, jogs off
- let A,B,ball;
- if(t<1.7)A=jog(-40+190*t/1.7,t*10.5,1);
- else if(t<2.5){A=t<2.05?mix(jog(150,17.85,1),FLY,seg(t,1.7,2.05)):mix(FLY,LIE,cl((t-2.05)/.3)**2)}
- else if(t<6){A=[...LIE];const w=cl((t-2.6)*3)*cl((5.6-t)*2);A[4]-=w*(38+34*Math.sin(t*9));A[6]-=w*(38-34*Math.sin(t*9))}
- else if(t<7.1)A=t<6.5?mix(LIE,KNEEL,seg(t,6,6.5)):mix(KNEEL,stand(206,1),seg(t,6.5,7.1));
- else if(t<9.9)A=stand(206,1);
- else A=mix(stand(206,1),jog(206-250*cl((t-9.9)/1.5),(t-9.9)*10.5,-1),seg(t,9.9,10.15));
- // blue player: watches from a distance, walks over, gives a hand
- const wx=312-50*seg(t,5,5.9);
- B=t<5?stand(312,-1):t<5.9?mix(stand(wx,-1),jog(wx,(t-5)*8,-1),.55*cl((t-5)*6)*cl((5.9-t)*6)):stand(262,-1);
- const bend=seg(t,5.8,6.1)*(1-seg(t,6.4,7));B[2]-=34*bend;B[1]+=5*bend;
- if(t>9.9)B=mix(stand(262,-1),jog(262+230*cl((t-9.9)/1.5),(t-9.9)*10.5,1),seg(t,9.9,10.15));
- const bx=t<1.7?A[0]+24:t<3?174+158*(1-(1-(t-1.7)/1.3)**2):t<9.95?332:Math.max(332,B[0]+24);
- // the two hands meet
- const hold=seg(t,5.95,6.2)*(1-seg(t,7.35,7.6)),up=seg(t,6.3,7.05),H=[238,180-46*up];
+ let A,B,bx,hold=0,H=[0,0];const u=t-PLAY2,two=u>=0;
+ if(!two){
+  // play 1: white dribbles in and dives with nobody near him; blue just watches
+  if(t<1.7)A=jog(-40+190*t/1.7,t*10.5,1);
+  else if(t<2.5)A=t<2.05?mix(jog(150,17.85,1),FLY,seg(t,1.7,2.05)):mix(FLY,LIE,cl((t-2.05)/.3)**2);
+  else{A=[...LIE];const w=cl((t-2.6)*3);A[4]-=w*(38+34*Math.sin(t*9));A[6]-=w*(38-34*Math.sin(t*9))}
+  B=stand(312,-1);bx=t<1.7?A[0]+24:174+158*(1-(1-cl((t-1.7)/1.3))**2);
+ }else{
+  // play 2, two other players: blue comes in late, white goes down; blue says sorry, helps him up, hand on heart
+  A=u<1.5?jog(-30+215*u/1.5,u*10.5,1):u<3.4?mix(jog(185,15.75,1),SIT,cl((u-1.5)/.35)**2):u<4?mix(SIT,SQUAT,seg(u,3.4,4)):mix(SQUAT,stand(206,1),seg(u,4,4.6));
+  B=u<1.3?jog(425-165*u/1.3,u*10.5+1,-1):u<1.95?mix(jog(260,14.65,-1),LUNGE,seg(u,1.3,1.5)):mix(LUNGE,stand(262,-1),seg(u,1.95,2.35));
+  const sorry=seg(u,2.35,2.6)*(1-seg(u,3,3.3)),bend=seg(u,3,3.35)*(1-seg(u,3.9,4.5)),heart=seg(u,4.75,5.05)*(1-seg(u,7,7.2)),to=(i,v,k)=>{B[i]+=(v-B[i])*k};
+  to(7,-62,sorry);to(8,-150,sorry);to(9,-40,sorry);to(10,-138,sorry);B[2]-=34*bend+13*heart+6*sorry;B[1]+=5*bend;to(7,34,heart);to(8,-128,heart);
+  if(u>7.2){const k=seg(u,7.2,7.45),d=cl((u-7.2)/1.5);A=mix(A,jog(206-250*d,(u-7.2)*10.5,-1),k);B=mix(B,jog(262+230*d,(u-7.2)*10.5,1),k)}
+  bx=u<1.5?A[0]+24:u<7.25?209+123*(1-(1-cl((u-1.5)/1.1))**2):Math.max(332,B[0]+24);
+  hold=seg(u,3.2,3.45)*(1-seg(u,4.6,4.85));H=[237,176-44*seg(u,3.6,4.55)]; // the two hands meet
+ }
  const fig=(p,shirt,shorts,skin,hair,d,hk)=>{
   const at=(x,y,a,l)=>[x+Math.sin(a*Math.PI/180)*l,y+Math.cos(a*Math.PI/180)*l],ln=(a,b,w,c)=>`<path d="M${a.map(v=>v.toFixed(1))}L${b.map(v=>v.toFixed(1))}" stroke="${c}" stroke-width="${w}"/>`;
   const hip=[p[0],p[1]],sh=at(hip[0],hip[1],180-p[2],35),head=at(sh[0],sh[1],180-p[2],15);
@@ -1046,24 +1048,25 @@ function drawLand(t){
   return `<g opacity="${op.toFixed(2)}" stroke-linecap="round" fill="none">${arm(p[9],p[10],0)}${leg(p[5],p[6])}${leg(p[3],p[4])}${ln(at(...hip,180-p[2],4),at(...sh,-p[2],3),17,shirt)}${arm(p[7],p[8],hk)}<circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="9" fill="${skin}"/><path d="M${at(...head,180-p[2]-d*22-78,9.4).map(v=>v.toFixed(1))}A9.4 9.4 0 0 0 ${at(...head,180-p[2]-d*22+78,9.4).map(v=>v.toFixed(1))}Z" fill="${hair}"/></g>`};
  const shade=(x,w,o=1)=>`<ellipse cx="${x.toFixed(1)}" cy="213.5" rx="${w}" ry="4" fill="#000" opacity="${(.26*o*cl((x-28)/40)*cl((372-x)/40)).toFixed(2)}"/>`;
  const ring=(x,y,a)=>{const k=(t-a)/.75;return k<0||k>1?'':`<circle cx="${x}" cy="${y}" r="${(10+34*sm(k)).toFixed(1)}" fill="none" stroke="#fff" stroke-width="${(5-4*k).toFixed(1)}" opacity="${(1-k*k).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="9" fill="#fff" opacity="${(.8*(1-k)).toFixed(2)}"/>`};
- const lying=seg(t,2.05,2.35)*(1-seg(t,6.2,7));
+ const lying=two?.4*seg(u,1.5,1.85)*(1-seg(u,3.4,4.4)):seg(t,2.05,2.35),turn=u>7.25,veil=two?1:1-seg(t,PLAY2-.45,PLAY2-.1);
+ $('l-g').setAttribute('opacity',veil.toFixed(2));
  $('l-g').innerHTML=shade(A[0]+18*lying,16+34*lying)+shade(B[0],17)+shade(bx,7)
-  +fig(B,'#7cc4ff','#f4f8f5','#8d5a3b','#1d120c',t>9.95?1:-1,hold)+fig(A,'#ffffff','#17324d','#e8b38c','#4a2c17',t>9.95?-1:1,hold)
+  +fig(B,'#7cc4ff','#f4f8f5',two?'#f0c3a0':'#8d5a3b',two?'#b5742c':'#1d120c',turn?1:-1,hold)+fig(A,'#ffffff','#17324d',two?'#6f4530':'#e8b38c',two?'#120b08':'#4a2c17',turn?-1:1,hold)
   +`<g opacity="${cl((bx-34)/30)*cl((372-bx)/30)}"><circle cx="${bx.toFixed(1)}" cy="205" r="6.5" fill="#fff" stroke="#0b1410" stroke-width="1.6"/><path d="M0-3 2.9-.9 1.8 2.4-1.8 2.4-2.9-.9ZM0-3V-6M2.9-.9 5.7-1.9M1.8 2.4 3.5 4.9M-1.8 2.4-3.5 4.9M-2.9-.9-5.7-1.9" fill="#0b1410" stroke="#0b1410" stroke-width="1" transform="translate(${bx.toFixed(1)} 205) rotate(${(bx*8%360).toFixed(0)})"/></g>`
-  +ring(204,190,2.75)+ring(262,140,7.55);
- for(const [id,a,y] of [['tagA',3.35,160],['tagB',8.1,90]]){
+  +ring(204,190,2.75)+ring(262,140,PLAY2+4.9);
+ for(const [id,a,y] of [['tagA',3.35,160],['tagB',PLAY2+5.4,90]]){
   const e=$(id),k=t-a,o=cl(k/.18)*cl((a+1.95-t)/.25),c=1.9*cl(k/.3)-.9*cl(k/.3)**2*1; // small overshoot
   e.style.opacity=o;e.style.top=(y-40)/1.84+'%';e.style.left=(id==='tagA'?46:58)+'%';e.style.scale=.8+.2*c;
   e.querySelectorAll('b').forEach((b,i)=>{const q=cl((k-.65-i*.28)/.2);b.style.scale=q<1?q*1.25:1});
  }
- const st=[[2.75,3.35,4,5.2],[7.55,8.1,8.75,9.9]].map(r=>t<r[0]||t>r[3]?-1:t<r[1]?0:t<r[2]?1:2),s=Math.max(...st);
+ const st=[[2.75,3.35,4,5.2],[4.9,5.4,6.05,7.2].map(v=>v+PLAY2)].map(r=>t<r[0]||t>r[3]?-1:t<r[1]?0:t<r[2]?1:2),s=Math.max(...st);
  $('l-s').querySelectorAll('li').forEach((e,i)=>e.classList.toggle('on',i<=s));
 }
 function playLand(){
  const id=++landRun;
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){drawLand(landT=9.4);return} // one still picture
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){drawLand(landT=PLAY2+6.8);return} // one still picture
  let last=performance.now();landT=.3;
- const tick=now=>{if(id!==landRun||!landOn())return;landT=(landT+Math.min(.05,(now-last)/1000))%11.6;last=now;drawLand(landT);requestAnimationFrame(tick)};
+ const tick=now=>{if(id!==landRun||!landOn())return;landT=(landT+Math.min(.05,(now-last)/1000))%(PLAY2+8.8);last=now;drawLand(landT);requestAnimationFrame(tick)};
  requestAnimationFrame(tick);
 }
 function startApp(){
