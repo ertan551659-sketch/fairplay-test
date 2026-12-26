@@ -221,7 +221,7 @@ tr.me td{background:color-mix(in srgb,var(--yel) 20%,transparent);font-weight:60
 .inst img{width:44px;height:44px;border-radius:10px;flex:none}
 .inst div{flex:1;font-size:15px;line-height:1.35}.inst b{display:block;font-size:16px}
 .inst .x{background:none;border:0;font-size:22px;line-height:1;padding:8px;min-height:44px;min-width:44px;color:var(--mute)}
-@media(display-mode:standalone){header{padding-top:max(14px,env(safe-area-inset-top))}}
+header{padding-top:max(14px,calc(env(safe-area-inset-top) + 6px))}
 .hero{padding:20px 0 14px;font:700 clamp(30px,5vw,42px)/1 'Barlow Condensed','Roboto Condensed',sans-serif}
 .back{display:inline-flex;align-items:center;min-height:40px;color:#fff;font-weight:600;text-decoration:none}
 .back:focus-visible,.mt:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
@@ -243,7 +243,7 @@ tr.me td{background:color-mix(in srgb,var(--yel) 20%,transparent);font-weight:60
 /* ---- opening screen ---- */
 #land{display:none}
 .land body{background:var(--pitch2)}.land body>header,.land body>main,.land body>.toast{display:none}
-.land #land{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;overflow:clip;color:#fff;padding:14px max(20px,4vw) max(18px,env(safe-area-inset-bottom));
+.land #land{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;overflow:clip;color:#fff;padding:max(14px,calc(env(safe-area-inset-top) + 6px)) max(20px,4vw) max(18px,env(safe-area-inset-bottom));
  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 90px,transparent 90px 180px),linear-gradient(180deg,var(--pitch),var(--pitch2))}
 #land.go{transition:translate .42s cubic-bezier(.6,0,.8,.3),opacity .42s;translate:0 -60px;opacity:0}
 .lbody{flex:1;display:grid;grid-template-rows:auto minmax(128px,1fr) auto auto;gap:14px;max-width:1180px;width:100%;margin:0 auto}
@@ -660,8 +660,9 @@ function drawTeams(){
  const c=ul.querySelector('.cur');if(c){el.setAttribute('aria-activedescendant',c.id);c.scrollIntoView({block:'nearest'})}else el.removeAttribute('aria-activedescendant');
 }
 function openTeams(){if(F.open)return;F.open=true;F.q='';F.cur=-1;drawTeams();$('f-list').scrollTop=0;$('f-team').select();if(innerWidth<700)$('f-team').parentNode.scrollIntoView({block:'start',behavior:'smooth'})}
-function closeTeams(){F.open=false;F.q='';const el=$('f-team');if(el)el.value=teamName();drawTeams();if(F.late){F.late=false;setTimeout(()=>{if(HOME&&!F.open)renderHome()},300)}}
-function pickTeam(i){F.team=i;closeTeams();$('f-team')?.blur();S.sea=null;renderHome();if($('chead'))($('f-team')?.parentNode||$('chead')).scrollIntoView({block:'start'});pollHome()}
+function closeTeams(){F.open=false;F.q='';const el=$('f-team');if(el)el.value=teamName();drawTeams();if(innerWidth<700)setTimeout(()=>{if(HOME&&!F.open&&scrollY<innerHeight)scrollTo(0,0)},300); // the search box moved the page up: bring the top line back
+ if(F.late){F.late=false;setTimeout(()=>{if(HOME&&!F.open)renderHome()},300)}}
+function pickTeam(i){F.team=i;closeTeams();$('f-team')?.blur();S.sea=null;renderHome();scrollTo(0,0);pollHome()}
 const CTY={"en": ["per match", "All countries", "Official yellow and red cards per match, by the country where the matches were played. Tap a country to see its teams.", "Countries with fewer than 5 matches in this period are at the end.", "matches", "yellow", "red"], "tr": ["maç başına", "Tüm ülkeler", "Maçların oynandığı ülkeye göre, maç başına resmi sarı ve kırmızı kart. Takımlarını görmek için bir ülkeye dokun.", "Bu dönemde 5’ten az maçı olan ülkeler en sonda.", "maç", "sarı", "kırmızı"], "es": ["por partido", "Todos los países", "Tarjetas amarillas y rojas oficiales por partido, según el país donde se jugó. Toca un país para ver sus equipos.", "Los países con menos de 5 partidos en este periodo van al final.", "partidos", "amarillas", "rojas"], "de": ["pro Spiel", "Alle Länder", "Offizielle Gelbe und Rote Karten pro Spiel, nach dem Land, in dem gespielt wurde. Tippe auf ein Land, um die Teams zu sehen.", "Länder mit weniger als 5 Spielen in diesem Zeitraum stehen am Ende.", "Spiele", "Gelb", "Rot"], "fr": ["par match", "Tous les pays", "Cartons jaunes et rouges officiels par match, selon le pays où le match a été joué. Touche un pays pour voir ses équipes.", "Les pays avec moins de 5 matchs sur cette période sont à la fin.", "matchs", "jaunes", "rouges"], "it": ["a partita", "Tutti i paesi", "Cartellini gialli e rossi ufficiali a partita, secondo il paese in cui si è giocato. Tocca un paese per vedere le squadre.", "I paesi con meno di 5 partite in questo periodo sono in fondo.", "partite", "gialli", "rossi"], "pt": ["por jogo", "Todos os países", "Cartões amarelos e vermelhos oficiais por jogo, pelo país onde se jogou. Toque num país para ver os times.", "Países com menos de 5 jogos neste período ficam no fim.", "jogos", "amarelos", "vermelhos"], "el": ["ανά αγώνα", "Όλες οι χώρες", "Επίσημες κίτρινες και κόκκινες κάρτες ανά αγώνα, ανά χώρα διεξαγωγής. Πάτησε μια χώρα για να δεις τις ομάδες της.", "Χώρες με λιγότερους από 5 αγώνες σε αυτή την περίοδο είναι στο τέλος.", "αγώνες", "κίτρινες", "κόκκινες"]};
 // Country page for players: first a chart of all countries (official cards per match), then the players of the one chosen.
 const onChart=()=>F.who==='p'&&F.by==='country'&&!F.area;
@@ -689,11 +690,11 @@ function vTeams(){
  +`<p class="hint" style="margin:0 0 12px"><b>${since}.</b> ${k[1]}${need>1?' '+k[2].replace('{n}',need):''}</p>`+(a.length?`<ol class="cty">${a.slice(0,F.n).map((o,n)=>`<li><button id="tb-${o.id}" data-team="${o.id}"><span class="m">${n+1}</span><span class="f" aria-hidden="true">${o.f?flagOf(o.f):''}</span><b>${esc(o.n)}</b><span class="v">${num(o.v,1)} <small>${c[0]}</small></span><span class="bar" aria-hidden="true"><span style="width:${100*o.v/max}%"><i style="flex:${o.y};background:var(--yel)"></i><i style="flex:${o.r};background:var(--red)"></i></span></span><span class="t">${num(o.y,0)} ${c[5]} · ${num(o.r,0)} ${c[6]} · ${o.g===1?MINS[S.lang][1].match(/1 .*/)[0]:num(o.g,0)+' '+c[4]}</span></button></li>`).join('')}</ol>`
  +(a.length>F.n?`<button class="ghost moreb" id="t-more" data-tmore="1" aria-label="+50 ${x.aT}">+50</button>`:''):`<p class="closed">${CARDX[S.lang].empty}</p>`);
 }
-const F={most:false,n:50,who:'p',per:'month',by:'all',area:'',team:'',teams:{},open:false,q:'',cur:-1,late:false}; // the choices on the list page; by = all, team, country or intl
+const F={most:false,n:50,who:'p',per:'month',by:'all',area:'',team:'',teams:{},open:false,q:'',cur:-1,late:false}; // the choices on the list page; by = all, team, country or intl (reporters: all or country)
 const MYCTRY={tr:'TR',en:'EN',es:'ES',de:'DE',fr:'FR',it:'IT',pt:'BR',el:'GR'}; // the country shown first, by language
 const tagFlag=c=>'\u{1F3F4}'+[...c].map(x=>String.fromCodePoint(0xE0000+x.charCodeAt(0))).join('')+'\u{E007F}';
 const flagOf=c=>c==='EN'?tagFlag('gbeng'):c==='SC'?tagFlag('gbsct'):[...c].map(x=>String.fromCodePoint(0x1F1A5+x.charCodeAt(0))).join('');
-function setBy(v){F.by=v;F.team='';F.n=50;F.area=v==='country'?F.who==='p'?'':'c:'+(LS('ctry')||MYCTRY[S.lang]||'EN'):v==='intl'?'intl':''}
+function setBy(v){if(F.who==='r'&&v!=='country')v='all';F.by=v;F.team='';F.n=50;F.area=v==='country'?F.who==='p'?'':'c:'+(LS('ctry')||MYCTRY[S.lang]||'EN'):v==='intl'?'intl':''}
 const COUNTRY=['TR','EN','ES','DE','IT','FR','NL','PT','BE','SC','GR','AT','CH','DK','PL','SA','US','MX','BR','AR'];
 function placeName(c){const x=t();if(c==='EN')return x.en;if(c==='SC')return x.sc;try{return new Intl.DisplayNames([S.lang],{type:'region'}).of(c)}catch(e){return c}}
 async function pollList(){
@@ -721,8 +722,8 @@ function vList(){
  const list=()=>`<ol class="sea${S.best?' good':''}">${j.rows.map((r,i)=>`<li><span class="m">${i+1}</span><div><div class="who"><span class="tdot" style="background:${/^#[0-9a-f]{3,8}$/i.test(r.shirt||'')?r.shirt:'#999'}"></span>${esc(r.name)} <span class="what">· ${esc(r.team)}</span></div><div class="what">${S.best&&r.good?row(x.sRowG,r.good,r)+' · '+esc(I(r.gtop)[S.lang]):r.acts?row(x.sRow,r.acts,r)+' · '+esc(I(r.top)[S.lang]):x.sClean+' · '+minTxt(r.minutes)}</div></div><span class="ss"><span class="sbar"><i style="width:${Math.round(100*val(r)/max)}%"></i></span>${val(r).toFixed(2)}</span></li>`).join('')}</ol>`;
  const teams=onTeams(),chart=onChart()||teams,one=!rep&&F.by==='country'&&F.area,pl=F.area.slice(2);
  return `<div class="per"><select id="f-per" aria-label="${PER[S.lang]}">${[['week',x.pW,7],['month',x.pM,30],['quarter',x.pQ,90],['year',x.pY]].map(([v,l,d])=>`<option value="${v}"${F.per===v?' selected':''}>${l}${d?' · '+fill(x.lp,{d}):''}</option>`).join('')}</select></div>`
- +seg('s5',x.aL,[['all',x.bA],['team',x.aT],['country',x.bC],['intl',x.bI]],F.by,'fb','by')
- +(F.by==='team'?`<div class="flt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="f-team" type="text" role="combobox" aria-expanded="false" aria-controls="f-list" aria-autocomplete="list" aria-label="${FIND[S.lang][0]}" placeholder="${FIND[S.lang][0]}" value="${esc(teamName())}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="tlist" id="f-list" role="listbox" aria-label="${x.aT}" hidden></ul></div>`+(teams?CD?vTeams():S.err?'':`<p class="hint">${x.loading}</p>`:rep||!F.team?'':`<div class="chead" id="chead"><h2>${esc(teamName()||where||'')}</h2><button id="cback" data-by="team">‹ ${CTT[S.lang][0]}</button></div>`)
+ +seg('s5',x.aL,rep?[['all',x.bA],['country',x.bC]]:[['all',x.bA],['team',x.aT],['country',x.bC],['intl',x.bI]],F.by,'fb','by')
+ +(F.by==='team'?`<div class="flt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="f-team" type="text" role="combobox" aria-expanded="false" aria-controls="f-list" aria-autocomplete="list" aria-label="${FIND[S.lang][0]}" placeholder="${FIND[S.lang][0]}" value="${esc(teamName())}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="tlist" id="f-list" role="listbox" aria-label="${x.aT}" hidden></ul></div>`+(teams?CD?vTeams():S.err?'':`<p class="hint">${x.loading}</p>`:!F.team?'':`<div class="chead" id="chead"><h2>${esc(teamName()||where||'')}</h2><button id="cback" data-by="team">‹ ${CTT[S.lang][0]}</button></div>`)
  :chart&&!teams?CD?vChart():S.err?'':`<p class="hint">${x.loading}</p>`
  :one&&F.team?`<div class="chead" id="chead"><h2>${esc(teamName()||where||'')}</h2><button id="cback" data-area="${F.area}">‹ ${esc(placeName(pl))}</button></div>`
  :one?`<div class="chead" id="chead"><h2>${flagOf(pl)} ${esc(placeName(pl))}</h2><button id="cback" data-by="${F.by}">‹ ${CTY[S.lang][1]}</button></div>`+(teams?CD?vTeams():S.err?'':`<p class="hint">${x.loading}</p>`:'')
@@ -866,7 +867,7 @@ function vReport(){
 }
 // Two tables: unsporting acts and good acts. They never cancel each other out.
 // The match tabs show this match only; these buttons open the list of all matches on the home page.
-const vToLists=rep=>{const x=t();return `<section class="sec"><h2>${rep?x.kRe:x.sTitle} · ${x.hAll}</h2><div class="seg s5" role="group" aria-label="${x.sTitle}">${[['all',x.bA],['team',x.aT],['country',x.bC],['intl',x.bI]].map(([k,l])=>`<button id="go-${k}" data-go="${rep?'r-':''}${k}">${l}</button>`).join('')}</div></section>`};
+const vToLists=rep=>{const x=t();return `<section class="sec"><h2>${rep?x.kRe:x.sTitle} · ${x.hAll}</h2><div class="seg s5" role="group" aria-label="${x.sTitle}">${(rep?[['all',x.bA],['country',x.bC]]:[['all',x.bA],['team',x.aT],['country',x.bC],['intl',x.bI]]).map(([k,l])=>`<button id="go-${k}" data-go="${rep?'r-':''}${k}">${l}</button>`).join('')}</div></section>`};
 function vPlayers(){return vToLists()+vTable(false)+`<div class="good" style="margin-top:32px">${vTable(true)}</div>`}
 function vTable(good){
  const x=t(),L=lineup(),C=clusters().filter(c=>c.pub&&I(c.inc)&&!!I(c.inc).good===good),by={};
@@ -964,8 +965,8 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(b.type==='submit'&&b.form)return; // handled by submit
- if(d.day!==undefined){const l=d.day==='p'||d.day==='r';S.day=l?'s':+d.day;if(l&&F.who!==d.day){F.who=d.day;setBy(F.by)}S.list=null;S.sea=null;history.replaceState(null,'',l?d.day==='r'?'#lists-r':'#lists':location.pathname+location.search);renderHome();pollHome();return}
- if(d.best!==undefined||d.by||d.area){if(d.by)setBy(d.by);if(d.area){F.area=d.area;F.team='';F.n=50;if(F.by==='country')LS('ctry',d.area.slice(2))}if(d.best!==undefined)S.best=d.best==='1';S.sea=null;renderHome();if(d.area&&$('chead'))$('chead').scrollIntoView({block:'start'});else if(b.id==='cback')$('fb-'+F.by).scrollIntoView({block:'center'});pollHome();return}
+ if(d.day!==undefined){const l=d.day==='p'||d.day==='r';S.day=l?'s':+d.day;if(l&&F.who!==d.day){F.who=d.day;setBy(F.by)}S.list=null;S.sea=null;scrollTo(0,0);history.replaceState(null,'',l?d.day==='r'?'#lists-r':'#lists':location.pathname+location.search);renderHome();pollHome();return}
+ if(d.best!==undefined||d.by||d.area){if(d.by)setBy(d.by);if(d.area){F.area=d.area;F.team='';F.n=50;if(F.by==='country')LS('ctry',d.area.slice(2))}if(d.best!==undefined)S.best=d.best==='1';S.sea=null;renderHome();if(d.area||b.id==='cback')scrollTo(0,0);pollHome();return}
  if(d.most!==undefined){F.most=d.most==='1';F.n=50;renderHome();return}
  if(d.tmore){F.n+=50;renderHome();return}
  if(d.go){location.href='./#lists-'+d.go;return}
