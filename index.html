@@ -127,6 +127,14 @@ h3{font-size:18px;line-height:1.2;margin:24px 0 10px}
 .sh{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);color:#fff;font:700 18px/1 'Barlow Condensed','Roboto Condensed',sans-serif}
 .pl .nm{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pl[aria-pressed=true]{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel);background:var(--sel);color:var(--onsel)}.pl[aria-pressed=true] .nm{font-weight:700}
+.pitch{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:430px;padding:14px 6px 12px;border-radius:14px;overflow:hidden;color:#fff;background:repeating-linear-gradient(0deg,#0f6b43 0 43px,#0d613d 43px 86px)}
+.pitch svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.38);stroke-width:2;pointer-events:none}
+.pitch .ln{position:relative;display:flex;justify-content:space-evenly;gap:2px}
+.pp{flex:1 1 0;min-width:0;max-width:112px;min-height:74px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 1px;border:0;border-radius:10px;background:none;color:#fff}
+.pp .sh{width:42px;height:42px;font-size:21px;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.4)}
+.pp .nm{max-width:100%;padding:2px 6px;border-radius:5px;background:#072e1d;font-size:13px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp[aria-pressed=true] .sh{box-shadow:0 0 0 4px var(--yel),0 3px 8px rgba(0,0,0,.4)}.pp[aria-pressed=true] .nm{background:var(--yel);color:#0f1f18;font-weight:700}
+.pp:focus-visible{outline:3px solid var(--yel);outline-offset:-1px}
 .incs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .inc{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:var(--btn);min-height:58px}
 .inc:disabled{opacity:.62;cursor:not-allowed}
@@ -850,6 +858,16 @@ function stands(c){
  const top=Object.entries(a).sort((p,q)=>q[1]-p[1]).slice(0,2).map(([k,n])=>esc(x.seen[k])+(n>1?' ×'+n:'')).join(', ');
  return `<span class="stb">${x.seenB}: ${c.sd}</span>${top?`<span class="what saw">${top}</span>`:''}`;
 }
+// The players on the pitch, attack at the top. Rows and columns come from the provider; without them we go by position.
+// A substitute stands where the player who went off stood. Empty when no line-up is known (a whole squad): then the plain list is shown.
+function pitch(on,L,all){
+ if(!all.some(p=>p.starter)||on.length>11||on.length<7)return '';
+ const at={};for(const p of all)if(p.starter)at[p.pid]={g:/^\d+:\d+$/.test(p.grid||'')?p.grid.split(':').map(Number):null,pos:p.pos};
+ for(const e of [...S.ev].sort((a,b)=>(a.half||0)-(b.half||0)||(a.minute||0)-(b.minute||0)||a.id-b.id))if(e.kind==='sub'&&at[e.data.out])at[e.data.in]=at[e.data.out];
+ const grid=all.filter(p=>p.starter).every(p=>at[p.pid].g),R={};
+ for(const p of on){const a=at[p.pid],r=grid&&a?a.g[0]:1+(POS[a&&a.pos||p.pos]??2);(R[r]??=[]).push({p,c:grid&&a?a.g[1]:p.num})}
+ return `<div class="pitch"><svg viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true">${['M3 2H97V128H3Z','M3 65H97','M26 2V19H74V2','M26 128V111H74V128','M38 2V8H62V2','M38 128V122H62V128'].map(d=>`<path vector-effect="non-scaling-stroke" d="${d}"/>`).join('')}<ellipse vector-effect="non-scaling-stroke" cx="50" cy="65" rx="15" ry="12"/></svg>${Object.keys(R).map(Number).sort((a,b)=>b-a).map(r=>`<div class="ln">${R[r].sort((a,b)=>a.c-b.c).map(({p})=>`<button class="pp" id="p-${p.pid}" data-p="${p.pid}" aria-pressed="${S.sel===p.pid}">${shBall(p)}<span class="nm">${esc(short(p.name))}</span></button>`).join('')}</div>`).join('')}</div>`;
+}
 function vReport(){
  const x=t(),L=lineup(),C=clusters();
  const team=S.pl.filter(p=>p.team===S.side).sort((a,b)=>(POS[a.pos]??9)-(POS[b.pos]??9)||a.num-b.num);
@@ -867,7 +885,7 @@ function vReport(){
  <div class="seg" role="group" aria-label="${x.where}"><button id="w-stad" data-where="stad" aria-pressed="${S.where==='stad'}">${x.wStad}</button><button id="w-tv" data-where="tv" aria-pressed="${S.where==='tv'}">${x.wTv}</button></div>
  <p class="step" style="margin-top:18px"><span class="num">1</span>${x.s1}</p>
  <div class="seg" role="group" aria-label="Team">${['h','a'].map(k=>`<button id="sd-${k}" data-side="${k}" aria-pressed="${S.side===k}">${kitMk(k)}${esc(club(k).name)}</button>`).join('')}</div>
- ${team.length?'':`<p class="closed">${x.noLine}</p>`}<div class="players">${on.map(p=>pb(p)).join('')}</div>
+ ${team.length?'':`<p class="closed">${x.noLine}</p>`}${pitch(on,L,team)||`<div class="players">${on.map(p=>pb(p)).join('')}</div>`}
  ${off.length+ben.length?`<button class="ghost moreb" id="more-b" data-more="1" aria-expanded="${more}">${x.moreP} (${off.length+ben.length})</button>${more?[[x.offPitch,off],[x.bench,ben]].map(([h,l])=>l.length?`<p class="step sub">${h}</p><div class="players">${l.map(p=>pb(p,true)).join('')}</div>`:'').join(''):''}`:''}
  <p class="step" style="margin-top:22px"><span class="num">2</span>${x.s2}${S.sel&&P(S.sel)?` <span class="what">· ${esc(short(P(S.sel).name))}</span>`:''}</p>
  <div class="seg" role="group" aria-label="${x.s2}"><button id="k-bad" data-kind="bad" aria-pressed="${S.kind!=='good'}">${x.kBad}</button><button id="k-good" data-kind="good" aria-pressed="${S.kind==='good'}">${x.kGood}</button></div>
