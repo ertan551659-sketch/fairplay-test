@@ -86,9 +86,9 @@ def main():
     C = json.load(open(cf))  # same key types for new and stored matches
     now = dt.datetime.now(dt.timezone.utc); days = [7, 30, 90, 365]
     R, T, home, games, played = {}, {}, {}, {}, {}
-    for i in (*SECOND, *TOP):
+    for i in TOP:  # only clubs of the top leagues get a country; the Lists page shows no others
         for f in fx[i]:
-            for t in f['teams'].values(): home[t['id']] = PLACE[{**SECOND, **TOP}[i]][0].strip("'")
+            for t in f['teams'].values(): home[t['id']] = PLACE[TOP[i]][0].strip("'")
     for fid, (lg, date) in sorted(info.items(), key=lambda a: a[1][1]):
         m = C.get(str(fid)); c, k = PLACE[{**TOP, **SECOND, **INTL, **CUP}[lg]]
         if not m: continue
