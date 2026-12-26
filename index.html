@@ -78,15 +78,18 @@ h3{font-size:18px;line-height:1.2;margin:24px 0 10px}
 .seg button{border:0;background:none;border-radius:9px;min-height:44px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--sel);color:var(--onsel);font-weight:700}
 .seg button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--sel) 14%,transparent)}
-.seg.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.seg.s4 button{font-size:14px;padding:4px 2px}
+.per{position:relative;margin-bottom:12px}
+.per select{display:block;width:100%;height:50px;padding:0 44px 0 14px;border:1px solid var(--edge);border-radius:12px;background:var(--btn);color:inherit;font:inherit;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none}
+.per::after{content:'';position:absolute;right:18px;top:18px;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:45deg;pointer-events:none}
+.per select:hover{border-color:var(--ink)}.per select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.per option{background:light-dark(#fff,#13221b);color:light-dark(#0f1f18,#e9f2ec)}
 .flt{margin-bottom:12px}
 .seg.s5{grid-template-columns:repeat(6,minmax(0,1fr))}
 .seg.s5 button{grid-column:span 2;font-size:14px;padding:4px 2px}
 .seg.s5 button:nth-child(n+4){grid-column:span 3}
-.seg.s4,.seg.s5{background:none;border:0;padding:0;gap:6px}
-.seg.s4 button,.seg.s5 button{border:1px solid var(--edge)}
-.seg.s4 button:not([aria-pressed=true]):not(:hover),.seg.s5 button:not([aria-pressed=true]):not(:hover){background:var(--btn)}
+.seg.s5{background:none;border:0;padding:0;gap:6px}
+.seg.s5 button{border:1px solid var(--edge)}
+.seg.s5 button:not([aria-pressed=true]):not(:hover){background:var(--btn)}
 .seg.s2x{grid-template-columns:repeat(2,minmax(0,1fr))}
 .flags{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:12px}
 .flags button{min-height:44px;padding:0;border:1px solid var(--edge);border-radius:10px;background:var(--btn);font-size:24px;line-height:1}
@@ -703,9 +706,10 @@ async function pollList(){
  const pick=F.by==='team'&&!F.team; // no team chosen yet: only the team names are needed
  try{const [j,tm]=await Promise.all([pick?null:F.who==='r'?rpc('reporter_list',q):rpc('fair_list',{best:!!S.best,...q}),F.teams[F.area]||rpc('fair_teams',{area})]);
   if(F.by==='team'||F.who==='p'&&!j.rows.length)await loadCards();
-  if(req!==homeReq)return;S.sea=j;S.seaAt=Date.now();F.teams[F.area]=tm;S.err=false}catch(e){if(req!==homeReq)return;S.err=true}
+  if(req!==homeReq)return;S.sea=j||{rows:[]};S.seaAt=Date.now();F.teams[F.area]=tm;S.err=false}catch(e){if(req!==homeReq)return;S.err=true}
  renderHome();
 }
+const PER={en:'Period',tr:'Dönem',es:'Periodo',de:'Zeitraum',fr:'Période',it:'Periodo',pt:'Período',el:'Περίοδος'};
 function vList(){
  const x=t(),j=S.sea,rep=F.who==='r',fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]),val=r=>+(S.best?r.gscore:r.score),days={week:7,month:30,quarter:90,year:365}[F.per];
  const seg=(cls,name,items,cur,id,at)=>`<div class="seg ${cls}" role="group" aria-label="${name}">${items.map(([k,l])=>`<button id="${id}-${k}" data-${at}="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
@@ -718,7 +722,7 @@ function vList(){
  const list=()=>`<ol class="sea${S.best?' good':''}">${j.rows.map((r,i)=>`<li><span class="m">${i+1}</span><div><div class="who"><span class="tdot" style="background:${/^#[0-9a-f]{3,8}$/i.test(r.shirt||'')?r.shirt:'#999'}"></span>${esc(r.name)} <span class="what">· ${esc(r.team)}</span></div><div class="what">${S.best&&r.good?row(x.sRowG,r.good,r)+' · '+esc(I(r.gtop)[S.lang]):r.acts?row(x.sRow,r.acts,r)+' · '+esc(I(r.top)[S.lang]):x.sClean+' · '+minTxt(r.minutes)}</div></div><span class="ss"><span class="sbar"><i style="width:${Math.round(100*val(r)/max)}%"></i></span>${val(r).toFixed(2)}</span></li>`).join('')}</ol>`;
  const teams=onTeams(),chart=onChart()||teams,one=!rep&&(F.by==='country'||F.by==='cont')&&F.area,pl=F.area.slice(2),kt=F.by==='cont';
  return seg('',x.sTitle,[['p',x.kPl],['r',x.kRe]],F.who,'fw','who')
- +seg('s4',fill(x.lp,{d:days}),[['week',x.pW],['month',x.pM],['quarter',x.pQ],['year',x.pY]],F.per,'fp','per')
+ +`<div class="per"><select id="f-per" aria-label="${PER[S.lang]}">${[['week',x.pW,7],['month',x.pM,30],['quarter',x.pQ,90],['year',x.pY]].map(([v,l,d])=>`<option value="${v}"${F.per===v?' selected':''}>${l}${d?' · '+fill(x.lp,{d}):''}</option>`).join('')}</select></div>`
  +seg('s5',x.aL,[['all',x.bA],['team',x.aT],['country',x.bC],['cont',x.bK],['intl',x.bI]],F.by,'fb','by')
  +(F.by==='team'?`<div class="flt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="f-team" type="text" role="combobox" aria-expanded="false" aria-controls="f-list" aria-autocomplete="list" aria-label="${FIND[S.lang][0]}" placeholder="${FIND[S.lang][0]}" value="${esc(teamName())}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><ul class="tlist" id="f-list" role="listbox" aria-label="${x.aT}" hidden></ul></div>`+(teams?CD?vTeams():S.err?'':`<p class="hint">${x.loading}</p>`:rep||!F.team?'':`<div class="chead" id="chead"><h2>${esc(teamName()||where||'')}</h2><button id="cback" data-by="team">‹ ${CTT[S.lang][0]}</button></div>`)
  :chart&&!teams?CD?vChart():S.err?'':`<p class="hint">${x.loading}</p>`
@@ -953,7 +957,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(b.type==='submit'&&b.form)return; // handled by submit
  if(d.day!==undefined){S.day=d.day==='s'?'s':+d.day;S.list=null;S.sea=null;history.replaceState(null,'',S.day==='s'?'#lists':location.pathname+location.search);renderHome();pollHome();return}
- if(d.best!==undefined||d.who||d.per||d.by||d.area){if(d.by)setBy(d.by);if(d.area){F.area=d.area;F.team='';F.n=50;if(F.by==='country')LS('ctry',d.area.slice(2))}if(d.best!==undefined)S.best=d.best==='1';if(d.who){F.who=d.who;if(F.by==='country'||F.by==='cont')setBy(F.by)}if(d.per){F.per=d.per;F.n=50}S.sea=null;renderHome();if(d.area&&$('chead'))$('chead').scrollIntoView({block:'start'});else if(b.id==='cback')$('fb-'+F.by).scrollIntoView({block:'center'});pollHome();return}
+ if(d.best!==undefined||d.who||d.by||d.area){if(d.by)setBy(d.by);if(d.area){F.area=d.area;F.team='';F.n=50;if(F.by==='country')LS('ctry',d.area.slice(2))}if(d.best!==undefined)S.best=d.best==='1';if(d.who){F.who=d.who;if(F.by==='country'||F.by==='cont')setBy(F.by)}S.sea=null;renderHome();if(d.area&&$('chead'))$('chead').scrollIntoView({block:'start'});else if(b.id==='cback')$('fb-'+F.by).scrollIntoView({block:'center'});pollHome();return}
  if(d.most!==undefined){F.most=d.most==='1';F.n=50;renderHome();return}
  if(d.tmore){F.n+=50;renderHome();return}
  if(d.go){location.href='./#lists-'+d.go;return}
@@ -992,6 +996,7 @@ $('lang').innerHTML=Object.entries(LANGS).map(([k,n])=>`<option value="${k}">${F
 if(!LANGS[S.lang])S.lang='en';
 $('lang').value=S.lang;
 $('llang').innerHTML=$('lang').innerHTML;
+$('view').addEventListener('change',e=>{if(e.target.id!=='f-per')return;F.per=e.target.value;F.n=50;S.sea=null;renderHome();pollHome()});
 for(const id of ['lang','llang'])$(id).addEventListener('change',e=>{S.lang=$('lang').value=e.target.value;LS('lang',S.lang);renderLand();if(HOME)renderHome();else{renderBoard();renderMain()}renderInstall()});
 // ---- opening screen: two drawn plays (a dive; then a foul with an apology) that shows how a report works ----
 const LAND={
