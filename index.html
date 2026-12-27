@@ -139,13 +139,13 @@ h3{font-size:18px;line-height:1.2;margin:24px 0 10px}
 .inc{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:var(--btn);min-height:58px}
 .inc:disabled{opacity:.62;cursor:not-allowed}
 .inc:not(:disabled):hover,.pl:not(:disabled):hover{border-color:var(--ink)}
- /* our own codes, not the referee's cards: 1, 2 or 3 dots = the weight, so nobody has to compare shades */
+ /* our own codes, not the referee's cards: sad or happy face, ×1 ×2 ×3 = the weight; ×3 is a rainbow (good) or red in a black band (unfair) */
 .card{--d:#2b1a00;color:var(--d);display:inline-flex;align-items:center;justify-content:center;gap:3px;width:44px;height:24px;border-radius:7px;flex:none;font:700 14px/1 Barlow,system-ui,sans-serif;font-style:normal}
 .card::before{content:'';width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--f) center/contain no-repeat;mask:var(--f) center/contain no-repeat}
 .w1,.w2,.w3{--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='8.6'/%3E%3Cpath d='M7 7.6v.6M13 7.6v.6M6.4 14.2q3.6-3.8 7.2 0'/%3E%3C/svg%3E")}.g1,.g2,.g3{--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='8.6'/%3E%3Cpath d='M7 7.6v.6M13 7.6v.6M6.2 11.6q3.8 4.4 7.6 0'/%3E%3C/svg%3E")}
-.w1::after,.g1::after{content:'×1'}.w2::after,.g2::after{content:'×2'}.w3::after,.g3::after{content:'×3'}.w3,.g3{--d:#fff}
-.g1{--d:#173404;background-color:#c3ec4e}.g2{--d:#04240f;background-color:#2fb457}.g3{background-color:#00594f;box-shadow:0 0 0 1px rgba(255,255,255,.3)}@media(max-width:400px){.inc .card{width:40px;gap:2px;font-size:13px}.inc button,button.inc{hyphens:auto;overflow-wrap:anywhere}.inc{hyphens:auto;overflow-wrap:anywhere}}.good .sbar i{background:#1b7f37}.feed .card{vertical-align:-6px;margin-right:6px}
-.w1{background-color:var(--yel)}.w2{background-color:var(--org)}.w3{background-color:var(--red)}
+.w1::after,.g1::after{content:'×1'}.w2::after,.g2::after{content:'×2'}.w3::after,.g3::after{content:'×3'}.w3{--d:#fff}.g3{--d:#1b1340}
+.g1{--d:#173404;background-color:#c3ec4e}.g2{--d:#04240f;background-color:#2fb457}.g3{background:linear-gradient(100deg,#ffadad,#ffe08a,#b8f5a3,#9be7ff,#cdb4ff,#ffadad) 0 0/200% 100%;box-shadow:0 0 0 1px rgba(27,19,64,.3);animation:rb 4s linear infinite}@keyframes rb{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.g3{animation:none}}@media(max-width:400px){.inc{padding:10px 8px;gap:8px}.inc .card{width:40px;gap:2px;font-size:13px}.inc button,button.inc{hyphens:auto;overflow-wrap:anywhere}.inc{hyphens:auto;overflow-wrap:anywhere}}.good .sbar i{background:#1b7f37}.feed .card{vertical-align:-6px;margin-right:6px}
+.w1{background-color:var(--yel)}.w2{background-color:var(--org)}.w3{background-color:#e02b37;border:3px solid #000;gap:2px;box-shadow:0 0 0 1px light-dark(transparent,rgba(255,255,255,.45))}.w3::before{width:16px;height:16px}
 .inc b{display:block;font-weight:600;line-height:1.2}
 .inc small{display:block;color:var(--mute);font-size:13px;line-height:1.25}
 .hint{color:var(--mute);font-size:14px;margin:10px 0 0}
