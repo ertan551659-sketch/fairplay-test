@@ -139,15 +139,17 @@ h3{font-size:18px;line-height:1.2;margin:24px 0 10px}
 .inc{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:var(--btn);min-height:58px}
 .inc:disabled{opacity:.62;cursor:not-allowed}
 .inc:not(:disabled):hover,.pl:not(:disabled):hover{border-color:var(--ink)}
-.card{width:14px;height:20px;border-radius:3px;flex:none}
-.g1{background:#8fdc8a}.g2{background:#23933f}.g3{background:#0b4a2d;box-shadow:0 0 0 1px rgba(255,255,255,.3)}.good .sbar i{background:#1b7f37}.feed .card{display:inline-block;vertical-align:-4px;margin-right:6px}
-.w1{background:var(--yel)}.w2{background:var(--org)}.w3{background:var(--red)}
+ /* our own codes, not the referee's cards: 1, 2 or 3 dots = the weight, so nobody has to compare shades */
+.card{--d:#2b1a00;--dot:radial-gradient(circle,var(--d) 2.1px,transparent 2.6px);width:18px;height:26px;border-radius:4px;flex:none;background-repeat:no-repeat;background-size:100% 7px}
+.w1,.g1{background-image:var(--dot);background-position:50% 50%}.w2,.g2{background-image:var(--dot),var(--dot);background-position:50% 26%,50% 74%}.w3,.g3{--d:#fff;background-image:var(--dot),var(--dot),var(--dot);background-position:50% 10%,50% 50%,50% 90%}
+.g1{--d:#173404;background-color:#c3ec4e}.g2{--d:#04240f;background-color:#2fb457}.g3{background-color:#00594f;box-shadow:0 0 0 1px rgba(255,255,255,.3)}.good .sbar i{background:#1b7f37}.feed .card{display:inline-block;vertical-align:-8px;margin-right:6px}
+.w1{background-color:var(--yel)}.w2{background-color:var(--org)}.w3{background-color:var(--red)}
 .inc b{display:block;font-weight:600;line-height:1.2}
 .inc small{display:block;color:var(--mute);font-size:13px;line-height:1.25}
 .hint{color:var(--mute);font-size:14px;margin:10px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:13px;margin-top:12px}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.legend .card{width:10px;height:14px}
+.legend .codes{flex-basis:100%;white-space:normal;color:var(--ink)}
 .feed{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .feed li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .feed .m{font:700 20px/1 'Barlow Condensed','Roboto Condensed',sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -328,7 +330,7 @@ const T={
   fans:n=>n===1?'1 fan':n+' fans',ok:'Confirmed',wait:'Waiting',no:'Not confirmed',you:'You',
   sent:'Reported',undone:'Report removed',dup:'You already reported this',fast:'One report every few seconds, please',netErr:'Couldn\'t send. Check your connection.',needNick:'Pick a nickname first',
   conn:'Connection problem, retrying…',noMatch:'This match hasn\'t been added yet',loading:'Loading the match…',setup:'Not connected to the database yet.',
-  legend:'Card colour = weight in the score',pTitle:'Fair Play Score, this match',pSub:'Confirmed incidents × weight, per 90 minutes played (under 15 minutes counts as 15). Lower is fairer.',colPlayer:'Player',colMin:'Min',colTop:'Most reported',colInc:'Confirmed',colScore:'Score /90',noData:'No confirmed incidents yet',
+  legend:'Dots = weight in the score',codes:'These are our codes, not the referee’s cards.',pTitle:'Fair Play Score, this match',pSub:'Confirmed incidents × weight, per 90 minutes played (under 15 minutes counts as 15). Lower is fairer.',colPlayer:'Player',colMin:'Min',colTop:'Most reported',colInc:'Confirmed',colScore:'Score /90',noData:'No confirmed incidents yet',
   rTitle:'Reporter ranking',rSub:'Only confirmed reports earn points: +10, and +5 more if you were first.',colRep:'Reporter',colN:'Reports',colPts:'Points',colAcc:'Accuracy',noRep:'Nobody has reported yet',
   aTitle:'Match admin',login:'Admin code',loginB:'Log in',bad:'Wrong code',logout:'Log out',
   ph:{pre:'Before kick-off',h1:'First half',ht:'Half-time',h2:'Second half',ft:'Full time'},nx:{pre:'Kick-off',h1:'Half-time',ht:'Start second half',h2:'Full time'},goal:'+ Goal',confirmN:'Fans needed to confirm',
@@ -345,7 +347,7 @@ const T={
   fans:n=>n+' taraftar',ok:'Onaylandı',wait:'Bekliyor',no:'Onaylanmadı',you:'Sen',
   sent:'Bildirildi',undone:'Bildirim silindi',dup:'Bunu zaten bildirdin',fast:'Birkaç saniyede bir bildirim lütfen',netErr:'Gönderilemedi. Bağlantını kontrol et.',needNick:'Önce bir takma ad seç',
   conn:'Bağlantı sorunu, tekrar deneniyor…',noMatch:'Bu maç henüz eklenmedi',loading:'Maç yükleniyor…',setup:'Veritabanına henüz bağlı değil.',
-  legend:'Kart rengi = skordaki ağırlık',pTitle:'Fair Play Skoru, bu maç',pSub:'Onaylı olaylar × ağırlık, oynanan 90 dakika başına (15 dakikadan az oynayan 15 sayılır). Düşük olan daha centilmen.',colPlayer:'Oyuncu',colMin:'Dk',colTop:'En çok bildirilen',colInc:'Onaylı',colScore:'Skor /90',noData:'Henüz onaylı olay yok',
+  legend:'Nokta sayısı = skordaki ağırlık',codes:'Bunlar bizim kodlarımız, hakemin kartları değil.',pTitle:'Fair Play Skoru, bu maç',pSub:'Onaylı olaylar × ağırlık, oynanan 90 dakika başına (15 dakikadan az oynayan 15 sayılır). Düşük olan daha centilmen.',colPlayer:'Oyuncu',colMin:'Dk',colTop:'En çok bildirilen',colInc:'Onaylı',colScore:'Skor /90',noData:'Henüz onaylı olay yok',
   rTitle:'Muhabir sıralaması',rSub:'Sadece onaylanan bildirimler puan kazandırır: +10, ilk bildiren sensen +5 daha.',colRep:'Muhabir',colN:'Bildirim',colPts:'Puan',colAcc:'Doğruluk',noRep:'Henüz kimse bildirmedi',
   aTitle:'Maç yönetimi',login:'Yönetici kodu',loginB:'Giriş',bad:'Kod yanlış',logout:'Çıkış',
   ph:{pre:'Başlamadan önce',h1:'İlk yarı',ht:'Devre arası',h2:'İkinci yarı',ft:'Maç sonu'},nx:{pre:'Başlama düdüğü',h1:'Devre arası',ht:'İkinci yarıyı başlat',h2:'Maç sonu'},goal:'+ Gol',confirmN:'Onay için gereken taraftar',
@@ -365,7 +367,7 @@ more('es',{report:'Reportar',players:'Jugadores',rank:'Clasificación',note:'Los
  fans:n=>n===1?'1 aficionado':n+' aficionados',ok:'Confirmado',wait:'En espera',no:'No confirmado',you:'Tú',
  sent:'Reportado',undone:'Reporte eliminado',dup:'Ya lo has reportado',fast:'Espera unos segundos entre reportes',netErr:'No se pudo enviar. Revisa tu conexión.',needNick:'Primero elige un apodo',
  conn:'Problema de conexión, reintentando…',noMatch:'Este partido aún no está disponible',loading:'Cargando…',
- legend:'Color de la tarjeta = peso en la puntuación',pTitle:'Puntuación Fair Play, este partido',pSub:'Incidentes confirmados × peso, por cada 90 minutos jugados (menos de 15 minutos cuenta como 15). Cuanto más baja, más deportivo.',colPlayer:'Jugador',colMin:'Min',colTop:'Más reportado',colInc:'Confirmados',colScore:'Punt. /90',noData:'Aún no hay incidentes confirmados',
+ legend:'Puntos = peso en la puntuación',codes:'Son nuestros códigos, no las tarjetas del árbitro.',pTitle:'Puntuación Fair Play, este partido',pSub:'Incidentes confirmados × peso, por cada 90 minutos jugados (menos de 15 minutos cuenta como 15). Cuanto más baja, más deportivo.',colPlayer:'Jugador',colMin:'Min',colTop:'Más reportado',colInc:'Confirmados',colScore:'Punt. /90',noData:'Aún no hay incidentes confirmados',
  rTitle:'Clasificación de reporteros',rSub:'Solo los reportes confirmados dan puntos: +10, y +5 más si fuiste el primero.',colRep:'Reportero',colN:'Reportes',colPts:'Puntos',colAcc:'Acierto',noRep:'Nadie ha reportado todavía',
  instT:'Añádela a tu móvil',instA:'Se abre a pantalla completa, como una app.',instB:'Instalar',instI:'Toca Compartir (el cuadrado con flecha) y luego "Añadir a pantalla de inicio".',instClose:'Cerrar',live:'EN VIVO',htS:'Descanso',ftS:'Final'});
 more('de',{report:'Melden',players:'Spieler',rank:'Rangliste',note:'Meldungen sind Meinungen von Fans, keine offizielle Statistik.',
@@ -377,7 +379,7 @@ more('de',{report:'Melden',players:'Spieler',rank:'Rangliste',note:'Meldungen si
  fans:n=>n===1?'1 Fan':n+' Fans',ok:'Bestätigt',wait:'Wartet',no:'Nicht bestätigt',you:'Du',
  sent:'Gemeldet',undone:'Meldung gelöscht',dup:'Das hast du schon gemeldet',fast:'Bitte warte ein paar Sekunden zwischen Meldungen',netErr:'Senden fehlgeschlagen. Prüfe deine Verbindung.',needNick:'Wähle zuerst einen Spitznamen',
  conn:'Verbindungsproblem, neuer Versuch…',noMatch:'Dieses Spiel ist noch nicht verfügbar',loading:'Wird geladen…',
- legend:'Kartenfarbe = Gewicht in der Wertung',pTitle:'Fair-Play-Wert, dieses Spiel',pSub:'Bestätigte Vorfälle × Gewicht, pro 90 gespielte Minuten (unter 15 Minuten zählt als 15). Niedriger ist fairer.',colPlayer:'Spieler',colMin:'Min',colTop:'Am häufigsten',colInc:'Bestätigt',colScore:'Wert /90',noData:'Noch keine bestätigten Vorfälle',
+ legend:'Punkte = Gewicht in der Wertung',codes:'Das sind unsere Codes, nicht die Karten des Schiedsrichters.',pTitle:'Fair-Play-Wert, dieses Spiel',pSub:'Bestätigte Vorfälle × Gewicht, pro 90 gespielte Minuten (unter 15 Minuten zählt als 15). Niedriger ist fairer.',colPlayer:'Spieler',colMin:'Min',colTop:'Am häufigsten',colInc:'Bestätigt',colScore:'Wert /90',noData:'Noch keine bestätigten Vorfälle',
  rTitle:'Rangliste der Reporter',rSub:'Nur bestätigte Meldungen bringen Punkte: +10, und +5 extra, wenn du zuerst gemeldet hast.',colRep:'Reporter',colN:'Meldungen',colPts:'Punkte',colAcc:'Trefferquote',noRep:'Noch hat niemand gemeldet',
  instT:'Zum Handy hinzufügen',instA:'Öffnet sich im Vollbild, wie eine App.',instB:'Installieren',instI:'Tippe auf Teilen (Quadrat mit Pfeil), dann auf "Zum Home-Bildschirm".',instClose:'Schließen',live:'LIVE',htS:'Halbzeit',ftS:'Beendet'});
 more('fr',{report:'Signaler',players:'Joueurs',rank:'Classement',note:'Les signalements sont des avis de supporters, pas des statistiques officielles.',
@@ -389,7 +391,7 @@ more('fr',{report:'Signaler',players:'Joueurs',rank:'Classement',note:'Les signa
  fans:n=>n===1?'1 supporter':n+' supporters',ok:'Confirmé',wait:'En attente',no:'Non confirmé',you:'Toi',
  sent:'Signalé',undone:'Signalement supprimé',dup:'Tu l\'as déjà signalé',fast:'Attends quelques secondes entre deux signalements',netErr:'Envoi impossible. Vérifie ta connexion.',needNick:'Choisis d\'abord un pseudo',
  conn:'Problème de connexion, nouvel essai…',noMatch:'Ce match n\'est pas encore disponible',loading:'Chargement…',
- legend:'Couleur du carton = poids dans le score',pTitle:'Score Fair Play, ce match',pSub:'Incidents confirmés × poids, pour 90 minutes jouées (moins de 15 minutes compte pour 15). Plus c\'est bas, plus c\'est fair-play.',colPlayer:'Joueur',colMin:'Min',colTop:'Le plus signalé',colInc:'Confirmés',colScore:'Score /90',noData:'Aucun incident confirmé pour l\'instant',
+ legend:'Points = poids dans le score',codes:'Ce sont nos codes, pas les cartons de l’arbitre.',pTitle:'Score Fair Play, ce match',pSub:'Incidents confirmés × poids, pour 90 minutes jouées (moins de 15 minutes compte pour 15). Plus c\'est bas, plus c\'est fair-play.',colPlayer:'Joueur',colMin:'Min',colTop:'Le plus signalé',colInc:'Confirmés',colScore:'Score /90',noData:'Aucun incident confirmé pour l\'instant',
  rTitle:'Classement des reporters',rSub:'Seuls les signalements confirmés rapportent des points : +10, et +5 si tu étais le premier.',colRep:'Reporter',colN:'Signalements',colPts:'Points',colAcc:'Précision',noRep:'Personne n\'a encore signalé',
  instT:'Ajoute-la à ton téléphone',instA:'S\'ouvre en plein écran, comme une appli.',instB:'Installer',instI:'Touche Partager (le carré avec une flèche), puis « Sur l\'écran d\'accueil ».',instClose:'Fermer',live:'DIRECT',htS:'Mi-temps',ftS:'Terminé'});
 more('it',{report:'Segnala',players:'Giocatori',rank:'Classifica',note:'Le segnalazioni sono opinioni dei tifosi, non statistiche ufficiali.',
@@ -401,7 +403,7 @@ more('it',{report:'Segnala',players:'Giocatori',rank:'Classifica',note:'Le segna
  fans:n=>n===1?'1 tifoso':n+' tifosi',ok:'Confermata',wait:'In attesa',no:'Non confermata',you:'Tu',
  sent:'Segnalato',undone:'Segnalazione eliminata',dup:'L\'hai già segnalato',fast:'Aspetta qualche secondo tra una segnalazione e l\'altra',netErr:'Invio non riuscito. Controlla la connessione.',needNick:'Prima scegli un nickname',
  conn:'Problema di connessione, nuovo tentativo…',noMatch:'Questa partita non è ancora disponibile',loading:'Caricamento…',
- legend:'Colore del cartellino = peso nel punteggio',pTitle:'Punteggio Fair Play, questa partita',pSub:'Episodi confermati × peso, ogni 90 minuti giocati (meno di 15 minuti conta come 15). Più è basso, più è corretto.',colPlayer:'Giocatore',colMin:'Min',colTop:'Più segnalato',colInc:'Confermati',colScore:'Punt. /90',noData:'Ancora nessun episodio confermato',
+ legend:'Puntini = peso nel punteggio',codes:'Sono i nostri codici, non i cartellini dell’arbitro.',pTitle:'Punteggio Fair Play, questa partita',pSub:'Episodi confermati × peso, ogni 90 minuti giocati (meno di 15 minuti conta come 15). Più è basso, più è corretto.',colPlayer:'Giocatore',colMin:'Min',colTop:'Più segnalato',colInc:'Confermati',colScore:'Punt. /90',noData:'Ancora nessun episodio confermato',
  rTitle:'Classifica dei reporter',rSub:'Solo le segnalazioni confermate danno punti: +10, e altri +5 se sei stato il primo.',colRep:'Reporter',colN:'Segnalazioni',colPts:'Punti',colAcc:'Precisione',noRep:'Nessuno ha ancora segnalato',
  instT:'Aggiungila al telefono',instA:'Si apre a schermo intero, come un\'app.',instB:'Installa',instI:'Tocca Condividi (il quadrato con la freccia), poi "Aggiungi alla schermata Home".',instClose:'Chiudi',live:'LIVE',htS:'Intervallo',ftS:'Finita'});
 more('pt',{report:'Reportar',players:'Jogadores',rank:'Ranking',note:'Os relatos são opiniões de torcedores, não estatísticas oficiais.',
@@ -413,7 +415,7 @@ more('pt',{report:'Reportar',players:'Jogadores',rank:'Ranking',note:'Os relatos
  fans:n=>n===1?'1 torcedor':n+' torcedores',ok:'Confirmado',wait:'Aguardando',no:'Não confirmado',you:'Você',
  sent:'Relatado',undone:'Relato removido',dup:'Você já relatou isso',fast:'Espere alguns segundos entre os relatos',netErr:'Não foi possível enviar. Verifique sua conexão.',needNick:'Primeiro escolha um apelido',
  conn:'Problema de conexão, tentando de novo…',noMatch:'Este jogo ainda não está disponível',loading:'Carregando…',
- legend:'Cor do cartão = peso na pontuação',pTitle:'Pontuação Fair Play, este jogo',pSub:'Incidentes confirmados × peso, a cada 90 minutos jogados (menos de 15 minutos conta como 15). Quanto menor, mais justo.',colPlayer:'Jogador',colMin:'Min',colTop:'Mais relatado',colInc:'Confirmados',colScore:'Pont. /90',noData:'Nenhum incidente confirmado ainda',
+ legend:'Pontos = peso na pontuação',codes:'São os nossos códigos, não os cartões do árbitro.',pTitle:'Pontuação Fair Play, este jogo',pSub:'Incidentes confirmados × peso, a cada 90 minutos jogados (menos de 15 minutos conta como 15). Quanto menor, mais justo.',colPlayer:'Jogador',colMin:'Min',colTop:'Mais relatado',colInc:'Confirmados',colScore:'Pont. /90',noData:'Nenhum incidente confirmado ainda',
  rTitle:'Ranking de repórteres',rSub:'Só relatos confirmados dão pontos: +10, e mais +5 se você foi o primeiro.',colRep:'Repórter',colN:'Relatos',colPts:'Pontos',colAcc:'Precisão',noRep:'Ninguém relatou ainda',
  instT:'Adicione ao seu celular',instA:'Abre em tela cheia, como um app.',instB:'Instalar',instI:'Toque em Compartilhar (o quadrado com a seta) e depois em "Adicionar à Tela de Início".',instClose:'Fechar',live:'AO VIVO',htS:'Intervalo',ftS:'Fim'});
 more('el',{report:'Αναφορά',players:'Παίκτες',rank:'Κατάταξη',note:'Οι αναφορές είναι γνώμες φιλάθλων, όχι επίσημα στατιστικά.',
@@ -425,7 +427,7 @@ more('el',{report:'Αναφορά',players:'Παίκτες',rank:'Κατάταξ
  fans:n=>n===1?'1 φίλαθλος':n+' φίλαθλοι',ok:'Επιβεβαιώθηκε',wait:'Σε αναμονή',no:'Δεν επιβεβαιώθηκε',you:'Εσύ',
  sent:'Στάλθηκε',undone:'Η αναφορά διαγράφηκε',dup:'Το έχεις ήδη αναφέρει',fast:'Περίμενε λίγα δευτερόλεπτα ανάμεσα στις αναφορές',netErr:'Δεν στάλθηκε. Έλεγξε τη σύνδεσή σου.',needNick:'Διάλεξε πρώτα ψευδώνυμο',
  conn:'Πρόβλημα σύνδεσης, νέα προσπάθεια…',noMatch:'Αυτός ο αγώνας δεν είναι ακόμα διαθέσιμος',loading:'Φόρτωση…',
- legend:'Χρώμα κάρτας = βάρος στη βαθμολογία',pTitle:'Βαθμός Fair Play, αυτός ο αγώνας',pSub:'Επιβεβαιωμένα περιστατικά × βάρος, ανά 90 λεπτά συμμετοχής (κάτω από 15 λεπτά μετράνε ως 15). Όσο πιο χαμηλά, τόσο πιο τίμιο παιχνίδι.',colPlayer:'Παίκτης',colMin:'Λεπτά',colTop:'Πιο συχνό',colInc:'Επιβεβ.',colScore:'Βαθμός /90',noData:'Κανένα επιβεβαιωμένο περιστατικό ακόμα',
+ legend:'Κουκκίδες = βάρος στη βαθμολογία',codes:'Είναι οι δικοί μας κωδικοί, όχι οι κάρτες του διαιτητή.',pTitle:'Βαθμός Fair Play, αυτός ο αγώνας',pSub:'Επιβεβαιωμένα περιστατικά × βάρος, ανά 90 λεπτά συμμετοχής (κάτω από 15 λεπτά μετράνε ως 15). Όσο πιο χαμηλά, τόσο πιο τίμιο παιχνίδι.',colPlayer:'Παίκτης',colMin:'Λεπτά',colTop:'Πιο συχνό',colInc:'Επιβεβ.',colScore:'Βαθμός /90',noData:'Κανένα επιβεβαιωμένο περιστατικό ακόμα',
  rTitle:'Κατάταξη ρεπόρτερ',rSub:'Μόνο οι επιβεβαιωμένες αναφορές δίνουν πόντους: +10, και +5 ακόμα αν ήσουν ο πρώτος.',colRep:'Ρεπόρτερ',colN:'Αναφορές',colPts:'Πόντοι',colAcc:'Ακρίβεια',noRep:'Κανείς δεν έχει κάνει αναφορά ακόμα',
  instT:'Πρόσθεσέ το στο κινητό σου',instA:'Ανοίγει σε πλήρη οθόνη, σαν εφαρμογή.',instB:'Εγκατάσταση',instI:'Πάτησε Κοινή χρήση (το τετράγωνο με το βέλος) και μετά «Προσθήκη στην οθόνη Αφετηρίας».',instClose:'Κλείσιμο',live:'LIVE',htS:'Ημίχρονο',ftS:'Τέλος'});
 // postponed / cancelled labels
@@ -890,7 +892,7 @@ function vReport(){
  <p class="step" style="margin-top:22px"><span class="num">2</span>${x.s2}${S.sel&&P(S.sel)?` <span class="what">· ${esc(short(P(S.sel).name))}</span>`:''}</p>
  <div class="seg" role="group" aria-label="${x.s2}"><button id="k-bad" data-kind="bad" aria-pressed="${S.kind!=='good'}">${x.kBad}</button><button id="k-good" data-kind="good" aria-pressed="${S.kind==='good'}">${x.kGood}</button></div>
  <div class="incs">${(S.kind==='good'?GOOD:INC).map(i=>`<button class="inc" id="i-${i.id}" data-inc="${i.id}" ${S.sel&&open_()?'':'disabled'}>${cardOf(i)}<span><b>${esc(i[S.lang])}</b><small>${esc(i['d'+S.lang])}</small></span></button>`).join('')}</div>
- <div class="legend">${x.legend}: ${[1,2,3].map(n=>`<span><i class="card ${S.kind==='good'?'g':'w'}${n}"></i>×${n}</span>`).join('')}</div>
+ <div class="legend"><span class="codes">${x.codes}</span>${x.legend}: ${[1,2,3].map(n=>`<span><i class="card ${S.kind==='good'?'g':'w'}${n}"></i>×${n}</span>`).join('')}</div>
  ${S.nick?`<p class="hint">${esc(S.nick)}</p>${vAcc()}`:''}
  </div><div><h2>${x.feed}</h2><p class="hint" style="margin:0 0 12px">${x.feedSub(S.m.confirm_n)} ${x.feedHold}</p>
  <div class="seg s3" role="group" aria-label="${x.feed}">${[['all',x.fAll],['stad',x.fStad],['tv',x.fTv]].map(([k,l])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}</div>
