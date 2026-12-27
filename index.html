@@ -1151,5 +1151,11 @@ else{
  setInterval(renderBoard,1000);
 }
 </script>
+<script>
+// Visitor numbers: Cloudflare Web Analytics, no cookies. The token is public. Not on test addresses, not in the iPhone app,
+// and never on the way back from Google sign-in, when the address holds the signed answer.
+if(location.hostname==='fairplayreporter.app'&&!/FairplayReporterApp/.test(navigator.userAgent)&&!/[#&](id_token|state|error)=/.test(performance.getEntriesByType('navigation')[0]?.name+location.href)){
+ const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"7eb2655b8d2b4867a63c5c3dbe75e1f6"}';document.head.append(s)}
+</script>
 </body>
 </html>
