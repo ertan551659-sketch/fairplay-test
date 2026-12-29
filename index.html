@@ -220,7 +220,7 @@ tr.me td{background:color-mix(in srgb,var(--yel) 20%,transparent);font-weight:60
 @media(prefers-reduced-motion:reduce){.dot{animation:none}.bar i{transition:none}}
 .field{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .field input,.field select{font:inherit;color:inherit;background:var(--btn);border:1px solid var(--edge);border-radius:10px;padding:9px 12px;min-height:44px}
-.field input.nm{flex:1 1 10em}.field input.no{width:5em}
+.field input.nm{flex:1 1 10em}#nickf{display:block}#nickf input.nm{width:100%}#nickf label{display:block;margin:14px 0 6px}#nickf .primary{width:100%}#nickf .flt input{height:48px;padding:0 14px 0 44px;font-size:inherit;font-weight:500}#nickf .flt input::placeholder{color:var(--mute)}#nickf .flt svg{top:13px;stroke:var(--mute)}#nickf .tlist{top:54px}.field input.no{width:5em}
 .warn{background:color-mix(in srgb,var(--red) 14%,var(--bg));border-radius:12px;padding:10px 14px;font-weight:600;margin:0 0 14px}
 .err{color:var(--red);font-weight:600;font-size:14px}
 .status{font-size:13px;background:rgba(0,0,0,.28);padding:4px 10px;border-radius:999px;display:inline-block;margin-top:6px}
@@ -536,7 +536,7 @@ const arpc=(fn,body)=>api('rpc/'+fn,{method:'POST',body:body||{},auth:true}); //
 const readSes=()=>{try{const s=JSON.parse(LS('ses')||'null');return s&&s.at&&s.rt?s:null}catch(e){return null}};
 S.ses=readSes();
 function keepSes(j){S.ses={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};LS('ses',JSON.stringify(S.ses))}
-function dropSes(){S.ses=null;S.known=false;S.my=[];S.nick='';S.rep='';S.nErr='';S.nDraft=null;LS('ses',null)}
+function dropSes(){S.ses=null;S.known=false;S.my=[];S.nick='';S.rep='';S.nErr='';S.nDraft=null;N.id=N.txt='';N.open=false;LS('ses',null)}
 async function authPost(path,body,at){
  const h={apikey:SB_KEY,'Content-Type':'application/json'};if(at)h.Authorization='Bearer '+at;
  const r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:h,body:JSON.stringify(body||{})});
@@ -667,11 +667,11 @@ function teamList(){ // every team we have cards or fan reports for, in one alph
  const col=new Intl.Collator(S.lang,{numeric:true});return [...M.values()].sort((a,b)=>col.compare(a[1],b[1]));
 }
 const teamName=()=>F.team?(teamList().find(a=>a[0]===String(F.team))||[])[1]||'':'';
+function teamHits(v){const q=plain(v),hit=n=>{n=plain(n);return !q||n.startsWith(q)?0:(' '+n).includes(' '+q)?1:n.includes(q)?2:3};return teamList().map(z=>[hit(z[1]),z]).filter(z=>z[0]<3).sort((a,b)=>a[0]-b[0]).map(z=>z[1])}
 function drawTeams(){
  const el=$('f-team'),ul=$('f-list');if(!el)return;
  el.setAttribute('aria-expanded',!!F.open);ul.hidden=!F.open;if(!F.open){el.removeAttribute('aria-activedescendant');return}
- const q=plain(F.q),hit=n=>{n=plain(n);return !q||n.startsWith(q)?0:(' '+n).includes(' '+q)?1:n.includes(q)?2:3};
- const a=teamList().map(z=>[hit(z[1]),z]).filter(z=>z[0]<3).sort((a,b)=>a[0]-b[0]).map(z=>z[1]);
+ const a=teamHits(F.q);
  F.cur=Math.min(F.cur,a.length-1);
  ul.innerHTML=a.map(([i,n,c],k)=>`<li role="option" id="ft-${i}" data-team="${i}" aria-selected="${i===String(F.team)}"${k===F.cur?' class="cur"':''}><span>${esc(n)}</span>${c?`<span aria-hidden="true">${flagOf(c)}</span>`:''}</li>`).join('')||`<li class="none">${CD?FIND[S.lang][1]:t().loading}</li>`;
  const c=ul.querySelector('.cur');if(c){el.setAttribute('aria-activedescendant',c.id);c.scrollIntoView({block:'nearest'})}else el.removeAttribute('aria-activedescendant');
@@ -842,7 +842,7 @@ const mail=(id,cls='')=>`<a id="${id}" class="${cls}" href="mailto:${MAIL}?subje
 function renderMe(){
  const x=t();$('flag').textContent=FLAG[S.lang];
  put('me',!S.ses?`<button class="mein" id="me-in" data-signin="google">${SIGNIN[S.lang]}</button>`:!S.known?'':`<details class="me"><summary id="me-b"><span>${S.nick?esc(S.nick):'👤'}</span></summary><div class="memenu">${mail('me-mail')}<button id="me-out" data-acc="out">${x.signOut}</button></div></details>`);
- put('acct',HOME&&S.ses&&S.known&&!S.nick?vNick():'');
+ const ac=document.activeElement;if(!(ac&&ac.tagName==='INPUT'&&$('acct').contains(ac)))put('acct',HOME&&S.ses&&S.known&&!S.nick?vNick():'');
 }
 function signOut(){const at=S.ses&&S.ses.at;dropSes();document.activeElement?.blur();renderMain();if(at)authPost('logout?scope=local',{},at).catch(()=>{})}
 document.addEventListener('click',e=>{const m=document.querySelector('.me[open]');if(m&&!m.contains(e.target))m.open=false});
@@ -852,8 +852,39 @@ function vNick(){
  if(!S.ses)return `<div class="panel"><p class="step" style="margin-bottom:4px">${x.signT}</p><p class="hint" style="margin:0 0 12px">${x.signSub}</p>${PROVIDERS.map(p=>`<button class="gsi" id="si-${p}" data-signin="${p}">${LOGO[p]}<span>${p==='apple'?x.signA:x.signG}</span></button>`).join('')}<a class="plink" href="${privUrl()}">${PRIV[S.lang][1]}</a></div>`;
  if(!S.known)return ''; // still asking the server who this is
  return `<div class="panel"><p class="step" style="margin-bottom:4px">${x.nickT}</p><p class="hint" style="margin:0 0 8px">${x.nickSub}</p><p class="once" id="nick-once"><b>${NICK1[S.lang][0]}</b> ${NICK1[S.lang][1]} ${mail('nick-mail')}</p>
- <form class="field" id="nickf"><input class="nm" id="nick" maxlength="20" autocomplete="nickname" value="${esc(S.nDraft??S.nick)}" aria-label="${x.nickT}" aria-describedby="nick-once"><button class="primary" id="nick-save">${x.save}</button></form>${S.nErr?`<p class="err" role="alert" style="margin:8px 0 0">${esc(S.nErr)}</p>`:''}${vAcc()}</div>`;
+ <form class="field" id="nickf"><input class="nm" id="nick" maxlength="20" autocomplete="nickname" value="${esc(S.nDraft??S.nick)}" aria-label="${x.nickT}" aria-describedby="nick-once">
+ <label class="step" for="n-team" id="n-lab">${NTEAM[S.lang][0]}</label><div class="flt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="n-team" type="text" role="combobox" aria-expanded="false" aria-controls="n-list" aria-autocomplete="list" placeholder="${FIND[S.lang][0]}" value="${esc(N.txt)}" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false"><ul class="tlist" id="n-list" role="listbox" aria-labelledby="n-lab" hidden></ul></div>
+ <button class="primary" id="nick-save">${x.save}</button></form>${S.nErr?`<p class="err" role="alert" style="margin:8px 0 0">${esc(S.nErr)}</p>`:''}${vAcc()}</div>`;
 }
+// The team a fan supports: optional, chosen from the list while choosing the nickname.
+const NTEAM={
+ en:['The team you support (optional)','Choose your team from the list, or leave it empty.'],
+ tr:['Tuttuğun takım (isteğe bağlı)','Takımını listeden seç ya da boş bırak.'],
+ es:['Tu equipo (opcional)','Elige tu equipo de la lista o déjalo vacío.'],
+ de:['Dein Team (freiwillig)','Wähle dein Team aus der Liste oder lass das Feld leer.'],
+ fr:['Ton équipe (facultatif)','Choisis ton équipe dans la liste ou laisse vide.'],
+ it:['La tua squadra (facoltativo)','Scegli la tua squadra dalla lista o lascia vuoto.'],
+ pt:['Seu time (opcional)','Escolha seu time na lista ou deixe vazio.'],
+ el:['Η ομάδα σου (προαιρετικό)','Διάλεξε την ομάδα σου από τη λίστα ή άφησέ το κενό.']};
+const N={id:'',txt:'',open:false,cur:-1,busy:false}; // id = the chosen team, txt = what stands in the box
+function drawMine(){
+ const el=$('n-team'),ul=$('n-list');if(!el)return;
+ el.setAttribute('aria-expanded',N.open);ul.hidden=!N.open;if(!N.open){el.removeAttribute('aria-activedescendant');return}
+ const a=teamHits(N.id?'':N.txt);N.cur=Math.min(N.cur,a.length-1);
+ ul.innerHTML=a.map(([i,n,c],k)=>`<li role="option" id="nt-${i}" data-mine="${i}" aria-selected="${i===N.id}"${k===N.cur?' class="cur"':''}><span>${esc(n)}</span>${c?`<span aria-hidden="true">${flagOf(c)}</span>`:''}</li>`).join('')||`<li class="none">${N.busy?t().loading:CD?FIND[S.lang][1]:t().netErr}</li>`;
+ const c=ul.querySelector('.cur');if(c){el.setAttribute('aria-activedescendant',c.id);c.scrollIntoView({block:'nearest'})}else el.removeAttribute('aria-activedescendant');
+}
+async function openMine(){
+ if(N.open)return;N.open=true;N.cur=-1;N.busy=!CD||!F.teams[''];drawMine();$('n-list').scrollTop=0;
+ if(!N.busy)return;
+ await Promise.all([loadCards(),F.teams['']?0:rpc('fair_teams',{area:null}).then(l=>{F.teams['']=l}).catch(()=>{})]);
+ N.busy=false;N.cur=!N.id&&plain(N.txt)?0:-1;drawMine();
+}
+function closeMine(){ // a full team name typed by hand counts as chosen
+ if(!N.id&&plain(N.txt)){const a=teamList().filter(z=>plain(z[1])===plain(N.txt));if(a.length===1){N.id=a[0][0];N.txt=a[0][1]}}
+ N.open=false;const el=$('n-team');if(el)el.value=N.txt;drawMine();
+}
+function pickMine(i){const z=teamList().find(a=>a[0]===i);if(!z)return;N.id=i;N.txt=z[1];closeMine()}
 const vAcc=()=>`<p class="hint" style="margin:12px 0 0"><button class="lnk" id="sign-out">${t().signOut}</button> · <button class="lnk" id="del-acc">${t().delAcc}</button></p>`;
 // Badge for reports seen from the stands, with the most common answers.
 function stands(c){
@@ -980,9 +1011,23 @@ async function adm(action,arg){
 }
 document.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target;
- if(f.id==='nickf'){const v=$('nick').value.trim().slice(0,20);S.nDraft=v;try{const p=await arpc('set_nick',{n:v});S.nick=p.nick;S.rep=p.rep;S.nErr='';S.nDraft=null}catch(err){S.nErr=authMsg(String(err.message))}$('nick')?.blur();renderMain();poll(true)}
+ if(f.id==='nickf'){const v=$('nick').value.trim().slice(0,20);S.nDraft=v;closeMine();
+  if(!N.id&&N.txt.trim()){S.nErr=NTEAM[S.lang][1];document.activeElement?.blur();renderMain();return} // the nickname is final, so don't save it without the team they typed
+  try{const p=await arpc('set_nick',N.id?{n:v,club:+N.id}:{n:v});S.nick=p.nick;S.rep=p.rep;S.nErr='';S.nDraft=null}catch(err){S.nErr=authMsg(String(err.message))}document.activeElement?.blur();renderMain();poll(true)}
  if(f.id==='pinf'){const v=$('pin').value.trim();try{const ok=await rpc('adm_check',{mid:MID,p:v});if(ok){S.pin=v;LS('pin',v);S.aErr=''}else S.aErr=t().bad}catch(err){S.aErr=t().netErr}$('pin').blur();renderMain()}
  if(f.id==='addf'){const n=parseInt($('add-num').value,10),nm=$('add-name').value.trim();if(!(n>=0&&n<100)||!nm)return;$('add-name').blur();await adm('addplayer',{team:S.a.line,num:n,name:nm})}
+});
+// nickname window: keep what is typed when the page is drawn again, and the search for the fan's own team
+document.addEventListener('input',e=>{if(e.target.id==='nick')S.nDraft=e.target.value;if(e.target.id!=='n-team')return;N.id='';N.txt=e.target.value;if(!N.open)openMine();N.cur=plain(N.txt)?0:-1;drawMine();$('n-list').scrollTop=0});
+document.addEventListener('focusin',e=>{if(e.target.id==='n-team')openMine()});
+document.addEventListener('click',e=>{if(e.target.id==='n-team')openMine();else{const l=e.target.closest('[data-mine]');if(l)pickMine(l.dataset.mine)}});
+document.addEventListener('mousedown',e=>{if(e.target.closest('#n-list'))e.preventDefault()});
+document.addEventListener('focusout',e=>{if(e.target.id==='n-team'&&N.open)closeMine()});
+document.addEventListener('keydown',e=>{
+ if(e.target.id!=='n-team'||e.isComposing)return;const n=$('n-list').querySelectorAll('[data-mine]');
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!N.open){openMine();return}N.cur=Math.max(0,Math.min(n.length-1,N.cur+(e.key==='ArrowDown'?1:-1)));drawMine()}
+ else if(e.key==='Enter'){e.preventDefault();if(N.open&&n[N.cur])pickMine(n[N.cur].dataset.mine)} // choosing a team never sends the nickname
+ else if(e.key==='Escape'&&N.open){e.preventDefault();closeMine()}
 });
 // team search on the list page
 document.addEventListener('input',e=>{if(e.target.id!=='f-team')return;F.open=true;F.q=e.target.value;F.cur=plain(F.q)?0:-1;drawTeams();$('f-list').scrollTop=0});
